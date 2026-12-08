@@ -991,6 +991,59 @@ def extract_modality(blob):
             return name
     return None
 
+# ADC / conjugate / radioligand PAYLOAD class — the warhead, independent of the
+# antibody. Lets the Signals view show which payloads are edging out others.
+_PAYLOAD = [
+    ('Topo-1 inhibitor (DXd/exatecan)',
+        r'(?i:topoisomerase|topo-?1|\bTOP1\b|deruxtecan|\bDXd\b|exatecan|govitecan|\bSN-?38\b|belotecan|camptothecin|\bDar-?\d)'),
+    ('Auristatin (MMAE/MMAF)',
+        r'(?i:auristatin|\bMMAE\b|\bMMAF\b|vedotin|monomethyl auristatin)'),
+    ('Maytansinoid (DM1/DM4)',
+        r'(?i:maytansin|\bDM[14]\b|emtansine|mertansine|soravtansine|\bDXd?-?maytansine)'),
+    ('PBD / duocarmycin',
+        r'(?i:pyrrolobenzodiazepine|\bPBD\b|duocarmycin|tesirine|calicheamicin|ozogamicin)'),
+    ('Radioisotope (Lu-177/Ac-225)',
+        r'(?i:Lu-?177|177Lu|\bAc-?225\b|225Ac|actinium|lutetium|radioligand|\bRLT\b|radiopharm|\balpha emitter)'),
+    ('Immune-agonist payload',
+        r'(?i:\bTLR\d?\b agonist|\bSTING\b agonist|immune-?stimulat\w* (?:conjugate|payload)|\bISAC\b)'),
+    ('Topoisomerase-2 / other cytotoxin',
+        r'(?i:anthracyclin|doxorubicin|eribulin|\bPNU\b)'),
+]
+_PAYLOAD = [(n, re.compile(p)) for n, p in _PAYLOAD]
+def extract_payload(blob):
+    # only meaningful when there is a conjugate/ADC/radioligand context
+    if not re.search(r'(?i:\bADC\b|antibody-?drug conjugate|conjugate|radioligand|\bRLT\b|'
+                     r'radiopharm|payload|warhead|deruxtecan|vedotin|-mab\b.*\b(?:xr|govitecan))', blob):
+        # still allow a bare payload term to classify (e.g. a radioligand headline)
+        pass
+    for name, rx in _PAYLOAD:
+        if rx.search(blob):
+            return name
+    return None
+
+# Immune CELL TYPE in focus — for cell therapies and immune-disease mechanisms.
+# Lets the Signals view flag, e.g., Tregs or allogeneic NK standing out.
+_CELLTYPE = [
+    ('Regulatory T cell (Treg)',    r'(?i:\bTreg\b|regulatory T ?cell|Foxp3)'),
+    ('CD8 / effector T cell',       r'(?i:\bCD8\b|cytotoxic T|effector T ?cell|\bCTL\b)'),
+    ('CAR-T (autologous)',          r'(?i:autologous CAR|autologous.*CAR-?T)'),
+    ('CAR-T (allogeneic)',          r'(?i:allogeneic CAR|off-?the-?shelf CAR|allogeneic.*CAR-?T)'),
+    ('NK cell',                     r'(?i:\bNK ?cell|natural killer|\bCAR-?NK\b)'),
+    ('Macrophage / myeloid',        r'(?i:macrophage|\bCAR-?M\b|myeloid cell|microglia|monocyte)'),
+    ('Dendritic cell',              r'(?i:dendritic cell|\bDC vaccine)'),
+    ('B cell',                      r'(?i:\bB ?cell|plasma cell|plasmablast)'),
+    ('TIL',                         r'(?i:\bTIL\b|tumou?r-?infiltrating lymphocyte)'),
+    ('Gamma-delta / iNKT',          r'(?i:gamma-?delta|γδ|\biNKT\b|\bMAIT\b)'),
+    ('iPSC-derived',               r'(?i:\biPSC\b|induced pluripotent)'),
+    ('Stem / HSC',                  r'(?i:\bHSC\b|hematopoietic stem|stem-?cell transplant)'),
+]
+_CELLTYPE = [(n, re.compile(p)) for n, p in _CELLTYPE]
+def extract_cell_type(blob):
+    for name, rx in _CELLTYPE:
+        if rx.search(blob):
+            return name
+    return None
+
 # Drug target / pathway (for the mechanism landscape and the breakthrough brief).
 # Curated high-frequency biotech targets; first match wins. Case-sensitive so
 # acronyms don't match lowercase words. Edit/extend as coverage grows.
@@ -1353,6 +1406,7 @@ def parse_week(path, meta):
             'neg': neg, 'pos': positive,
             'company': extract_company(node['full_text']),
             'modality': modality, 'target': extract_target(blob),
+            'payload': extract_payload(blob), 'cellType': extract_cell_type(blob),
             'stage': stage, 'stageRank': stage_rank,
             'newsKind': news_kind(blob, neg, positive, stage_rank),
             'efficacy': extract_efficacy(blob),

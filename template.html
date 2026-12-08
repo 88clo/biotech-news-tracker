@@ -45,7 +45,7 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
   color:var(--ink-soft);display:flex;align-items:center;gap:7px;transition:.15s}
 .tab .dot{width:8px;height:8px;border-radius:50%}
 .tab[data-cat=disease] .dot{background:var(--disease)} .tab[data-cat=modality] .dot{background:var(--modality)}
-.tab[data-cat=theme] .dot{background:var(--theme)}
+.tab[data-cat=theme] .dot{background:var(--theme)} .tab[data-cat=signals] .dot{background:#8a5cf6}
 .tab.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
 .tab:hover:not(.active){color:var(--ink)}
 
@@ -173,6 +173,38 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .ov-bal .tr.up{background:#e6f1ea;color:#1d6b3f}
 .ov-bal .tr.dn{background:#fbe9e7;color:#b3261e}
 .ov-bal .tr.ct{background:#fff4e0;color:#8a5a00}
+
+/* ---------- Signals view (cross-indication dimension momentum per TA) ---------- */
+.stage.signals-stage{overflow:visible}
+.track.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;transform:none!important;transition:none}
+.sig-intro{grid-column:1/-1;margin:2px 2px 2px;color:var(--ink-soft);font-size:13px;line-height:1.5}
+.sig-intro b{color:var(--ink)}
+.sig-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 15px;cursor:pointer;transition:border-color .14s,box-shadow .14s;display:flex;flex-direction:column;gap:9px}
+.sig-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.sig-card-h{display:flex;align-items:baseline;gap:8px}
+.sig-card-h .nm{font-size:15px;font-weight:700;color:var(--ink)}
+.sig-card-h .ct{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.sig-syn{font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.sig-syn b{color:var(--ink);font-weight:600}
+.sig-chips{display:flex;flex-wrap:wrap;gap:5px}
+.sig-chip{font-size:10.5px;padding:2px 8px;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sig-chip.up{background:#e6f1ea;color:#1d6b3f}
+.sig-chip.down{background:#fbe9e7;color:#b3261e}
+.sig-chip .ar{font-size:9px}
+.sig-open{font-size:11px;color:var(--accent);font-weight:600;margin-top:2px}
+.sig-thin{color:var(--ink-faint);font-size:11.5px;font-style:italic}
+/* dimension rows inside the far-right panel */
+.sig-dim{margin:2px 0 4px}
+.sig-dim-row{display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid var(--line-soft)}
+.sig-dim-row:last-child{border-bottom:0}
+.sig-dim-k{font-size:12px;color:var(--ink);font-weight:600;flex:0 0 auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sig-bar{flex:1 1 auto;height:7px;border-radius:4px;background:var(--line-soft);position:relative;min-width:30px}
+.sig-bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.sig-dim-n{font-family:var(--mono);font-size:10px;color:var(--ink-faint);flex:0 0 auto;min-width:54px;text-align:right}
+.sig-dir{flex:0 0 auto;font-size:11px;font-weight:700;min-width:16px;text-align:center}
+.sig-dir.up{color:#1d6b3f}.sig-dir.down{color:#b3261e}.sig-dir.flat{color:var(--ink-faint)}
+.sig-wl{flex:0 0 auto;font-size:9.5px;font-family:var(--mono);min-width:46px;text-align:right}
+.sig-wl .w{color:#1d6b3f}.sig-wl .l{color:#b3261e}
 
 .story{border-left:2px solid var(--accent);margin:6px 0;padding-left:12px}
 .story-head{display:flex;gap:9px;align-items:flex-start;width:100%;border:0;background:transparent;text-align:left;padding:3px 2px}
@@ -408,6 +440,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
       <button class="tab active" data-cat="disease"><span class="dot"></span>Diseases</button>
       <button class="tab" data-cat="modality"><span class="dot"></span>Modalities</button>
       <button class="tab" data-cat="theme"><span class="dot"></span>Themes</button>
+      <button class="tab" data-cat="signals"><span class="dot"></span>Signals</button>
     </div>
     <div class="search" id="searchWrap">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -455,7 +488,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
 "use strict";
 const DATA = (window.BIOTECH_DATA||{weeks:[]});
 const WEEKS = DATA.weeks.slice().sort((a,b)=>a.meta.sort-b.meta.sort);
-const CAT_LABEL={disease:'Diseases',modality:'Modalities',theme:'Themes'};
+const CAT_LABEL={disease:'Diseases',modality:'Modalities',theme:'Themes',signals:'Signals'};
 const CAT_VAR={disease:'--disease',modality:'--modality',theme:'--theme'};
 const CAT_BG={disease:'--disease-bg',modality:'--modality-bg',theme:'--theme-bg'};
 
@@ -828,12 +861,161 @@ function renderOverview(){
   return col;
 }
 
+/* ============================ SIGNALS VIEW ============================
+   Cross-indication "big picture": within each therapeutic area, which
+   modalities / targets / payloads / immune cell types are gaining or losing
+   ground over the whole timeline — the structural shifts an investor watches. */
+const SIG_DIMS=[
+  {key:'modality', label:'Modalities',          fn:n=>n.modality},
+  {key:'target',   label:'Targets & pathways',  fn:n=>n.target},
+  {key:'payload',  label:'Payloads (ADC/radioligand)', fn:n=>n.payload},
+  {key:'cellType', label:'Immune cell types',   fn:n=>n.cellType},
+];
+// split the timeline into "earlier" vs "recent" (recent ≈ last 40% of weeks)
+const SIG_SPLIT=(function(){
+  const s=[...new Set(WEEKS.map(w=>w.meta.sort))].sort((a,b)=>a-b);
+  return s[Math.min(Math.max(1,Math.floor(s.length*0.6)), s.length-1)];
+})();
+function sigRowsForTA(area){
+  if(!INDEX)INDEX=flatten();
+  return INDEX.filter(r=>r.cat==='disease'&&r.crumbs[0]===area);
+}
+// momentum for one dimension across a set of rows
+function dimMomentum(rows, fn){
+  let totR=0,totE=0;
+  rows.forEach(r=>{ if(r.week.meta.sort>=SIG_SPLIT)totR++; else totE++; });
+  const g={};
+  rows.forEach(r=>{ const k=fn(r.node); if(!k)return; const n=r.node;
+    const e=g[k]||(g[k]={key:k,count:0,wins:0,losses:0,recent:0,earlier:0,last:null});
+    e.count++; if(r.week.meta.sort>=SIG_SPLIT)e.recent++; else e.earlier++;
+    if(n.neg)e.losses++; else if(assetWin(n))e.wins++;
+    if(!e.last||r.week.meta.sort>e.last.week.meta.sort)e.last=r;
+  });
+  const arr=Object.values(g).map(e=>{
+    const sr=totR?e.recent/totR:0, se=totE?e.earlier/totE:0;
+    e.delta=sr-se;
+    e.dir=(e.delta>0.03&&e.recent>=2)?'up':(e.delta<-0.03&&e.earlier>=2&&e.recent<e.earlier)?'down':'flat';
+    e.score=e.count+e.wins*0.5;
+    return e;
+  });
+  arr.sort((a,b)=>b.score-a.score);
+  return arr;
+}
+function taSignals(area){
+  const rows=sigRowsForTA(area);
+  const dims={};
+  SIG_DIMS.forEach(d=>dims[d.key]=dimMomentum(rows,d.fn));
+  return {area, rows, dims};
+}
+// a short auto-synthesis naming the biggest rising & fading signals
+function sigSynthesis(S){
+  const risers=[], faders=[];
+  SIG_DIMS.forEach(d=>{ (S.dims[d.key]||[]).forEach(e=>{
+    if(e.dir==='up')risers.push(e); if(e.dir==='down')faders.push(e); }); });
+  risers.sort((a,b)=>b.delta-a.delta||b.count-a.count);
+  faders.sort((a,b)=>a.delta-b.delta||b.count-a.count);
+  return {risers:risers.slice(0,4), faders:faders.slice(0,3)};
+}
+function renderSignals(){
+  document.getElementById('controls').style.display='none';
+  document.getElementById('stage').classList.add('signals-stage');
+  const track=document.getElementById('track');
+  track.className='track signals'; track.style.transform='none';
+  track.innerHTML='';
+  const intro=el('div','sig-intro');
+  intro.innerHTML='<b>Signals</b> — the big-picture read. For each therapeutic area, which <b>modalities, targets, payloads and immune cell types</b> are gaining or losing ground across the whole timeline. Click a card for the full breakdown.';
+  track.appendChild(intro);
+  // TAs ordered as in the disease view, by total story volume
+  const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
+  const sized=areas.map(a=>({a, n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
+  sized.forEach(({a,n})=>{
+    const S=taSignals(a), syn=sigSynthesis(S);
+    const card=el('div','sig-card');
+    card.innerHTML='<div class="sig-card-h"><span class="nm">'+escapeHtml(a)+'</span><span class="ct">'+n+' stories</span></div>';
+    if(syn.risers.length||syn.faders.length){
+      const chips=el('div','sig-chips');
+      syn.risers.forEach(e=>chips.insertAdjacentHTML('beforeend','<span class="sig-chip up"><span class="ar">▲</span>'+escapeHtml(e.key)+'</span>'));
+      syn.faders.forEach(e=>chips.insertAdjacentHTML('beforeend','<span class="sig-chip down"><span class="ar">▼</span>'+escapeHtml(e.key)+'</span>'));
+      card.appendChild(chips);
+    } else {
+      const t=el('div','sig-thin'); t.textContent='No clear directional shift yet — too few stories to call a trend.'; card.appendChild(t);
+    }
+    // a one-line "leading" note from the top modality/payload
+    const topMod=(S.dims.modality[0]), topPay=(S.dims.payload[0]);
+    const bits=[];
+    if(topMod)bits.push('<b>'+escapeHtml(topMod.key)+'</b> leads modalities ('+topMod.count+')');
+    if(topPay)bits.push('<b>'+escapeHtml(topPay.key)+'</b> the top payload');
+    if(bits.length){ const sy=el('div','sig-syn'); sy.innerHTML=bits.join('; ')+'.'; card.appendChild(sy); }
+    const open=el('div','sig-open'); open.textContent='Open full trends →'; card.appendChild(open);
+    card.addEventListener('click',()=>openPanel(a,'__signals__'));
+    track.appendChild(card);
+  });
+  // keep an open panel in sync
+  document.body.classList.toggle('has-panel', !!state.panel);
+  if(state.panel){ const sp=document.getElementById('sidepanel'); sp.setAttribute('aria-hidden','false'); renderPanel(state.panel.area,state.panel.disease); }
+}
+// far-right breakdown for one TA: every dimension ranked with its trajectory
+function renderSignalsPanel(area){
+  const sp=document.getElementById('sidepanel'); sp.innerHTML=''; sp.setAttribute('aria-hidden','false');
+  const S=taSignals(area), syn=sigSynthesis(S);
+  const head=el('div','sp-head');
+  head.innerHTML='<div class="sp-crumb">Signals · big-picture trends</div><h2 class="sp-title">'+escapeHtml(area)+'</h2>';
+  const neg=S.rows.filter(r=>r.node.neg).length, adv=S.rows.filter(r=>assetWin(r.node)).length;
+  const stats=el('div','sp-stats');
+  stats.innerHTML=spStat(S.rows.length,'stories')+spStat(adv,'advancing','pos')+spStat(neg,'setbacks','neg')+spStat(countWeeksWith(S.rows),'weeks');
+  head.appendChild(stats); sp.appendChild(head);
+  const body=el('div','sp-body'); sp.appendChild(body);
+  // synthesis
+  if(syn.risers.length||syn.faders.length){
+    const s=section('What’s moving','the structural shifts over the tracked period');
+    const d=el('div','sp-syn'); let h='';
+    if(syn.risers.length)h+='Gaining ground: '+syn.risers.map(e=>'<b>'+escapeHtml(e.key)+'</b>').join(', ')+'. ';
+    if(syn.faders.length)h+='Losing ground: '+syn.faders.map(e=>'<b>'+escapeHtml(e.key)+'</b>').join(', ')+'.';
+    d.innerHTML=h; s.appendChild(d); body.appendChild(s);
+  }
+  // one section per dimension
+  SIG_DIMS.forEach(dim=>{
+    const arr=(S.dims[dim.key]||[]).filter(e=>e.count>=1).slice(0,10);
+    if(!arr.length)return;
+    const s=section(dim.label, dim.key==='target'?'most active targets, and their direction':'share of activity and whether it’s rising or fading');
+    const max=Math.max(...arr.map(e=>e.count));
+    arr.forEach(e=>{
+      const row=el('div','sig-dim-row');
+      const sym=e.dir==='up'?'▲':e.dir==='down'?'▼':'–';
+      row.innerHTML='<span class="sig-dim-k" title="'+escapeHtml(e.key)+'">'+escapeHtml(e.key)+'</span>'+
+        '<span class="sig-bar"><span style="width:'+Math.round(100*e.count/max)+'%"></span></span>'+
+        '<span class="sig-dim-n">'+e.count+' ('+e.earlier+'→'+e.recent+')</span>'+
+        '<span class="sig-dir '+e.dir+'">'+sym+'</span>'+
+        '<span class="sig-wl"><span class="w">'+e.wins+'W</span>/<span class="l">'+e.losses+'L</span></span>';
+      // click a dimension row to jump to its most recent headline (in the Diseases view)
+      if(e.last){ row.classList.add('ev-click'); row.title='Go to latest: '+stripTags(e.last.node.title).slice(0,60);
+        row.addEventListener('click',()=>jumpFromSignals(e.last.node._uid, e.last.week)); }
+      s.appendChild(row);
+    });
+    body.appendChild(s);
+  });
+  body.scrollTop=0;
+}
+function countWeeksWith(rows){ return new Set(rows.map(r=>r.week.meta.sort)).size; }
+// from a Signals dimension row, switch to the Diseases carousel and jump to the headline
+function jumpFromSignals(uid, week){
+  state.cat='disease'; state.panel=null;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.cat==='disease'));
+  document.body.classList.remove('has-panel');
+  document.getElementById('stage').classList.remove('signals-stage');
+  renderCarousel();
+  requestAnimationFrame(()=>gotoStory(uid, week));
+}
+
 function renderCarousel(){
   setAccent(state.cat);
   document.getElementById('results').style.display='none';
   document.getElementById('stage').style.display='';
+  if(state.cat!=='signals') document.getElementById('stage').classList.remove('signals-stage');
+  if(state.cat==='signals'){ renderSignals(); return; }
   document.getElementById('controls').style.display='flex';
   const track=document.getElementById('track');
+  track.className='track'; track.style.transform='';   // reset from signals grid
   track.innerHTML='';
   WEEKS.forEach(w=>track.appendChild(renderColumn(w)));
   track.appendChild(renderOverview());  // persistent index past the latest week (all views)
@@ -936,6 +1118,7 @@ function alignPinned(smooth){
   window.scrollTo({top:Math.max(0,ref-headerOffset()), behavior: smooth?'smooth':'auto'});
 }
 function navTo(i){
+  if(state.cat==='signals')return;      // signals view has no week carousel
   const nCols=document.getElementById('track').children.length;  // weeks + overview (disease view)
   if(i<0||i>=nCols||i===state.focus)return;
   state.focus=i; layout();
@@ -1342,6 +1525,7 @@ const PANEL_CFG={
 };
 
 function renderPanel(area,disease){
+  if(state.cat==='signals'){ renderSignalsPanel(area); return; }
   const cat=state.cat, CFG=PANEL_CFG[cat]||PANEL_CFG.disease;
   const sp=document.getElementById('sidepanel'); sp.innerHTML=''; sp.setAttribute('aria-hidden','false');
   const rows=collectIndication(area,disease);
@@ -1570,9 +1754,15 @@ function shortDrug(n){
   return trunc(t.split(/[:’']/).slice(1).join(':').trim()||t, 40);
 }
 function openPanel(area,disease){
-  setPin(area,disease);                 // pin + align across weeks
   state.panel={area,disease};
   setHdrH();
+  if(state.cat==='signals'){            // no week carousel to pin against
+    renderSignalsPanel(area);
+    document.body.classList.add('has-panel');
+    document.getElementById('sidepanel').setAttribute('aria-hidden','false');
+    return;
+  }
+  setPin(area,disease);                 // pin + align across weeks
   renderPanel(area,disease);
   if(!state.search) document.body.classList.add('has-panel');
   document.getElementById('sidepanel').setAttribute('aria-hidden', state.search?'true':'false');
@@ -1660,7 +1850,9 @@ document.getElementById('clearSearch').addEventListener('click',()=>{document.ge
 document.getElementById('tabs').addEventListener('click',e=>{
   const t=e.target.closest('.tab'); if(!t)return;
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  t.classList.add('active'); state.cat=t.dataset.cat;
+  t.classList.add('active');
+  if(t.dataset.cat!==state.cat){ state.panel=null; document.body.classList.remove('has-panel'); }
+  state.cat=t.dataset.cat;
   if(state.search)renderSearch(state.search); else renderCarousel();
 });
 document.getElementById('navPrev').addEventListener('click',()=>navTo(state.focus-1));
