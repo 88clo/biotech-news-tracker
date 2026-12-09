@@ -965,49 +965,108 @@ function mkThesis(pattern,claim,narrative,signals,evidence,score,conviction){
 // generic/catch-all modality buckets — too broad to be an insightful "trend" on
 // their own, so they don't headline a thesis (they can still be the thing displaced)
 const GENERIC_MOD=new Set(['Small molecule','Monoclonal Ab','Antibody','Antibodies','Diagnostic','Protein/enzyme','Peptide','Biologic','Vaccine']);
-// Displacement: one modality taking share from another, ideally on shared targets
-function detDisplacement(rows){
-  const out=[], mod=dimMomentum(rows,n=>n.modality);
-  // prefer a specific (non-generic) riser; the faller can be anything
-  const ups=mod.filter(m=>m.dir==='up'&&m.count>=3);
-  const up=ups.filter(m=>!GENERIC_MOD.has(m.key))[0]||ups[0];
-  const dn=mod.filter(m=>m.dir==='down'&&m.count>=3).filter(m=>m.key!==(up&&up.key))[0];
-  if(up&&dn&&!(GENERIC_MOD.has(up.key)&&GENERIC_MOD.has(dn.key))){
-    const upT=new Set(rows.filter(r=>r.node.modality===up.key&&r.node.target).map(r=>r.node.target));
-    const shared=[...new Set(rows.filter(r=>r.node.modality===dn.key&&r.node.target&&upT.has(r.node.target)).map(r=>r.node.target))];
-    out.push(mkThesis('Displacement',
-      up.key+' is taking ground from '+dn.key+(shared.length?' ('+shared.slice(0,2).join(', ')+')':''),
-      up.key+' rose '+up.earlier+'→'+up.recent+' while '+dn.key+' fell '+dn.earlier+'→'+dn.recent+
-        (shared.length?(', and both compete on '+shared.slice(0,3).join(', ')):'')+'. Win/loss favors the shift ('+up.key+' '+up.wins+'W/'+up.losses+'L vs '+dn.key+' '+dn.wins+'W/'+dn.losses+'L).',
-      [{label:up.key,dir:'up',detail:up.earlier+'→'+up.recent},{label:dn.key,dir:'down',detail:dn.earlier+'→'+dn.recent}],
-      rows.filter(r=>r.node.modality===up.key).sort(byRecent).slice(0,4),
-      up.count+dn.count+(shared.length?5:0), convic(up.count+dn.count,2+(shared.length?1:0),up.wins-up.losses)));
-  }
-  return out;
+// which dimensions actually drive each therapeutic area (so we don't, say, read
+// immune cell types into metabolic disease)
+const TA_DIMS={
+  Cancer:['modality','target','payload','cellType'], Immuno:['target','cellType','modality'],
+  Blood:['target','modality','cellType'], Metabolic:['target','modality'], Cardio:['target','modality'],
+  Neuro:['target','modality'], Infectious:['target','modality'], Muscle:['target','modality'],
+  Eye:['target','modality'], Kidney:['target','modality'], Psych:['target','modality'],
+};
+function dimsFor(area){ return TA_DIMS[area]||['target','modality']; }
+function winStats(rows){ let w=0,l=0; rows.forEach(r=>{ if(r.node.neg)l++; else if(assetWin(r.node))w++; }); return {w,l}; }
+// coarse read of whether a result is genuinely strong vs modest, so "activity"
+// is not mistaken for "success"
+function efficacyStrength(n){
+  const e=n.efficacy; if(!e)return null;
+  let m=e.match(/ORR (\d+)/); if(m){ const v=+m[1]; return v>=55?'strong':v>=45?'ok':'modest'; }
+  m=e.match(/HR (\d?\.\d+)/); if(m){ const v=+m[1]; return v<=0.6?'strong':v<=0.72?'ok':'modest'; }
+  m=e.match(/(\d+)% MRD/); if(m)return (+m[1]>=40)?'strong':'ok';
+  m=e.match(/(\d+)% risk reduction/); if(m)return (+m[1]>=30)?'strong':'ok';
+  if(/met .*(endpoint|PFS|OS|ORR)/i.test(e))return 'ok';
+  if(/\bvs\b/.test(e))return 'ok';
+  return 'modest';
 }
-// Convergence: a rising modality whose wins concentrate on a payload/target/biomarker
-function detConvergence(rows){
+// LANDSCAPE: one indication has become the crowded competitive center, pushing the
+// open ground to the thinner areas around it (e.g. obesity vs the rest of metabolic)
+function detLandscape(rows, area){
+  const ind={};
+  rows.forEach(r=>{ const k=r.crumbs[1]; if(!k||k==='Misc.')return; (ind[k]=ind[k]||{k,rows:[]}).rows.push(r); });
+  const arr=Object.values(ind).map(x=>{ x.count=x.rows.length; x.cos=new Set(x.rows.map(r=>r.node.company).filter(Boolean)).size; return x; }).sort((a,b)=>b.count-a.count);
+  if(arr.length<2)return [];
+  const total=rows.length, top=arr[0];
+  if(top.count>=6 && top.count/total>=0.22 && top.cos>=4){
+    const others=arr.slice(1).filter(x=>x.count>=2).slice(0,4);
+    const ws=others.length?('the open ground is shifting to '+others.map(o=>o.k).join(', ')):'adjacent areas stay comparatively open';
+    return [mkThesis('Landscape',
+      top.k+' has become the crowded, competitive center of '+area,
+      top.k+' carries '+top.count+' of '+total+' '+area.toLowerCase()+' programs across ~'+top.cos+' companies. As it saturates and differentiation gets harder, '+ws+' — where the field is thinner and the next edge likely sits.',
+      [{label:top.k+' · crowded',dir:'flat',detail:top.count+' progs / '+top.cos+' cos'}].concat(others.slice(0,3).map(o=>({label:o.k,dir:'up',detail:o.count+' progs'}))),
+      top.rows.sort(byRecent).slice(0,4), top.count*2+top.cos, convic(top.count,2,0))];
+  }
+  return [];
+}
+// VALIDATION: a specific modality converting activity into genuinely strong results
+function detValidated(rows){
   const out=[];
-  dimMomentum(rows,n=>n.modality).filter(m=>m.dir==='up'&&m.count>=4&&m.wins>m.losses&&!GENERIC_MOD.has(m.key)).forEach(m=>{
+  dimMomentum(rows,n=>n.modality).filter(m=>!GENERIC_MOD.has(m.key)&&m.count>=4).forEach(m=>{
     const sub=rows.filter(r=>r.node.modality===m.key);
-    const pay=dimMomentum(sub,n=>n.payload)[0];
-    const tgt=dimMomentum(sub,n=>n.target)[0];
-    const bio=splitShare(sub,hasBio);
-    const parts=[];
-    if(pay&&pay.count>=2)parts.push('the '+pay.key+' payload');
-    if(tgt&&tgt.count>=3)parts.push(tgt.key);
-    if(bio.rShare>0.5&&bio.delta>0.1)parts.push('biomarker-selected populations');
-    if(parts.length){
-      out.push(mkThesis('Convergence',
-        m.key+' is consolidating around '+parts.slice(0,2).join(' and '),
-        'The field is converging: '+m.key+' activity is rising ('+m.earlier+'→'+m.recent+') and its wins concentrate in '+parts.join(', ')+' — '+m.wins+' advancing vs '+m.losses+' setbacks.',
-        [{label:m.key,dir:'up',detail:m.earlier+'→'+m.recent}].concat(parts.slice(0,2).map(p=>({label:p,dir:'up'}))),
-        sub.sort(byRecent).slice(0,4), m.count+m.wins+parts.length*2, convic(m.count,parts.length+1,m.wins-m.losses)));
+    const strong=sub.filter(r=>efficacyStrength(r.node)==='strong').length, wl=winStats(sub);
+    if(strong>=2 && wl.w>wl.l){
+      const pay=dimMomentum(sub,n=>n.payload)[0], tgt=dimMomentum(sub,n=>n.target)[0];
+      const parts=[]; if(pay&&pay.count>=2)parts.push('the '+pay.key+' payload'); else if(tgt&&tgt.count>=2)parts.push(tgt.key);
+      out.push(mkThesis('Validation',
+        m.key+' is converting activity into real data'+(parts.length?(' ('+parts[0]+')'):''),
+        m.key+' is delivering, not just busy: '+strong+' programs with genuinely strong efficacy'+(parts.length?(', concentrated in '+parts.join(', ')):'')+' ('+wl.w+'W/'+wl.l+'L). This is where the activity is actually translating into results.',
+        [{label:m.key,dir:'up',detail:strong+' strong-efficacy'}].concat(parts.slice(0,2).map(p=>({label:p,dir:'up'}))),
+        sub.filter(r=>efficacyStrength(r.node)==='strong').sort(byRecent).slice(0,4), m.count+strong*3, convic(m.count,parts.length+1,wl.w-wl.l)));
     }
   });
   return out;
 }
-// Migration: directional drift along line-of-therapy / biomarker / combination axes
+// UNMET NEED: a busy target where recent entrants are modest — active, not solved
+function detUnmet(rows){
+  const out=[], t=dimMomentum(rows,n=>n.target);
+  t.filter(x=>x.count>=5).forEach(x=>{
+    const sub=rows.filter(r=>r.node.target===x.key);
+    const effs=sub.map(r=>efficacyStrength(r.node)).filter(Boolean);
+    const strong=effs.filter(e=>e==='strong').length, modest=effs.filter(e=>e==='modest'||e==='ok').length;
+    const setbacks=sub.filter(r=>r.node.neg).length;
+    // fires both for a target with no strong data, and for one with a validated
+    // leader but weak followers (modest outnumber the strong) — e.g. HER2 post-Enhertu
+    if(strong<=2 && modest>=2 && modest>strong && (modest>=2||setbacks>=2)){
+      const best=sub.filter(r=>r.node.efficacy).sort((a,b)=>frontierScore(b)-frontierScore(a))[0];
+      const bench=best&&best.node.efficacy?(' The bar — roughly '+best.node.efficacy+' — is still the one to beat.'):'';
+      out.push(mkThesis('Unmet need',
+        x.key+' stays active, but differentiation beyond the leader is unproven',
+        x.key+' is still a busy target ('+x.count+' programs) yet most recent entrants show modest efficacy'+(setbacks?(' with '+setbacks+' setback'+(setbacks>1?'s':'')):'')+' — continued activity and unmet need, not broadly validated success.'+bench,
+        [{label:x.key,dir:'flat',detail:x.count+' progs · '+strong+' strong / '+modest+' modest'}],
+        sub.sort(byRecent).slice(0,4), x.count, convic(x.count,1,0)));
+    }
+  });
+  return out;
+}
+// DISPLACEMENT: two modalities genuinely contesting the SAME target (real competition)
+function detDisplacement(rows){
+  const out=[], mod=dimMomentum(rows,n=>n.modality);
+  const up=mod.filter(m=>m.dir==='up'&&m.count>=3&&m.recent>m.earlier&&!GENERIC_MOD.has(m.key))[0];
+  const dn=mod.filter(m=>m.dir==='down'&&m.count>=3&&m.recent<m.earlier&&(!up||m.key!==up.key))[0];
+  if(up&&dn){
+    const upT=new Set(rows.filter(r=>r.node.modality===up.key&&r.node.target).map(r=>r.node.target));
+    const shared=[...new Set(rows.filter(r=>r.node.modality===dn.key&&r.node.target&&upT.has(r.node.target)).map(r=>r.node.target))];
+    if(shared.length){
+      const upStrong=rows.filter(r=>r.node.modality===up.key&&r.node.target&&shared.includes(r.node.target)&&efficacyStrength(r.node)==='strong').length;
+      out.push(mkThesis('Displacement',
+        up.key+' is challenging '+dn.key+' on '+shared.slice(0,2).join(', '),
+        'On '+shared.slice(0,3).join(', ')+', '+up.key+' is rising ('+up.earlier+'→'+up.recent+') while '+dn.key+' cools ('+dn.earlier+'→'+dn.recent+')'+(upStrong>=1?', and the newer '+up.key+' programs carry real efficacy':', though efficacy is not yet decisive')+' — a contest on the same target, not two separate trends.',
+        [{label:up.key,dir:'up',detail:up.earlier+'→'+up.recent},{label:dn.key,dir:'down',detail:dn.earlier+'→'+dn.recent}],
+        rows.filter(r=>r.node.modality===up.key&&r.node.target&&shared.includes(r.node.target)).sort(byRecent).slice(0,4),
+        up.count+dn.count+shared.length*3+upStrong*2, convic(up.count+dn.count,2+(upStrong?1:0),up.wins-up.losses)));
+    }
+  }
+  return out;
+}
+// MIGRATION: directional drift along line-of-therapy / biomarker / combination axes
 function detMigration(rows){
   const out=[], axes=[
     {name:'earlier lines of therapy', up:'upstream (1L / adjuvant)', pred:segHasLine},
@@ -1016,10 +1075,9 @@ function detMigration(rows){
   ];
   axes.forEach(a=>{
     const s=splitShare(rows,a.pred);
-    if(s.rN>=5&&s.eN>=5&&(s.rC+s.eC)>=5&&Math.abs(s.delta)>=0.12){
+    if(s.rN>=5&&s.eN>=5&&(s.rC+s.eC)>=6&&Math.abs(s.delta)>=0.14){
       const up=s.delta>0;
-      out.push(mkThesis('Migration',
-        (up?'Moving '+a.up:'Pulling back from '+a.name),
+      out.push(mkThesis('Migration', (up?'Moving '+a.up:'Pulling back from '+a.name),
         'Programs addressing '+a.name+' moved from '+pct(s.eShare)+' to '+pct(s.rShare)+' of activity — development is '+(up?'shifting '+a.up:'retreating from '+a.name)+'.',
         [{label:a.name,dir:up?'up':'down',detail:pct(s.eShare)+'→'+pct(s.rShare)}],
         rows.filter(a.pred).sort(byRecent).slice(0,4), Math.round(Math.abs(s.delta)*100)+s.rC, convic(s.rC+s.eC,1,0)));
@@ -1027,68 +1085,37 @@ function detMigration(rows){
   });
   return out;
 }
-// Whitespace vs crowding: saturated-but-failing lanes, and open lanes with a lone winner
-function detCrowding(rows){
-  const out=[], tgt=dimMomentum(rows,n=>n.target);
-  tgt.filter(t=>t.count>=5).forEach(t=>{
-    const tot=t.wins+t.losses, rate=tot?t.wins/tot:null;
-    if(rate!==null&&rate<0.34&&t.losses>=1)
-      out.push(mkThesis('Crowding',
-        t.key+' is crowded and hard to win in',
-        t.key+' has '+t.count+' programs but only '+t.wins+' advancing against '+t.losses+' setbacks — a saturated lane where a new entrant needs real differentiation.',
-        [{label:t.key,dir:'flat',detail:t.count+' programs · '+t.wins+'W/'+t.losses+'L'}],
-        rows.filter(r=>r.node.target===t.key).sort(byRecent).slice(0,4), t.count+t.losses, convic(t.count,1,0)));
-  });
-  tgt.filter(t=>t.count>=2&&t.count<=4&&t.wins>=2&&t.losses===0).forEach(t=>{
-    out.push(mkThesis('Whitespace',
-      t.key+' is an open lane',
-      t.key+' is advancing cleanly ('+t.wins+'W/0L across '+t.count+' programs) with little competition — an open frontier before it crowds.',
-      [{label:t.key,dir:'up',detail:t.wins+'W/0L'}],
-      rows.filter(r=>r.node.target===t.key).sort(byRecent).slice(0,3), t.wins*2, convic(t.count,1,t.wins)));
-  });
-  return out;
-}
-// Rotation: attention moving from one target/pathway to another (catches shifts
-// outside oncology, e.g. metabolic GLP-1 -> incretin-plus / APOC3)
-function detRotation(rows){
-  const out=[], t=dimMomentum(rows,n=>n.target);
-  const up=t.filter(x=>x.dir==='up'&&x.count>=3)[0];
-  const dn=t.filter(x=>x.dir==='down'&&x.count>=3)[0];
-  if(up&&dn&&up.key!==dn.key){
-    out.push(mkThesis('Rotation',
-      'Target focus is rotating from '+dn.key+' to '+up.key,
-      up.key+' programs are rising ('+dn.key+' cooling '+dn.earlier+'→'+dn.recent+' while '+up.key+' builds '+up.earlier+'→'+up.recent+') — attention is rotating toward '+up.key+' ('+up.wins+'W/'+up.losses+'L).',
-      [{label:up.key,dir:'up',detail:up.earlier+'→'+up.recent},{label:dn.key,dir:'down',detail:dn.earlier+'→'+dn.recent}],
-      rows.filter(r=>r.node.target===up.key).sort(byRecent).slice(0,4),
-      up.count+dn.count, convic(up.count+dn.count,2,up.wins-up.losses)));
-  }
-  return out;
-}
 const _CONV_RANK={'High conviction':3,'Building':2,'Early signal':1};
-function buildTheses(rows){
-  let all=[].concat(detDisplacement(rows),detConvergence(rows),detMigration(rows),detRotation(rows),detCrowding(rows));
-  // dedupe by claim, rank by conviction then score
+function buildTheses(rows, area){
+  let all=[].concat(detLandscape(rows,area),detValidated(rows),detDisplacement(rows),detUnmet(rows),detMigration(rows));
   const seen=new Set(); all=all.filter(t=>{ if(seen.has(t.claim))return false; seen.add(t.claim); return true; });
   all.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
-  return all.slice(0,6);
+  // cap repetition per pattern so one TA doesn't show five near-identical theses
+  const caps={Landscape:1,Validation:2,Displacement:1,'Unmet need':2,Migration:1}, used={}, out=[];
+  all.forEach(t=>{ const c=caps[t.pattern]||1; used[t.pattern]=(used[t.pattern]||0); if(used[t.pattern]<c&&out.length<5){ out.push(t); used[t.pattern]++; } });
+  return out;
 }
-// Cross-TA meta-themes: a dimension value rising across two or more therapeutic areas
+// Cross-TA meta-themes: a DRIVER dimension rising across two or more areas (cell
+// types / payloads only counted from the TAs where they actually drive development)
 function crossThemes(){
   const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
-  const dims=[{fn:n=>n.modality,noun:'modality'},{fn:n=>n.payload,noun:'payload'},{fn:n=>n.cellType,noun:'cell type'}];
+  const dmap={modality:n=>n.modality, payload:n=>n.payload, cellType:n=>n.cellType};
+  const nounOf={modality:'modality', payload:'payload', cellType:'cell type'};
   const theme={};
-  areas.forEach(a=>{ const rows=sigRowsForTA(a);
-    dims.forEach(d=>{ dimMomentum(rows,d.fn).forEach(e=>{ if(e.count<2)return;
-      if(d.noun==='modality'&&GENERIC_MOD.has(e.key))return;   // generic modalities are everywhere — not a signal
-      const id=d.noun+':'+e.key, t=theme[id]||(theme[id]={key:e.key,noun:d.noun,up:[],down:[],count:0,wins:0,losses:0,ev:[]});
-      if(e.dir==='up'){ t.up.push(a); if(e.last)t.ev.push(e.last); }
-      if(e.dir==='down')t.down.push(a);
-      t.count+=e.count; t.wins+=e.wins; t.losses+=e.losses;
-    }); });
+  areas.forEach(a=>{ const rows=sigRowsForTA(a), dims=dimsFor(a);
+    ['modality','payload','cellType'].forEach(dk=>{ if(!dims.includes(dk))return;
+      dimMomentum(rows,dmap[dk]).forEach(e=>{ if(e.count<2)return;
+        if(dk==='modality'&&GENERIC_MOD.has(e.key))return;
+        const id=nounOf[dk]+':'+e.key, t=theme[id]||(theme[id]={key:e.key,noun:nounOf[dk],up:[],down:[],count:0,wins:0,losses:0,ev:[]});
+        if(e.dir==='up'){ t.up.push(a); if(e.last)t.ev.push(e.last); }
+        if(e.dir==='down')t.down.push(a);
+        t.count+=e.count; t.wins+=e.wins; t.losses+=e.losses;
+      });
+    });
   });
   const out=Object.values(theme).filter(t=>t.up.length>=2).map(t=>
     mkThesis(t.down.length?'Cross-TA rotation':'Cross-TA wave',
-      t.key+' is rising across '+t.up.length+' therapeutic areas',
+      t.key+' is spreading across '+t.up.length+' therapeutic areas',
       t.key+' ('+t.noun+') is gaining ground in '+t.up.slice(0,4).join(', ')+(t.up.length>4?' and more':'')+
         (t.down.length?(', even as it fades in '+t.down.slice(0,2).join(', ')):'')+
         ' — a cross-area '+(t.noun==='modality'?'modality wave':t.noun+' shift')+' ('+t.wins+'W/'+t.losses+'L overall).',
@@ -1148,7 +1175,7 @@ function renderSignals(){
   const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
   const sized=areas.map(a=>({a,n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
   sized.forEach(({a,n})=>{
-    const th=buildTheses(sigRowsForTA(a));
+    const th=buildTheses(sigRowsForTA(a), a);
     const card=el('div','sig-card');
     card.innerHTML='<div class="sig-card-h"><span class="nm">'+escapeHtml(a)+'</span><span class="ct">'+n+' stories · '+th.length+' theses</span></div>';
     if(th.length){
@@ -1167,7 +1194,7 @@ function renderSignals(){
 }
 function renderSignalsPanel(area){
   const sp=document.getElementById('sidepanel'); sp.innerHTML=''; sp.setAttribute('aria-hidden','false');
-  const rows=sigRowsForTA(area), S=taSignals(area), theses=buildTheses(rows);
+  const rows=sigRowsForTA(area), S=taSignals(area), theses=buildTheses(rows, area);
   const head=el('div','sp-head');
   head.innerHTML='<div class="sp-crumb">Signals · big-picture read</div><h2 class="sp-title">'+escapeHtml(area)+'</h2>';
   const neg=rows.filter(r=>r.node.neg).length, adv=rows.filter(r=>assetWin(r.node)).length;
@@ -1186,7 +1213,8 @@ function renderSignalsPanel(area){
     s.appendChild(d); body.appendChild(s);
   }
   // underlying dimension tables (the evidence beneath the theses)
-  SIG_DIMS.forEach(dim=>{
+  const relevant=dimsFor(area);
+  SIG_DIMS.filter(d=>relevant.includes(d.key)).forEach(dim=>{
     const arr=(S.dims[dim.key]||[]).slice(0,8);
     if(!arr.length)return;
     const s=section(dim.label,'underlying momentum — share, direction, win/loss');
