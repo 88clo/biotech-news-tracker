@@ -205,6 +205,41 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .sig-dir.up{color:#1d6b3f}.sig-dir.down{color:#b3261e}.sig-dir.flat{color:var(--ink-faint)}
 .sig-wl{flex:0 0 auto;font-size:9.5px;font-family:var(--mono);min-width:46px;text-align:right}
 .sig-wl .w{color:#1d6b3f}.sig-wl .l{color:#b3261e}
+/* section heads + thesis cards (synthesis layer) */
+.sig-sec-head{grid-column:1/-1;margin:14px 2px 2px;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:baseline;gap:10px}
+.sig-sec-head:first-of-type{border-top:0;margin-top:4px}
+.sig-sec-head h3{font-size:15px;font-weight:700;color:var(--ink);margin:0}
+.sig-sec-head span{font-size:12px;color:var(--ink-faint)}
+.thesis{grid-column:1/-1;border:1px solid var(--line);border-left:3px solid var(--ink-faint);border-radius:10px;background:var(--panel);padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+.thesis.disp{border-left-color:#d98324}.thesis.conv{border-left-color:#1d6b3f}.thesis.migr{border-left-color:#2563c9}
+.thesis.ws{border-left-color:#0f9b8e}.thesis.crowd{border-left-color:#b3261e}.thesis.xta{border-left-color:#8a5cf6}
+.th-top{display:flex;align-items:center;gap:8px}
+.th-pat{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--accent-bg);color:var(--ink-soft)}
+.thesis.disp .th-pat{background:#fbeedd;color:#9a5a12}.thesis.conv .th-pat{background:#e6f1ea;color:#1d6b3f}
+.thesis.migr .th-pat{background:#e4ecfb;color:#1f4fa3}.thesis.ws .th-pat{background:#dcf3f0;color:#0b6b61}
+.thesis.crowd .th-pat{background:#fbe9e7;color:#b3261e}.thesis.xta .th-pat{background:#efe9fd;color:#6b3fd4}
+.th-conv{margin-left:auto;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:9px;background:var(--line-soft);color:var(--ink-soft)}
+.th-conv.cv3{background:#1d6b3f;color:#fff}.th-conv.cv2{background:#e6f1ea;color:#1d6b3f}.th-conv.cv1{background:var(--line-soft);color:var(--ink-faint)}
+.th-claim{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.th-narr{font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.th-sigs{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+.th-sig{font-size:10.5px;padding:2px 8px;border-radius:9px;font-weight:600;background:var(--line-soft);color:var(--ink-soft);white-space:nowrap}
+.th-sig.up{background:#e6f1ea;color:#1d6b3f}.th-sig.down{background:#fbe9e7;color:#b3261e}
+.th-sig i{font-style:normal;opacity:.7;font-family:var(--mono);font-size:9.5px}
+.th-ev{margin-top:4px;border-top:1px dotted var(--line);padding-top:6px;display:flex;flex-direction:column;gap:1px}
+.th-ev-li{display:flex;align-items:baseline;gap:7px;font-size:11.5px;line-height:1.4;padding:3px 4px;margin:0 -4px;border-radius:6px;cursor:pointer}
+.th-ev-li:hover{background:var(--accent-bg)}
+.th-ev-li .ew{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);flex:0 0 auto}
+.th-ev-li .et{color:var(--ink-soft);flex:1 1 auto}
+.th-ev-li .ev-go{margin-left:auto;color:var(--ink-faint);opacity:0;transition:opacity .12s}
+.th-ev-li:hover .ev-go{opacity:1}
+/* lead thesis preview on a TA card */
+.sig-lead{font-size:12px;line-height:1.45;color:var(--ink)}
+.sig-lead .th-pat{margin-right:5px}
+.sig-lead2{font-size:11.5px;line-height:1.4;color:var(--ink-soft);padding-left:1px}
+.thesis .th-pat{display:inline-block}
+/* thesis cards inside the side panel span full width */
+.sp-body .thesis{margin:4px 0}
 
 .story{border-left:2px solid var(--accent);margin:6px 0;padding-left:12px}
 .story-head{display:flex;gap:9px;align-items:flex-start;width:100%;border:0;background:transparent;text-align:left;padding:3px 2px}
@@ -907,77 +942,254 @@ function taSignals(area){
   SIG_DIMS.forEach(d=>dims[d.key]=dimMomentum(rows,d.fn));
   return {area, rows, dims};
 }
-// a short auto-synthesis naming the biggest rising & fading signals
-function sigSynthesis(S){
-  const risers=[], faders=[];
-  SIG_DIMS.forEach(d=>{ (S.dims[d.key]||[]).forEach(e=>{
-    if(e.dir==='up')risers.push(e); if(e.dir==='down')faders.push(e); }); });
-  risers.sort((a,b)=>b.delta-a.delta||b.count-a.count);
-  faders.sort((a,b)=>a.delta-b.delta||b.count-a.count);
-  return {risers:risers.slice(0,4), faders:faders.slice(0,3)};
+
+/* ---------- SYNTHESIS ENGINE: blend first-order signals into theses ---------- */
+const byRecent=(a,b)=>b.week.meta.sort-a.week.meta.sort;
+function pct(x){ return Math.round(x*100)+'%'; }
+function isCombo(n){ return /\b(combo|combination|doublet|triplet|backbone|\bplus\b|\+)\b/i.test(stripTags(n.title)); }
+function segHasLine(r){ const l=(r.node.seg&&r.node.seg.line)||[]; return l.some(x=>/1L|first|adjuvant|neoadjuvant|periop|early/i.test(x)); }
+function hasBio(r){ const b=(r.node.seg&&r.node.seg.bio)||[]; return b.length>0; }
+function splitShare(rows, pred){
+  let eC=0,rC=0,eN=0,rN=0;
+  rows.forEach(r=>{ const rec=r.week.meta.sort>=SIG_SPLIT; if(rec){rN++; if(pred(r))rC++;} else {eN++; if(pred(r))eC++;} });
+  const eS=eN?eC/eN:0, rS=rN?rC/rN:0;
+  return {eShare:eS,rShare:rS,eC,rC,eN,rN,delta:rS-eS};
+}
+function convic(volume,nSignals,winEdge){
+  let s=(volume>=12?2:volume>=6?1:0)+(nSignals>=3?2:nSignals>=2?1:0)+(winEdge>=3?1:0);
+  return s>=4?'High conviction':s>=2?'Building':'Early signal';
+}
+function mkThesis(pattern,claim,narrative,signals,evidence,score,conviction){
+  return {pattern,claim,narrative,signals,evidence:evidence||[],score,conviction:conviction||'Early signal'};
+}
+// generic/catch-all modality buckets — too broad to be an insightful "trend" on
+// their own, so they don't headline a thesis (they can still be the thing displaced)
+const GENERIC_MOD=new Set(['Small molecule','Monoclonal Ab','Antibody','Antibodies','Diagnostic','Protein/enzyme','Peptide','Biologic','Vaccine']);
+// Displacement: one modality taking share from another, ideally on shared targets
+function detDisplacement(rows){
+  const out=[], mod=dimMomentum(rows,n=>n.modality);
+  // prefer a specific (non-generic) riser; the faller can be anything
+  const ups=mod.filter(m=>m.dir==='up'&&m.count>=3);
+  const up=ups.filter(m=>!GENERIC_MOD.has(m.key))[0]||ups[0];
+  const dn=mod.filter(m=>m.dir==='down'&&m.count>=3).filter(m=>m.key!==(up&&up.key))[0];
+  if(up&&dn&&!(GENERIC_MOD.has(up.key)&&GENERIC_MOD.has(dn.key))){
+    const upT=new Set(rows.filter(r=>r.node.modality===up.key&&r.node.target).map(r=>r.node.target));
+    const shared=[...new Set(rows.filter(r=>r.node.modality===dn.key&&r.node.target&&upT.has(r.node.target)).map(r=>r.node.target))];
+    out.push(mkThesis('Displacement',
+      up.key+' is taking ground from '+dn.key+(shared.length?' ('+shared.slice(0,2).join(', ')+')':''),
+      up.key+' rose '+up.earlier+'→'+up.recent+' while '+dn.key+' fell '+dn.earlier+'→'+dn.recent+
+        (shared.length?(', and both compete on '+shared.slice(0,3).join(', ')):'')+'. Win/loss favors the shift ('+up.key+' '+up.wins+'W/'+up.losses+'L vs '+dn.key+' '+dn.wins+'W/'+dn.losses+'L).',
+      [{label:up.key,dir:'up',detail:up.earlier+'→'+up.recent},{label:dn.key,dir:'down',detail:dn.earlier+'→'+dn.recent}],
+      rows.filter(r=>r.node.modality===up.key).sort(byRecent).slice(0,4),
+      up.count+dn.count+(shared.length?5:0), convic(up.count+dn.count,2+(shared.length?1:0),up.wins-up.losses)));
+  }
+  return out;
+}
+// Convergence: a rising modality whose wins concentrate on a payload/target/biomarker
+function detConvergence(rows){
+  const out=[];
+  dimMomentum(rows,n=>n.modality).filter(m=>m.dir==='up'&&m.count>=4&&m.wins>m.losses&&!GENERIC_MOD.has(m.key)).forEach(m=>{
+    const sub=rows.filter(r=>r.node.modality===m.key);
+    const pay=dimMomentum(sub,n=>n.payload)[0];
+    const tgt=dimMomentum(sub,n=>n.target)[0];
+    const bio=splitShare(sub,hasBio);
+    const parts=[];
+    if(pay&&pay.count>=2)parts.push('the '+pay.key+' payload');
+    if(tgt&&tgt.count>=3)parts.push(tgt.key);
+    if(bio.rShare>0.5&&bio.delta>0.1)parts.push('biomarker-selected populations');
+    if(parts.length){
+      out.push(mkThesis('Convergence',
+        m.key+' is consolidating around '+parts.slice(0,2).join(' and '),
+        'The field is converging: '+m.key+' activity is rising ('+m.earlier+'→'+m.recent+') and its wins concentrate in '+parts.join(', ')+' — '+m.wins+' advancing vs '+m.losses+' setbacks.',
+        [{label:m.key,dir:'up',detail:m.earlier+'→'+m.recent}].concat(parts.slice(0,2).map(p=>({label:p,dir:'up'}))),
+        sub.sort(byRecent).slice(0,4), m.count+m.wins+parts.length*2, convic(m.count,parts.length+1,m.wins-m.losses)));
+    }
+  });
+  return out;
+}
+// Migration: directional drift along line-of-therapy / biomarker / combination axes
+function detMigration(rows){
+  const out=[], axes=[
+    {name:'earlier lines of therapy', up:'upstream (1L / adjuvant)', pred:segHasLine},
+    {name:'biomarker-selected populations', up:'toward biomarker selection', pred:hasBio},
+    {name:'combination regimens', up:'toward combinations', pred:r=>isCombo(r.node)},
+  ];
+  axes.forEach(a=>{
+    const s=splitShare(rows,a.pred);
+    if(s.rN>=5&&s.eN>=5&&(s.rC+s.eC)>=5&&Math.abs(s.delta)>=0.12){
+      const up=s.delta>0;
+      out.push(mkThesis('Migration',
+        (up?'Moving '+a.up:'Pulling back from '+a.name),
+        'Programs addressing '+a.name+' moved from '+pct(s.eShare)+' to '+pct(s.rShare)+' of activity — development is '+(up?'shifting '+a.up:'retreating from '+a.name)+'.',
+        [{label:a.name,dir:up?'up':'down',detail:pct(s.eShare)+'→'+pct(s.rShare)}],
+        rows.filter(a.pred).sort(byRecent).slice(0,4), Math.round(Math.abs(s.delta)*100)+s.rC, convic(s.rC+s.eC,1,0)));
+    }
+  });
+  return out;
+}
+// Whitespace vs crowding: saturated-but-failing lanes, and open lanes with a lone winner
+function detCrowding(rows){
+  const out=[], tgt=dimMomentum(rows,n=>n.target);
+  tgt.filter(t=>t.count>=5).forEach(t=>{
+    const tot=t.wins+t.losses, rate=tot?t.wins/tot:null;
+    if(rate!==null&&rate<0.34&&t.losses>=1)
+      out.push(mkThesis('Crowding',
+        t.key+' is crowded and hard to win in',
+        t.key+' has '+t.count+' programs but only '+t.wins+' advancing against '+t.losses+' setbacks — a saturated lane where a new entrant needs real differentiation.',
+        [{label:t.key,dir:'flat',detail:t.count+' programs · '+t.wins+'W/'+t.losses+'L'}],
+        rows.filter(r=>r.node.target===t.key).sort(byRecent).slice(0,4), t.count+t.losses, convic(t.count,1,0)));
+  });
+  tgt.filter(t=>t.count>=2&&t.count<=4&&t.wins>=2&&t.losses===0).forEach(t=>{
+    out.push(mkThesis('Whitespace',
+      t.key+' is an open lane',
+      t.key+' is advancing cleanly ('+t.wins+'W/0L across '+t.count+' programs) with little competition — an open frontier before it crowds.',
+      [{label:t.key,dir:'up',detail:t.wins+'W/0L'}],
+      rows.filter(r=>r.node.target===t.key).sort(byRecent).slice(0,3), t.wins*2, convic(t.count,1,t.wins)));
+  });
+  return out;
+}
+// Rotation: attention moving from one target/pathway to another (catches shifts
+// outside oncology, e.g. metabolic GLP-1 -> incretin-plus / APOC3)
+function detRotation(rows){
+  const out=[], t=dimMomentum(rows,n=>n.target);
+  const up=t.filter(x=>x.dir==='up'&&x.count>=3)[0];
+  const dn=t.filter(x=>x.dir==='down'&&x.count>=3)[0];
+  if(up&&dn&&up.key!==dn.key){
+    out.push(mkThesis('Rotation',
+      'Target focus is rotating from '+dn.key+' to '+up.key,
+      up.key+' programs are rising ('+dn.key+' cooling '+dn.earlier+'→'+dn.recent+' while '+up.key+' builds '+up.earlier+'→'+up.recent+') — attention is rotating toward '+up.key+' ('+up.wins+'W/'+up.losses+'L).',
+      [{label:up.key,dir:'up',detail:up.earlier+'→'+up.recent},{label:dn.key,dir:'down',detail:dn.earlier+'→'+dn.recent}],
+      rows.filter(r=>r.node.target===up.key).sort(byRecent).slice(0,4),
+      up.count+dn.count, convic(up.count+dn.count,2,up.wins-up.losses)));
+  }
+  return out;
+}
+const _CONV_RANK={'High conviction':3,'Building':2,'Early signal':1};
+function buildTheses(rows){
+  let all=[].concat(detDisplacement(rows),detConvergence(rows),detMigration(rows),detRotation(rows),detCrowding(rows));
+  // dedupe by claim, rank by conviction then score
+  const seen=new Set(); all=all.filter(t=>{ if(seen.has(t.claim))return false; seen.add(t.claim); return true; });
+  all.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
+  return all.slice(0,6);
+}
+// Cross-TA meta-themes: a dimension value rising across two or more therapeutic areas
+function crossThemes(){
+  const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
+  const dims=[{fn:n=>n.modality,noun:'modality'},{fn:n=>n.payload,noun:'payload'},{fn:n=>n.cellType,noun:'cell type'}];
+  const theme={};
+  areas.forEach(a=>{ const rows=sigRowsForTA(a);
+    dims.forEach(d=>{ dimMomentum(rows,d.fn).forEach(e=>{ if(e.count<2)return;
+      if(d.noun==='modality'&&GENERIC_MOD.has(e.key))return;   // generic modalities are everywhere — not a signal
+      const id=d.noun+':'+e.key, t=theme[id]||(theme[id]={key:e.key,noun:d.noun,up:[],down:[],count:0,wins:0,losses:0,ev:[]});
+      if(e.dir==='up'){ t.up.push(a); if(e.last)t.ev.push(e.last); }
+      if(e.dir==='down')t.down.push(a);
+      t.count+=e.count; t.wins+=e.wins; t.losses+=e.losses;
+    }); });
+  });
+  const out=Object.values(theme).filter(t=>t.up.length>=2).map(t=>
+    mkThesis(t.down.length?'Cross-TA rotation':'Cross-TA wave',
+      t.key+' is rising across '+t.up.length+' therapeutic areas',
+      t.key+' ('+t.noun+') is gaining ground in '+t.up.slice(0,4).join(', ')+(t.up.length>4?' and more':'')+
+        (t.down.length?(', even as it fades in '+t.down.slice(0,2).join(', ')):'')+
+        ' — a cross-area '+(t.noun==='modality'?'modality wave':t.noun+' shift')+' ('+t.wins+'W/'+t.losses+'L overall).',
+      t.up.slice(0,5).map(a=>({label:a,dir:'up'})),
+      t.ev.sort(byRecent).slice(0,4), t.up.length*4+t.wins, convic(t.count,t.up.length,t.wins-t.losses)));
+  out.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
+  return out.slice(0,5);
+}
+
+/* ---------- rendering ---------- */
+const PAT_CLASS={Displacement:'disp',Convergence:'conv',Migration:'migr',Whitespace:'ws',Crowding:'crowd','Cross-TA wave':'xta','Cross-TA rotation':'xta'};
+function thesisCard(t,opts){
+  opts=opts||{};
+  const c=el('div','thesis '+(PAT_CLASS[t.pattern]||''));
+  let h='<div class="th-top"><span class="th-pat">'+escapeHtml(t.pattern)+'</span>'+
+    '<span class="th-conv cv'+_CONV_RANK[t.conviction]+'">'+escapeHtml(t.conviction)+'</span></div>'+
+    '<div class="th-claim">'+escapeHtml(t.claim)+'</div>'+
+    '<div class="th-narr">'+escapeHtml(t.narrative)+'</div>';
+  if(t.signals&&t.signals.length){
+    h+='<div class="th-sigs">'+t.signals.map(s=>'<span class="th-sig '+(s.dir||'flat')+'">'+
+      (s.dir==='up'?'▲ ':s.dir==='down'?'▼ ':'')+escapeHtml(s.label)+(s.detail?' <i>'+escapeHtml(s.detail)+'</i>':'')+'</span>').join('')+'</div>';
+  }
+  c.innerHTML=h;
+  if(opts.evidence!==false && t.evidence&&t.evidence.length){
+    const ev=el('div','th-ev');
+    t.evidence.forEach(r=>{ const n=r.node;
+      const li=el('div','th-ev-li ev-click'); li.title='Go to this headline';
+      li.innerHTML='<span class="ew">'+escapeHtml(r.week.meta.short||'')+'</span><span class="et">'+
+        withCompany(n.title,n.company,coClass(n))+'</span><span class="ev-go">↪</span>';
+      li.addEventListener('click',()=>{ if(state.cat==='signals') jumpFromSignals(n._uid,r.week); else gotoStory(n._uid,r.week); });
+      ev.appendChild(li);
+    });
+    c.appendChild(ev);
+  }
+  return c;
 }
 function renderSignals(){
   document.getElementById('controls').style.display='none';
   document.getElementById('stage').classList.add('signals-stage');
+  document.getElementById('navPrev').style.display='none';
+  document.getElementById('navNext').style.display='none';
   const track=document.getElementById('track');
-  track.className='track signals'; track.style.transform='none';
-  track.innerHTML='';
+  track.className='track signals'; track.style.transform='none'; track.innerHTML='';
   const intro=el('div','sig-intro');
-  intro.innerHTML='<b>Signals</b> — the big-picture read. For each therapeutic area, which <b>modalities, targets, payloads and immune cell types</b> are gaining or losing ground across the whole timeline. Click a card for the full breakdown.';
+  intro.innerHTML='<b>Signals</b> — the synthesis layer. Not what’s rising and falling one axis at a time, but how those moves <b>blend into theses</b>: what’s displacing what, where the field is converging, how it’s migrating, and which lanes are crowded vs open. Fully computed from the tracked weeks.';
   track.appendChild(intro);
-  // TAs ordered as in the disease view, by total story volume
+  // --- cross-TA meta-themes (top layer) ---
+  const xt=crossThemes();
+  if(xt.length){
+    const head=el('div','sig-sec-head'); head.innerHTML='<h3>The big picture</h3><span>cross-area shifts reshaping development</span>';
+    track.appendChild(head);
+    xt.slice(0,4).forEach(t=>track.appendChild(thesisCard(t)));
+  }
+  // --- per-TA theses (lower layer) ---
+  const head2=el('div','sig-sec-head'); head2.innerHTML='<h3>By therapeutic area</h3><span>click a card for the full thesis set + evidence</span>';
+  track.appendChild(head2);
   const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
-  const sized=areas.map(a=>({a, n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
+  const sized=areas.map(a=>({a,n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
   sized.forEach(({a,n})=>{
-    const S=taSignals(a), syn=sigSynthesis(S);
+    const th=buildTheses(sigRowsForTA(a));
     const card=el('div','sig-card');
-    card.innerHTML='<div class="sig-card-h"><span class="nm">'+escapeHtml(a)+'</span><span class="ct">'+n+' stories</span></div>';
-    if(syn.risers.length||syn.faders.length){
-      const chips=el('div','sig-chips');
-      syn.risers.forEach(e=>chips.insertAdjacentHTML('beforeend','<span class="sig-chip up"><span class="ar">▲</span>'+escapeHtml(e.key)+'</span>'));
-      syn.faders.forEach(e=>chips.insertAdjacentHTML('beforeend','<span class="sig-chip down"><span class="ar">▼</span>'+escapeHtml(e.key)+'</span>'));
-      card.appendChild(chips);
+    card.innerHTML='<div class="sig-card-h"><span class="nm">'+escapeHtml(a)+'</span><span class="ct">'+n+' stories · '+th.length+' theses</span></div>';
+    if(th.length){
+      const lead=th[0];
+      card.insertAdjacentHTML('beforeend','<div class="sig-lead"><span class="th-pat '+(PAT_CLASS[lead.pattern]||'')+'">'+escapeHtml(lead.pattern)+'</span> '+escapeHtml(lead.claim)+'</div>');
+      if(th[1])card.insertAdjacentHTML('beforeend','<div class="sig-lead2">'+escapeHtml(th[1].claim)+'</div>');
     } else {
-      const t=el('div','sig-thin'); t.textContent='No clear directional shift yet — too few stories to call a trend.'; card.appendChild(t);
+      card.insertAdjacentHTML('beforeend','<div class="sig-thin">No multi-signal thesis yet — too few stories.</div>');
     }
-    // a one-line "leading" note from the top modality/payload
-    const topMod=(S.dims.modality[0]), topPay=(S.dims.payload[0]);
-    const bits=[];
-    if(topMod)bits.push('<b>'+escapeHtml(topMod.key)+'</b> leads modalities ('+topMod.count+')');
-    if(topPay)bits.push('<b>'+escapeHtml(topPay.key)+'</b> the top payload');
-    if(bits.length){ const sy=el('div','sig-syn'); sy.innerHTML=bits.join('; ')+'.'; card.appendChild(sy); }
-    const open=el('div','sig-open'); open.textContent='Open full trends →'; card.appendChild(open);
+    card.insertAdjacentHTML('beforeend','<div class="sig-open">Open full read →</div>');
     card.addEventListener('click',()=>openPanel(a,'__signals__'));
     track.appendChild(card);
   });
-  // keep an open panel in sync
   document.body.classList.toggle('has-panel', !!state.panel);
   if(state.panel){ const sp=document.getElementById('sidepanel'); sp.setAttribute('aria-hidden','false'); renderPanel(state.panel.area,state.panel.disease); }
 }
-// far-right breakdown for one TA: every dimension ranked with its trajectory
 function renderSignalsPanel(area){
   const sp=document.getElementById('sidepanel'); sp.innerHTML=''; sp.setAttribute('aria-hidden','false');
-  const S=taSignals(area), syn=sigSynthesis(S);
+  const rows=sigRowsForTA(area), S=taSignals(area), theses=buildTheses(rows);
   const head=el('div','sp-head');
-  head.innerHTML='<div class="sp-crumb">Signals · big-picture trends</div><h2 class="sp-title">'+escapeHtml(area)+'</h2>';
-  const neg=S.rows.filter(r=>r.node.neg).length, adv=S.rows.filter(r=>assetWin(r.node)).length;
+  head.innerHTML='<div class="sp-crumb">Signals · big-picture read</div><h2 class="sp-title">'+escapeHtml(area)+'</h2>';
+  const neg=rows.filter(r=>r.node.neg).length, adv=rows.filter(r=>assetWin(r.node)).length;
   const stats=el('div','sp-stats');
-  stats.innerHTML=spStat(S.rows.length,'stories')+spStat(adv,'advancing','pos')+spStat(neg,'setbacks','neg')+spStat(countWeeksWith(S.rows),'weeks');
+  stats.innerHTML=spStat(rows.length,'stories')+spStat(adv,'advancing','pos')+spStat(neg,'setbacks','neg')+spStat(countWeeksWith(rows),'weeks');
   head.appendChild(stats); sp.appendChild(head);
   const body=el('div','sp-body'); sp.appendChild(body);
-  // synthesis
-  if(syn.risers.length||syn.faders.length){
-    const s=section('What’s moving','the structural shifts over the tracked period');
-    const d=el('div','sp-syn'); let h='';
-    if(syn.risers.length)h+='Gaining ground: '+syn.risers.map(e=>'<b>'+escapeHtml(e.key)+'</b>').join(', ')+'. ';
-    if(syn.faders.length)h+='Losing ground: '+syn.faders.map(e=>'<b>'+escapeHtml(e.key)+'</b>').join(', ')+'.';
-    d.innerHTML=h; s.appendChild(d); body.appendChild(s);
+  // the theses
+  if(theses.length){
+    const s=section('Theses','how the signals blend — ranked by conviction');
+    theses.forEach(t=>s.appendChild(thesisCard(t)));
+    body.appendChild(s);
+  } else {
+    const s=section('Theses','not enough signal yet');
+    const d=el('div','sp-syn'); d.textContent='This area doesn’t yet have enough stories to blend into a multi-signal thesis. The underlying momentum is below.';
+    s.appendChild(d); body.appendChild(s);
   }
-  // one section per dimension
+  // underlying dimension tables (the evidence beneath the theses)
   SIG_DIMS.forEach(dim=>{
-    const arr=(S.dims[dim.key]||[]).filter(e=>e.count>=1).slice(0,10);
+    const arr=(S.dims[dim.key]||[]).slice(0,8);
     if(!arr.length)return;
-    const s=section(dim.label, dim.key==='target'?'most active targets, and their direction':'share of activity and whether it’s rising or fading');
+    const s=section(dim.label,'underlying momentum — share, direction, win/loss');
     const max=Math.max(...arr.map(e=>e.count));
     arr.forEach(e=>{
       const row=el('div','sig-dim-row');
@@ -987,9 +1199,8 @@ function renderSignalsPanel(area){
         '<span class="sig-dim-n">'+e.count+' ('+e.earlier+'→'+e.recent+')</span>'+
         '<span class="sig-dir '+e.dir+'">'+sym+'</span>'+
         '<span class="sig-wl"><span class="w">'+e.wins+'W</span>/<span class="l">'+e.losses+'L</span></span>';
-      // click a dimension row to jump to its most recent headline (in the Diseases view)
       if(e.last){ row.classList.add('ev-click'); row.title='Go to latest: '+stripTags(e.last.node.title).slice(0,60);
-        row.addEventListener('click',()=>jumpFromSignals(e.last.node._uid, e.last.week)); }
+        row.addEventListener('click',()=>jumpFromSignals(e.last.node._uid,e.last.week)); }
       s.appendChild(row);
     });
     body.appendChild(s);
@@ -1013,6 +1224,8 @@ function renderCarousel(){
   document.getElementById('stage').style.display='';
   if(state.cat!=='signals') document.getElementById('stage').classList.remove('signals-stage');
   if(state.cat==='signals'){ renderSignals(); return; }
+  document.getElementById('navPrev').style.display='';
+  document.getElementById('navNext').style.display='';
   document.getElementById('controls').style.display='flex';
   const track=document.getElementById('track');
   track.className='track'; track.style.transform='';   // reset from signals grid
