@@ -2447,7 +2447,7 @@ window.addEventListener('resize',()=>{
    ============================================================ */
 const MQ_MOBILE='(max-width:760px)';
 function isMobile(){return window.matchMedia(MQ_MOBILE).matches;}
-state.m={mode:'week', wsort:(WEEKS.length?WEEKS[WEEKS.length-1].meta.sort:null), metric:'big', ind:null, indQuery:''};
+state.m={mode:'week', wsort:(WEEKS.length?WEEKS[WEEKS.length-1].meta.sort:null), metric:'big', ta:null, ind:null, indQuery:''};
 
 function mDiseaseRows(){ if(!INDEX)INDEX=flatten(); return INDEX.filter(r=>r.cat==='disease'); }
 function mIndKey(r){ const c=r.crumbs; let k=c.length>1?c[c.length-1]:c[0]; return k==='Misc.'?c[0]:k; }
@@ -2461,15 +2461,34 @@ const MKIND={approval:['approval','pos'],'positive data':['positive','pos'],
  'regulatory setback':['setback','neg'],setback:['setback','neg'],
  restructuring:['restructuring','neg'],'in development':['in dev','neu'],update:['update','neu']};
 
-// "Biggest" = the stories that move the field: late stage, large market, hard readouts.
+// A story is "substantive" if there's real news in it (details, a market, a real
+// asset or an efficacy readout) — filters out structural placeholder rows.
+function isSubstantive(n){ return !!(n.details&&n.details.length) || n.mkt!=null || n.asset || !!n.efficacy; }
+
+// Magnitude of a clinical result, parsed from the efficacy string — a big HR,
+// a high ORR, or a large risk reduction is exactly what catches an investor's eye.
+function efficacyBonus(n){
+  const e=((n.efficacy||'')+'').toLowerCase(); if(!e) return 0; let b=0;
+  const hr=e.match(/hr\s*0?\.(\d{1,2})/);           if(hr){const v=parseFloat('0.'+hr[1]); if(v<=0.5)b=Math.max(b,2.6); else if(v<=0.7)b=Math.max(b,1.6);}
+  const orr=e.match(/orr\s*(\d{1,3})%/);            if(orr){const v=+orr[1]; if(v>=60)b=Math.max(b,2); else if(v>=40)b=Math.max(b,1.1);}
+  const rr=e.match(/(\d{1,3})%\s*(?:risk\s*)?reduction/); if(rr){const v=+rr[1]; if(v>=50)b=Math.max(b,2); else if(v>=30)b=Math.max(b,1.1);}
+  return b;
+}
+
+// "Biggest" = what you'd put in front of a biotech investor: the news that moves a
+// franchise. Weighted by what KIND of news it is (a pivotal readout / approval /
+// major deal, not a routine update), how pivotal the stage, the magnitude of the
+// result, and the commercial stakes.
 function scoreBig(n){
-  let s=(n.stageRank||0)*1.4;
-  if(n.mkt) s+=Math.min(6.5, mLog10(n.mkt)*1.7);   // ~750M->4.9, ~10B->6.5
-  const kw={approval:6,'positive data':5,'regulatory filing':3,deal:4,financing:1.5,
-    'negative data':4.5,discontinued:4,'regulatory setback':4.5,setback:2,restructuring:1.5,
-    'in development':1,update:0};
-  s+=(kw[n.newsKind]||0);
-  if(n.interesting) s+=1.6;
+  let s=0;
+  const kw={approval:7,'positive data':6,'negative data':5,'regulatory setback':5,
+    discontinued:4,'regulatory filing':3.5,deal:4.5,financing:2,restructuring:2.5,
+    setback:3,'in development':1.5,update:0.3};
+  s+=(kw[n.newsKind]||0);                          // the news itself
+  s+=(n.stageRank||0)*0.9;                         // how far along (pivotal > preclinical)
+  s+=efficacyBonus(n);                             // how strong the result
+  if(n.mkt) s+=Math.min(7, mLog10(n.mkt)*1.9);     // commercial stakes
+  if(n.interesting) s+=2;                          // big market or notable asset
   return s;
 }
 // "Surprising" = the unexpected: a validated/late program missing or pulled, a
@@ -2537,9 +2556,9 @@ function mobileWeekMode(root){
 
   const body=el('div','m-body'); root.appendChild(body);
   const week=mWeekBySort(state.m.wsort);
-  const rows=mDiseaseRows().filter(r=>r.week===week);
+  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
   const hd=el('div','m-weekhead');
-  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">'+rows.length+' stories</span>';
+  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">top 5 of '+rows.length+'</span>';
   body.appendChild(hd);
   const met=el('div','m-metric');
   const bBig=el('button',state.m.metric==='big'?'on':null,'Biggest<span class="mh">size · stage · readout</span>');
@@ -2555,6 +2574,7 @@ function mobileWeekMode(root){
   requestAnimationFrame(()=>{ const on=bar.querySelector('.m-wk.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); });
 }
 
+// flat list of every indication (for search)
 function mobileInds(){
   const map=new Map();
   mDiseaseRows().forEach(r=>{
@@ -2565,40 +2585,88 @@ function mobileInds(){
   });
   return [...map.values()].sort((a,b)=>b.rows.length-a.rows.length);
 }
+// therapeutic areas, with how many distinct indications and stories each holds
+function mobileTAs(){
+  const map=new Map();
+  mDiseaseRows().forEach(r=>{ const a=r.crumbs[0];
+    let e=map.get(a); if(!e){e={area:a,rows:[],inds:new Set()};map.set(a,e);}
+    e.rows.push(r); e.inds.add(mIndKey(r)); });
+  return [...map.values()].map(e=>({area:e.area,n:e.rows.length,ni:e.inds.size})).sort((a,b)=>b.n-a.n);
+}
+// the indications inside one TA
+function mobileIndsForTA(ta){
+  const map=new Map();
+  mDiseaseRows().filter(r=>r.crumbs[0]===ta).forEach(r=>{ const ind=mIndKey(r);
+    let e=map.get(ind); if(!e){e={area:ta,ind,rows:[]};map.set(ind,e);} e.rows.push(r); });
+  return [...map.values()].sort((a,b)=>b.rows.length-a.rows.length);
+}
+// one indication row (chevron -> timeline)
+function mIndRow(x, withTA){
+  const b=el('button','m-ind');
+  const sub=(x.ind===x.area)?'General / cross-cutting':(withTA?x.area:'');
+  b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(x.ind)+'</span>'+
+    (sub?'<span class="m-ind-ta">'+escapeHtml(sub)+'</span>':'')+'</span>'+
+    '<span class="m-ind-n">'+x.rows.length+'</span>'+
+    '<span class="m-ind-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
+  b.addEventListener('click',()=>{state.m.ind={area:x.area,ind:x.ind};window.scrollTo(0,0);renderMobile();});
+  return b;
+}
 
 function mobileIndMode(root){
   const body=el('div','m-body'); root.appendChild(body);
-  if(state.m.ind){ mobileIndTimeline(body); return; }
+  if(state.m.ind){ mobileIndTimeline(body); return; }       // level 3: timeline
+  if(state.m.ta){ mobileIndListForTA(body); return; }       // level 2: pick an indication
+  // level 1: search box + therapeutic-area list
   const sw=el('div','m-indsearch');
-  const inp=el('input'); inp.type='search'; inp.placeholder='Search an indication…'; inp.value=state.m.indQuery;
+  const inp=el('input'); inp.type='search'; inp.placeholder='Search any indication…'; inp.value=state.m.indQuery;
   sw.appendChild(inp); body.appendChild(sw);
   const list=el('div'); body.appendChild(list);
   const draw=()=>{
     list.innerHTML='';
     const q=state.m.indQuery.trim().toLowerCase();
-    let inds=mobileInds();
-    if(q) inds=inds.filter(x=>x.ind.toLowerCase().includes(q)||x.area.toLowerCase().includes(q));
-    if(!inds.length){ list.appendChild(el('div','m-empty','No indications match that search.')); return; }
-    list.appendChild(el('div','m-sec',(q?'Matches':'All indications')+' · '+inds.length));
-    inds.slice(0,q?60:90).forEach(x=>{
-      const b=el('button','m-ind');
-      const sub=(x.ind===x.area)?'General / cross-cutting':x.area;
-      b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(x.ind)+'</span><span class="m-ind-ta">'+escapeHtml(sub)+'</span></span>'+
-        '<span class="m-ind-n">'+x.rows.length+'</span>'+
-        '<span class="m-ind-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
-      b.addEventListener('click',()=>{state.m.ind={area:x.area,ind:x.ind};window.scrollTo(0,0);renderMobile();});
-      list.appendChild(b);
-    });
+    if(q){   // search cuts across TAs straight to the matching indications
+      const inds=mobileInds().filter(x=>x.ind.toLowerCase().includes(q)||x.area.toLowerCase().includes(q));
+      if(!inds.length){ list.appendChild(el('div','m-empty','No indications match that search.')); return; }
+      list.appendChild(el('div','m-sec','Matches · '+inds.length));
+      inds.slice(0,60).forEach(x=>list.appendChild(mIndRow(x,true)));
+    } else {
+      const tas=mobileTAs();
+      list.appendChild(el('div','m-sec','Therapeutic areas · '+tas.length));
+      tas.forEach(t=>{
+        const b=el('button','m-ind');
+        b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(t.area)+'</span>'+
+          '<span class="m-ind-ta">'+t.ni+' indication'+(t.ni===1?'':'s')+'</span></span>'+
+          '<span class="m-ind-n">'+t.n+'</span>'+
+          '<span class="m-ind-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
+        b.addEventListener('click',()=>{state.m.ta=t.area;window.scrollTo(0,0);renderMobile();});
+        list.appendChild(b);
+      });
+    }
   };
   draw();
   inp.addEventListener('input',e=>{ state.m.indQuery=e.target.value; draw(); });
+}
+
+function mobileIndListForTA(body){
+  const ta=state.m.ta;
+  const head=el('div','m-tl-head');
+  const back=el('button','m-back','<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>');
+  back.addEventListener('click',()=>{state.m.ta=null;window.scrollTo(0,0);renderMobile();});
+  head.appendChild(back);
+  const inds=mobileIndsForTA(ta);
+  const tot=inds.reduce((a,x)=>a+x.rows.length,0);
+  const title=el('div','m-tl-title'); title.innerHTML=escapeHtml(ta)+'<small>'+inds.length+' indications · '+tot+' stories</small>';
+  head.appendChild(title); body.appendChild(head);
+  const sec=el('div','m-sec'); sec.textContent='Pick an indication'; sec.style.marginTop='4px'; body.appendChild(sec);
+  const list=el('div'); body.appendChild(list);
+  inds.forEach(x=>list.appendChild(mIndRow(x,false)));
 }
 
 function mobileIndTimeline(body){
   const sel=state.m.ind;
   const head=el('div','m-tl-head');
   const back=el('button','m-back','<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>');
-  back.addEventListener('click',()=>{state.m.ind=null;renderMobile();});
+  back.addEventListener('click',()=>{state.m.ind=null;window.scrollTo(0,0);renderMobile();});
   head.appendChild(back);
   const rows=mDiseaseRows().filter(r=>r.crumbs[0]===sel.area && mIndKey(r)===sel.ind);
   const tlSub=(sel.ind===sel.area)?'General / cross-cutting':sel.area;

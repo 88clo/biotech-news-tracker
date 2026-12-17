@@ -1176,7 +1176,7 @@ def news_kind(blob, neg, pos, stage_rank):
         return 'setback'
     if re.search(r'(?i:FDA approv|\bapproved\b|accelerated approval|full approval|CHMP positive|positive opinion|cleared)', b):
         return 'approval'
-    if pos or re.search(r'(?i:met (?:the )?(?:primary|co-primary|key)|positive (?:ph|phase|topline|data|readout)|statistically significant|superiority|improved (?:OS|PFS|survival))', b):
+    if pos or _STRONG_POSITIVE_RX.search(b) or re.search(r'(?i:met (?:the )?(?:primary|co-primary|key)|positive (?:ph|phase|topline|data|readout)|statistically significant|superiority|improved (?:OS|PFS|survival))', b):
         return 'positive data'
     if re.search(r'(?i:\bBLA\b|\bNDA\b|\bMAA\b|PDUFA|priority review|filed|submission|rolling)', b):
         return 'regulatory filing'
@@ -1297,8 +1297,52 @@ NEGATIVE_RX = re.compile(
     r'dilutive|down\s?round|'
     r'questions?\s+(?:the\s+)?(?:value|benefit|efficacy|data)|cast(?:s|ing)?\s+doubt'
     r')')
+# Unambiguous WIN signals. If one of these is present, a merely negative-SOUNDING
+# word (often part of a composite endpoint name like "death / ventilation /
+# withdrawal", which the drug is PREVENTING) must not flip the story negative.
+_STRONG_POSITIVE_RX = re.compile(r'(?i:'
+    r'met (?:the )?(?:primary|co-primary|key|all)|hit (?:the )?primary|achieved (?:the )?primary|'
+    r'statistically significant|stat-?sig|superiority|superior to|non-?inferior|'
+    r'FDA approv|accelerated approval|full approval|CHMP positive|positive opinion|breakthrough (?:therapy|designation)|'
+    r'\bHR\s*(?:of\s*)?0?\.[0-6]\d?\b|hazard ratio\s*(?:of\s*)?0?\.[0-6]|'      # HR <=~0.69 => clear benefit
+    r'risk reduction|reduc(?:ed|es|tion)\s+(?:the\s+)?risk|'
+    r'significant(?:ly)?\s+(?:reduc|improv|slow|lower|decreas|prolong)|'
+    r'improved?\s+(?:OS|PFS|survival|RFS|DFS|EFS)|'
+    r'\bORR\b[^.]*\b[3-9]\d%|complete response rate|durable response)')
+
+# HARD negatives: outcomes that are genuinely bad regardless of any positive words
+# (a real miss, a regulatory rejection, a discontinuation, layoffs, a recall...).
+# These always mark a story negative. Everything else in NEGATIVE_RX is "soft".
+_HARD_NEGATIVE_RX = re.compile(r'(?i:'
+    r'\bfail(?:s|ed|ing)?\b(?!\s+(?:detection|mode|analysis))|'
+    r'misse[ds]?\s+(?:the\s+|its\s+|all\s+)?(?:primary|key|co-primary|secondary|endpoint)|'
+    r'did\s?n[o\u2019\']?t\s+meet|does not meet|not meet(?:ing)?\s+(?:the\s+)?(?:primary|endpoint)|'
+    r'negative\s+(?:opinion|topline|result|data|read)|'
+    r'\bCRL\b(?!\s+(?:collaborat|partner))|complete response letter|not[- ]approvable|refus(?:e|al) to file|\bRTF\b|'
+    r'(?:FDA|EMA|CHMP|regulators?)\s+reject|reject(?:s|ed)\s+(?:the\s+)?(?:application|filing|BLA|NDA|approval)|'
+    r'clinical hold|\bhalt(?:s|ed|ing)?\b|warning letter|boxed warning|black box|'
+    r'discontinu(?:e|es|ed|ing)\b(?!\s*\d{4})|terminat(?:e|es|ed|ion)|deprioriti[sz]|shelv(?:e|ed|ing)|scrap(?:s|ped)?|abandon(?:s|ed)?|'
+    r'withdraw(?:s|n|ing|al)?\s+(?:its\s+|the\s+)?(?:application|filing|drug|label|approval|indication|product|bla|nda|maa|from (?:the )?market)|withdrew|'
+    r'voluntary recall|product recall|recall of|'
+    r'lay(?:s|ing)?\s?off|laid off|layoffs?|cut\s+\d+%?\s+(?:of\s+)?staff|cuts?\s+staff|'
+    r'winding down|wind down|shut(?:ting)?\s+down|bankrupt|insolven|going concern|'
+    r'treatment-related death|tx-related death|patient death|'
+    r'\bsetback\b|blow to\b|slash(?:es|ed)?\s+(?:guidance|forecast|staff|workforce|headcount)|'
+    r'cut\s+(?:fy\d+\s+)?(?:revenue\s+)?guidance|'
+    r'\btrivial\b|\bme-too\b|not\s+(?:clinically\s+)?meaningful|no\s+meaningful\s+(?:benefit|improvement|difference)|'
+    r'fell?\s+short|falls?\s+short|short of\s+(?:expectations|the\s+bar)|below\s+expectations|'
+    r'patent\s+cliff|loss of exclusivity|(?:patent|claims?)\s+(?:invalidat|struck down|ruled invalid)'
+    r')')
+
 def is_negative(blob):
-    return bool(NEGATIVE_RX.search(blob))
+    # A genuinely bad outcome is always negative.
+    if _HARD_NEGATIVE_RX.search(blob):
+        return True
+    # A merely negative-sounding word only counts if there's no clear win in the
+    # same headline (guards against composite-endpoint words like "withdrawal").
+    if NEGATIVE_RX.search(blob):
+        return not bool(_STRONG_POSITIVE_RX.search(blob))
+    return False
 
 # Leading company / sponsor name of a headline (for the highlight on big,
 # non-negative stories). Handles single names, camelCase (eGenesis), acronyms
@@ -1407,7 +1451,7 @@ def parse_week(path, meta):
         stage, stage_rank = extract_stage(blob)
         modality = extract_modality(blob)
         asset = is_asset_story(blob, modality, stage_rank)
-        positive = bool(_POSITIVE_RX.search(blob)) and not neg
+        positive = (bool(_POSITIVE_RX.search(blob)) or bool(_STRONG_POSITIVE_RX.search(blob))) and not neg
         # market status: quantified / unquantified drug-or-concept / not-applicable
         if mk is not None:
             mstatus = 'quant'
