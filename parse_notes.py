@@ -1168,7 +1168,7 @@ def news_kind(blob, neg, pos, stage_rank):
         return 'discontinued'
     if neg and re.search(r'(?i:fail|missed? (?:the )?(?:primary|endpoint)|did ?n[o\u2019\']?t meet|does not meet|negative (?:data|topline|result))', b):
         return 'negative data'
-    if neg and re.search(r'(?i:\bCRL\b|not[- ]approvable|clinical hold|withdraw|rejected)', b):
+    if neg and (re.search(r'(?i:\bCRL\b|not[- ]approvable|clinical hold|withdraw|rejected)', b) or _DELAY_RX.search(b)):
         return 'regulatory setback'
     if neg and re.search(r'(?i:lay ?off|cut \d|cut staff|restructur|going concern)', b):
         return 'restructuring'
@@ -1334,9 +1334,22 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'patent\s+cliff|loss of exclusivity|(?:patent|claims?)\s+(?:invalidat|struck down|ruled invalid)'
     r')')
 
+# Regulatory / development DELAYS and DATA-INTEGRITY flags. These are bad news
+# even when the underlying asset has positive data (the delay IS the story), so
+# they count as hard negatives. Scoped to a regulatory/dev milestone or to data
+# so it never catches good phrases like "delays disease progression".
+_DELAY_RX = re.compile(r'(?i:'
+    r'(?:filing|submission|resubmission|approval|launch|readout|decision|review|pdufa|\bbla\b|\bnda\b|\bmaa\b|data)\s+'
+      r'(?:is\s+|was\s+|been\s+|now\s+|further\s+)?(?:delay|push(?:ed)?\s+back|slip(?:ped|s)?|postpon|on hold)|'
+    r'(?:delay|postpon)(?:s|ed|ing|ement)?\s+(?:the\s+|its\s+|a\s+|their\s+)?'
+      r'(?:filing|submission|resubmission|approval|launch|readout|decision|review|pdufa|bla|nda|maa|trial|program)|'
+    r'push(?:es|ed)?\s+back\s+(?:the\s+|its\s+)?(?:filing|submission|approval|launch|readout|decision|pdufa|timeline)|'
+    r'data\s+discrepanc|discrepanc(?:y|ies)\s+in\b|inconsistenc(?:y|ies)\s+in\s+(?:the\s+)?data|'
+    r'data[- ]integrity\s+(?:concern|issue|question|problem)|flagged\s+(?:data|discrepanc))')
+
 def is_negative(blob):
     # A genuinely bad outcome is always negative.
-    if _HARD_NEGATIVE_RX.search(blob):
+    if _HARD_NEGATIVE_RX.search(blob) or _DELAY_RX.search(blob):
         return True
     # A merely negative-sounding word only counts if there's no clear win in the
     # same headline (guards against composite-endpoint words like "withdrawal").
