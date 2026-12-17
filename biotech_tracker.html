@@ -2558,42 +2558,52 @@ function targetHi(r){
   return d||tgt||null;
 }
 // Minimal disease tokens — highlight the shortest term that names the indication.
-const _DIS_ABBR=/\b(?:m?(?:CRPC|PDAC|TNBC|CRC|NSCLC|BC|UC)|SCLC|HNSCC|SCCHN|DLBCL|GIST|GBM|HCC|RCC|AML|CLL|CML|MDS|NHL|MM|DMD|SMA|ALS|ASCVD|HCM|HFpEF|HFrEF|ATTR(?:-CM|-PN)?|IgAN|FSGS|CKD|COPD|IPF|MASH|NASH|T1D|T2D|SCD|ITP|PNH|AATD|DME|nAMD|wAMD|AMD|SAD|MDD|TRD|GAD|OCD|PTSD|ADHD|NMOSD|NET|BTC|CSCC|BCC|HS|VMS|FOP|FSHD|HHT|HLH|PWS|TED|SCA|MG|PsA|SLE|SSc|RA|MS|AD|PD|UC|CD|OC|EC|GC|PV|MF|CF)\b/;
+// Disease abbreviations (case-sensitive so "TR" != "tr" in transcatheter, and
+// "PD" doesn't match the PD-1 target). Prefixable onc abbreviations carry an
+// optional sq/nsq/m so sqNSCLC and mCRPC are captured whole.
+const _DIS_ABBR=/\b(?:(?:sq|nsq|m)?(?:NSCLC|SCLC|CRPC|PDAC|TNBC|CRC|HCC|RCC)|HNSCC|SCCHN|DLBCL|GIST|GBM|AML|CLL|CML|MDS|NHL|CVID|PROC|MM|DMD|SMA|ALS|ASCVD|HCM|HFpEF|HFrEF|ATTR(?:-CM|-PN)?|IgAN|FSGS|CKD|COPD|IPF|MASH|NASH|T1D|T2D|SCD|ITP|PNH|AATD|DME|nAMD|wAMD|AMD|SAD|MDD|TRD|GAD|OCD|PTSD|ADHD|NMOSD|NET|BTC|CSCC|BCC|HS|VMS|FOP|FSHD|HHT|HLH|PWS|TED|SCA|gMG|MG|PsA|SLE|SSc|RA|MS|AD|UC|CD|OC|EC|GC|PV|MF|CF|TR|MR|BC|PD(?!-))\b/;
+const _DIS_PHRASE=/\b(?:prostate|breast|lung|ovarian|gastric|bladder|cervical|endometrial|colorectal|pancreatic|liver|kidney|renal|thyroid|es(?:o|oe)phageal|gastroesophageal|head and neck|skin|anal|biliary|uterine|testicular|brain|bone|gallbladder) cancer\b/i;
 const _DIS_WORD=/\b(?:obesity|melanoma|mesothelioma|sarcoma|glioblastoma|lymphoma|myelofibrosis|leukemia|migraine|asthma|lupus|epilepsy|narcolepsy|schizophren\w*|depression|vitiligo|glaucoma|uveitis|sarcoidosis|cachexia|hypertension|diabetes|dyslipidemia|atherosclerosis|cardiomyopathy|bronchiectasis|hepatitis|influenza|measles|ebola|hemophilia|angioedema|menopause|osteoarthritis|psoriasis|eczema|dermatitis|nephropathy|nephritis|vasculitis|myositis|achondroplasia|alzheimer(?:['\u2019]s)?|parkinson(?:['\u2019]s)?|huntington(?:['\u2019]s)?|cushing(?:['\u2019]s)?|crohn(?:['\u2019]s)?|fabry|gaucher|pompe|stargardt|prader-?willi|duchenne|covid(?:-19)?|hiv|stroke|retinopathy|dystrophy|ataxia|neuropathy|carcinoma|myeloma|cholangiocarcinoma|cirrhosis|fibrosis|colitis|rosacea|gout|anemia|thalassemia|porphyria|amyloidosis|myasthenia|hidradenitis)\b/i;
-function minimalDisease(src){
-  if(!src) return null;
-  let m=_DIS_ABBR.exec(src); if(m) return m[0];
-  m=_DIS_WORD.exec(src); if(m) return m[0];
-  return null;
+// find every disease token in txt[start,end) -> [{index,len}], non-overlapping
+function findDiseases(txt,start,end){
+  const region=txt.slice(start,end); const hits=[];
+  const scan=(rx,ci)=>{ const g=new RegExp(rx.source,ci?'gi':'g'); let m;
+    while((m=g.exec(region))){ hits.push({index:start+m.index,len:m[0].length}); if(g.lastIndex===m.index)g.lastIndex++; } };
+  scan(_DIS_ABBR,false); scan(_DIS_PHRASE,true); scan(_DIS_WORD,true);
+  hits.sort((a,b)=>a.index-b.index||b.len-a.len);
+  const out=[]; hits.forEach(h=>{ if(!out.some(o=>h.index<o.index+o.len&&o.index<h.index+h.len)) out.push(h); });
+  return out;
 }
-function topTerm(r){
+// indication highlight ranges: the disease(s) in the "for <X>:" clause; if that
+// clause names none, scan the whole headline (multi-indication roundups)
+function topHighlights(r){
   const txt=stripTags(r.node.title);
-  const slotM=txt.match(/\bfor\s+(.+)/i);
-  // crisp disease token in the "for <X>" slot, then anywhere in the title
-  const dis=minimalDisease(slotM?slotM[1]:'') || minimalDisease(txt); if(dis) return dis;
-  const d=indicationTerm(txt); if(d) return d;           // else the cleaned slot phrase
-  const ind=mIndKey(r);
-  if(ind && new RegExp('\\b'+esc(ind),'i').test(txt)) return ind;
-  return null;
-}
-// wrap the first occurrence of `term` in the title HTML with a styled span
-function hiInTitle(html, term, cls){
-  if(!term) return html;
-  const div=document.createElement('div'); div.innerHTML=html;
-  const rx=new RegExp('('+esc(term)+')','i'); let done=false;
-  (function rec(node){
-    for(const child of [...node.childNodes]){
-      if(done) return;
-      if(child.nodeType===3){
-        if(rx.test(child.nodeValue)){
-          const span=document.createElement('span');
-          span.innerHTML=child.nodeValue.replace(rx,'<span class="'+cls+'">$1</span>');
-          child.replaceWith(...span.childNodes); done=true; return;
-        }
-      } else if(child.nodeType===1){ rec(child); }
+  const fm=txt.match(/\bfor\s+/i);
+  if(fm){
+    const start=fm.index+fm[0].length, c=txt.indexOf(':',start);
+    if(c>=0){   // a real indication clause ("... for <X>: <news>")
+      const hits=findDiseases(txt,start,c); if(hits.length) return hits.slice(0,4);
+      const d=indicationTerm(txt); if(d && (c-start)<=48){ const i=txt.indexOf(d,start); if(i>=0&&i<c) return [{index:i,len:d.length}]; }
     }
-  })(div);
-  return div.innerHTML;
+  }
+  const all=findDiseases(txt,0,txt.length); if(all.length) return all.slice(0,4);   // roundups / no clause
+  const ind=mIndKey(r); if(ind){ const m=new RegExp('\\b'+esc(ind),'i').exec(txt); if(m) return [{index:m.index,len:ind.length}]; }
+  return [];
+}
+// target highlight range: the mechanism/target descriptor, first occurrence
+function targetRanges(r){
+  const txt=stripTags(r.node.title); const term=targetHi(r); if(!term) return [];
+  const m=new RegExp(esc(term),(/[a-z]/.test(term)&&!/[A-Z]/.test(term))?'i':'').exec(txt);
+  return m?[{index:m.index,len:term.length}]:[];
+}
+// rebuild the (tag-free) title, wrapping the given ranges in a styled span
+function hiRanges(text, ranges, cls){
+  if(!ranges||!ranges.length) return escapeHtml(text);
+  const rs=ranges.slice().sort((a,b)=>a.index-b.index);
+  let out='', pos=0;
+  rs.forEach(rg=>{ if(rg.index<pos) return; out+=escapeHtml(text.slice(pos,rg.index));
+    out+='<span class="'+cls+'">'+escapeHtml(text.slice(rg.index,rg.index+rg.len))+'</span>'; pos=rg.index+rg.len; });
+  out+=escapeHtml(text.slice(pos)); return out;
 }
 
 function mStoryCard(r, rank, hi){
@@ -2604,7 +2614,7 @@ function mStoryCard(r, rank, hi){
   if(rank!=null) head.appendChild(el('span','m-rank',String(rank)));
   const body=el('div','m-card-body');
   const t=el('div','m-title'+(n.neg?' neg':''));
-  t.innerHTML=(hi&&hi.term)?hiInTitle(n.title,hi.term,hi.cls):withCompany(n.title,n.company,coClass(n));
+  t.innerHTML=(hi&&hi.ranges&&hi.ranges.length)?hiRanges(stripTags(n.title),hi.ranges,hi.cls):withCompany(n.title,n.company,coClass(n));
   appendMkt(t,n);
   body.appendChild(t);
   const meta=el('div','m-meta');
@@ -2657,7 +2667,7 @@ function mobileWeekMode(root){
 
   const ranked=rows.map(r=>({r,s:scoreInsight(r.node)})).sort((a,b)=>b.s-a.s).slice(0,10);
   if(!ranked.length){ body.appendChild(el('div','m-empty','No stories indexed for this week.')); }
-  else ranked.forEach((x,i)=>body.appendChild(mStoryCard(x.r,i+1,{term:topTerm(x.r),cls:'m-hi-ind'})));
+  else ranked.forEach((x,i)=>body.appendChild(mStoryCard(x.r,i+1,{ranges:topHighlights(x.r),cls:'m-hi-ind'})));
   attachWeekSwipe(body);
   // continuous slide-in for the week we just moved to (matches the swipe direction)
   if(state.m._slide){
@@ -2912,7 +2922,7 @@ function mobileIndTimeline(body){
   [...byW.values()].sort((a,b)=>b.week.meta.sort-a.week.meta.sort).forEach(g=>{
     const gp=el('div','m-wkgroup');
     gp.appendChild(el('div','m-wkgroup-label',escapeHtml(g.week.meta.label)));
-    g.rows.map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null,{term:targetHi(x.r),cls:'m-hi-tgt'})));
+    g.rows.map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null,{ranges:targetRanges(x.r),cls:'m-hi-tgt'})));
     body.appendChild(gp);
   });
 }
