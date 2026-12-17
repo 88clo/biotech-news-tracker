@@ -1347,9 +1347,26 @@ _DELAY_RX = re.compile(r'(?i:'
     r'data\s+discrepanc|discrepanc(?:y|ies)\s+in\b|inconsistenc(?:y|ies)\s+in\s+(?:the\s+)?data|'
     r'data[- ]integrity\s+(?:concern|issue|question|problem)|flagged\s+(?:data|discrepanc))')
 
+# Safety signals that make a story negative: a non-zero count of deaths,
+# treatment-related deaths, SAEs, or a flagged safety signal. Guarded so "0
+# deaths" / "no SAEs" (reassuring) and composite-endpoint "death" don't trip it.
+_SAFETY_RX = re.compile(
+    r'(?<![0-9])\b[1-9]\d*\s+(?:patient\s+|treatment-related\s+|drug-related\s+|new\s+|additional\s+|reported\s+)?deaths\b'
+    r'|(?i:(?:patient|treatment-related|tx-related|drug-related|on-treatment)\s+deaths?\b'
+    r'|(?<!no\s)\bSAEs\b'
+    r'|(?<!no\s)serious\s+adverse\s+events\b'
+    r'|safety\s+(?:signal|concern|hold)\b'
+    r'|\bAEMS\s+(?:signal|database)'
+    r'|(?:fatal|life-threatening)\s+(?:adverse|toxicit|event))')
+
 def is_negative(blob):
     # A genuinely bad outcome is always negative.
     if _HARD_NEGATIVE_RX.search(blob) or _DELAY_RX.search(blob):
+        return True
+    # A safety signal makes the story negative only when it isn't paired with a
+    # clear win (an efficacy win with a safety note is mixed, not wholly negative
+    # — the frontend reddens just the safety clause there).
+    if _SAFETY_RX.search(blob) and not _STRONG_POSITIVE_RX.search(blob):
         return True
     # A merely negative-sounding word only counts if there's no clear win in the
     # same headline (guards against composite-endpoint words like "withdrawal").

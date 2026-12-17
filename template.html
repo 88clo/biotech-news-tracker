@@ -2542,18 +2542,28 @@ function indicationTerm(titleText){
 }
 // The target/mechanism is the descriptor right before the modality keyword.
 const _MODWORD=/\b(?:inhibitor|antibody|antibodies|ADC|TCE|bispecific|trispecific|biparatopic|TKI|degrader|agonist|antagonist|mAb|conjugate|modulator|blocker|activator|engager|vaccine|oligonucleotide|ASO|siRNA|RLT|radioligand|superagonist|PROTAC|glue|editor|therapy)\b/i;
-const _ADJWORD=/^(?:oral|iv|sc|intrathecal|subcutaneous|selective|novel|next-?gen(?:eration)?|first-in-class|potent|macrocyclic|allosteric|reversible|irreversible|covalent|bifunctional|autologous|allogeneic|in|vivo|vitro|proximity-based|topo|topo1|topo-1|payload|exatecan|dxd|i)$/i;
+const _ADJWORD=/^(?:oral|iv|sc|intrathecal|subcutaneous|selective|novel|next-?gen(?:eration)?|first-in-class|potent|macrocyclic|allosteric|reversible|irreversible|covalent|bifunctional|autologous|allogeneic|in|vivo|vitro|proximity-based|topo|topo1|topo-1|payload|exatecan|dxd|i|receptor|receptors|channel|channels|protein|antigen|enzyme|axis|pathway|extended-release|long-acting|bitter-taste|cortisol|dual|triple|pan)$/i;
 function targetTerm(titleText){
   const m=_MODWORD.exec(titleText); if(!m) return null;
   const toks=titleText.slice(0,m.index).trim().split(/\s+/);
   let i=toks.length-1; while(i>0 && _ADJWORD.test(toks[i])) i--;
-  const t=(toks[i]||'').replace(/[’'`]s$/,'');
+  const t=(toks[i]||'').replace(/[\u2019'`]s$/,'');
   return t.length>=2?t:null;
+}
+// From a slash-list target ("GPR93/CCK-A/bitter-taste"), keep the whole thing
+// when every part is a real target (EGFR/HER3), else the lead gene token (GPR93).
+function cleanTargetTok(t){
+  if(t.indexOf('/')<0) return t;
+  const parts=t.split('/');
+  const isTgt=p=>/[A-Z]/.test(p) && !/^[a-z-]+$/.test(p) && !_TGT_JUNK.test(p);
+  if(parts.every(isTgt)) return t;
+  const lead=parts.find(p=>/[A-Z]/.test(p) && (/\d/.test(p) || /[A-Z].*[A-Z]/.test(p)) && !_TGT_JUNK.test(p));
+  return lead || parts.find(isTgt) || t;
 }
 const _TGT_JUNK=/^(?:protein|proteins|target|targets|pathway|receptor|receptors|cell|cells|tumou?r|tumou?rs|disease|cancer|antigen|enzyme|kinase|channel|factor|the|a|an|oral|iv|sc|novel|degrader|inhibitor|agent|therapy|molecule|complex|axis|signal(?:l?ing)?)$/i;
 function targetHi(r){
   const txt=stripTags(r.node.title);
-  let d=targetTerm(txt); if(d && _TGT_JUNK.test(d)) d=null;
+  let d=targetTerm(txt); if(d) d=cleanTargetTok(d); if(d && _TGT_JUNK.test(d)) d=null;
   if(d && /[A-Z0-9]/.test(d) && /[A-Za-z]/.test(d)) return d;      // target-like descriptor
   const tgt=(r.node.target && r.node.target!=='None' && !_TGT_JUNK.test(r.node.target))?r.node.target:null;
   if(tgt && new RegExp('\\b'+esc(tgt),'i').test(txt)) return tgt;
@@ -2621,7 +2631,7 @@ const _NEG_PHRASE=new RegExp([
   '(?:filing|submission|approval|launch|readout|decision|review|pdufa|bla|nda|maa)\\s+(?:is\\s+|was\\s+|been\\s+|now\\s+|further\\s+)?(?:delay|push(?:ed)?\\s+back|slip(?:ped|s)?|postpon)',
   '(?:delay|postpon)(?:s|ed|ing|ement)?\\s+(?:the\\s+|its\\s+|a\\s+)?(?:filing|submission|approval|launch|readout|decision|review|pdufa|bla|nda|maa)',
   'data\\s+discrepanc','discrepanc(?:y|ies)\\s+in\\b','data[-\\s]integrity\\s+(?:concern|issue|violation|problem)',
-  'safety\\s+(?:signal|concern|issue)','fell?\\s+short','falls?\\s+short','short\\s+of\\b','below\\s+expectations',
+  'fell?\\s+short','falls?\\s+short','short\\s+of\\b','below\\s+expectations',
   'underwhelm\\w*','disappoint\\w*'
 ].join('|'),'i');
 // Split a headline into clauses (at ; : and contrastive conjunctions) and return
