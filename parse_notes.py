@@ -1044,6 +1044,24 @@ def extract_cell_type(blob):
             return name
     return None
 
+# LIMITATION signals — a reason a drug/target is suboptimal and therefore a place a
+# better molecule could win. The most actionable developer signal is a VALIDATED
+# target with a fixable flaw. Each tag carries the "engineering opening" it implies.
+_LIMITATION = [
+    ('safety',       r'(?i:black[- ]box|boxed warning|hepatotox|cardiotox|neurotox|\bCRS\b|cytokine release|\bICANS\b|cytopenia|neutropenia|thrombocytopenia|\btoxicit|safety (?:signal|concern|issue|risk)|grade [34]|serious adverse|\bSAE\b|dose-?limiting|\bDLT\b|discontinu\w* (?:due to|for) (?:a |an )?(?:adverse|tox|safety)|treatment-related death|\bfatal\b|bleeding risk|\bQT\b prolong|off-?target tox)'),
+    ('tolerability', r'(?i:tolerabilit|poorly tolerated|discontinuation rate|dose reduction|GI (?:side effects|intolerance)|nausea|injection-site)'),
+    ('resistance',   r'(?i:acquired resistance|resistance mutation|\bresistan|relaps\w+|refractory|progress\w+ on|treatment escape|bypass)'),
+    ('durability',   r'(?i:durabilit|short-?lived|loss of response|response wanes?|not durable|rebound|lack of durability)'),
+    ('incomplete',   r'(?i:incomplete (?:response|engagement|target)|partial (?:response|engagement)|ceiling|leaves? .{0,20}on the table|suboptimal|under-?dosing|insufficient (?:engagement|inhibition)|shallow response)'),
+    ('convenience',  r'(?i:\bIV\b|intravenous|weekly dosing|frequent dosing|infusion burden|injection burden|every (?:two|three|2|3) weeks)'),
+    ('manufacturing',r'(?i:manufactur|vein-?to-?vein|supply constrain|cost of goods|\bCOGS\b|scalab)'),
+    ('narrow',       r'(?i:narrow label|only in|limited to|subset of patients|biomarker-?restricted|fails in|no benefit in)'),
+]
+_LIMITATION = [(n, re.compile(p)) for n, p in _LIMITATION]
+def extract_limitations(blob):
+    out = [name for name, rx in _LIMITATION if rx.search(blob)]
+    return out or None
+
 # Drug target / pathway (for the mechanism landscape and the breakthrough brief).
 # Curated high-frequency biotech targets; first match wins. Case-sensitive so
 # acronyms don't match lowercase words. Edit/extend as coverage grows.
@@ -1407,6 +1425,7 @@ def parse_week(path, meta):
             'company': extract_company(node['full_text']),
             'modality': modality, 'target': extract_target(blob),
             'payload': extract_payload(blob), 'cellType': extract_cell_type(blob),
+            'limitations': extract_limitations(blob),
             'stage': stage, 'stageRank': stage_rank,
             'newsKind': news_kind(blob, neg, positive, stage_rank),
             'efficacy': extract_efficacy(blob),
