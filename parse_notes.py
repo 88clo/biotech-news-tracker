@@ -434,6 +434,7 @@ _DP_RAW = {
     ('Sarcoma', r'(?i:sarcoma)'),
     ('TGCT', r'TGCT|(?i:tenosynovial|giant cell tumou?r)'),
     ('Systemic mastocytosis', r'(?i:mastocytosis|KIT D816V)'),
+    ('GIST', r'GIST|(?i:gastrointestinal stromal)'),
     ('Essential thrombocythemia', r'\bET\b|(?i:essential thrombocythemia|thrombocythemia)'),
     ('Cancer cachexia', r'(?i:cachexia)'),
     ('Multi-cancer detection', r'MCED|(?i:multi.?cancer|early detection|surveillance)'),
@@ -573,6 +574,7 @@ _DP_RAW = {
     ('Spinal muscular atrophy', r'\bSMA\b|(?i:spinal muscular)'),
     ('Myasthenia gravis', r'(?i:myasthenia)'),
     ('Myotonic dystrophy', r'DM1|(?i:myotonic)'),
+    ('Limb-girdle (LGMD)', r'LGMD|(?i:limb-?girdle)'),
  ],
  'Respiratory': [
     ('AATD', r'AATD|(?i:alpha-?1\s*antitrypsin|alpha1-antitrypsin)'),
@@ -594,11 +596,13 @@ _DP_RAW = {
     ('Bipolar', r'(?i:bipolar)'),
     ('ADHD', r'ADHD'),
     ('Substance use', r'\bOUD\b|(?i:opioid use|addiction|psilocybin)'),
+    ('PTSD', r'PTSD|(?i:post-?traumatic)'),
  ],
  'Pain': [
     ('Migraine', r'CGRP|(?i:migraine)'),
     ('Acute / post-surgical pain', r'Nav1\.8|(?i:post-surgical|acute pain)'),
     ('CRPS', r'CRPS'),
+    ('Neuropathic pain', r'CIPN|(?i:neuropathic|chemo.?induced|diabetic neuropath)'),
  ],
  'Skin': [
     ('Atopic dermatitis', r'\bAD\b|(?i:atopic dermatitis|atopic|eczema)'),
@@ -1496,6 +1500,14 @@ def read_lines(path):
     md = subprocess.run(['pandoc', '-t', 'markdown', '--wrap=none', path],
                         capture_output=True, text=True, check=True).stdout
     lines = []
+    # Bullet nesting is derived from RELATIVE indentation via a stack, not from a
+    # fixed spaces-per-level divisor. Different pandoc versions indent nested
+    # bullets by different amounts (2, 3 or 4 spaces), and a hardcoded "// 4"
+    # silently collapses a detail bullet to level 0 when the build machine's
+    # pandoc indents by 2 -- which promotes it to a bogus standalone story. The
+    # stack maps each distinct indent depth to an ordinal level, so the tree is
+    # identical no matter what unit pandoc chose.
+    stack = []  # ascending leading-space counts; stack[i] -> level i
     for ln in md.splitlines():
         if not ln.strip():
             continue
@@ -1503,9 +1515,14 @@ def read_lines(path):
             continue
         if ln.strip().startswith('<!--'):
             continue
-        m = re.match(r'^( *)-\s+(.*)$', ln)
+        m = re.match(r'^( *)[-*+]\s+(.*)$', ln)
         if m:
-            level = len(m.group(1)) // 4
+            sp = len(m.group(1))
+            while stack and sp < stack[-1]:
+                stack.pop()
+            if not stack or sp > stack[-1]:
+                stack.append(sp)
+            level = len(stack) - 1
             lines.append(('bullet', level, m.group(2)))
         else:
             # non-bullet, non-blank line
