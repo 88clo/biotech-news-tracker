@@ -1265,7 +1265,7 @@ def extract_efficacy(blob):
 # Nature of the news (for the "concepts rising vs failing" summaries).
 def news_kind(blob, neg, pos, stage_rank):
     b = blob
-    if re.search(r'(?i:discontinu|terminat|shelv|wind(?:ing)? down|deprioriti)', b):
+    if re.search(r'(?i:discontinu|terminat|shelv|wind(?:ing)? down|shut(?:s|ting)?\s*down|shutdown|deprioriti|scrap(?:s|ped)?|abandon(?:s|ed)?)', b):
         return 'discontinued'
     if neg and re.search(r'(?i:fail|missed? (?:the )?(?:primary|endpoint)|did ?n[o\u2019\']?t meet|does not meet|negative (?:data|topline|result))', b):
         return 'negative data'
@@ -1377,7 +1377,7 @@ NEGATIVE_RX = re.compile(
     r'(?:FDA|EMA|CHMP|regulators?)\s+reject|reject(?:s|ed)\s+(?:the\s+)?(?:application|filing|BLA|NDA|approval)|'
     r'withdraw(?:s|n|al|ing)?|delist|'
     r'lay(?:s|ing)?\s?off|laid off|layoffs?|cut\s+\d+%?\s+(?:of\s+)?staff|cuts?\s+staff|'
-    r'winding down|wind down|shut(?:ting)?\s+down|bankrupt|insolven|'
+    r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|'
     r'warning letter|boxed warning|black box|patient death|'
     r'treatment-related death|tx-related death|voluntary recall|product recall|recall of|'
     r'\bsuspend(?:s|ed)?\b|\bpaus(?:e|ed|ing)\b|scrap(?:s|ped)?|abandon(?:s|ed)?|'
@@ -1386,6 +1386,12 @@ NEGATIVE_RX = re.compile(
     # --- critical framing / "not differentiated" / IP challenges ---
     r'\btrivial\b|\bme-too\b|'
     r'not\s+(?:clinically\s+)?meaningful|no\s+meaningful\s+(?:benefit|improvement|difference)|'
+    # efficacy failure: "no (stat-sig) difference/separation" on an endpoint (soft, so a
+    # mixed headline with a clear win -- e.g. PFS win but "no OS separation" -- keeps its
+    # win and only the caveat clause reddens); NOT a reassuring "no difference in safety".
+    r'no\s+(?:stat-?sig(?:nificant)?\s+|statistically\s+significant\s+|significant\s+|clinically\s+meaningful\s+|meaningful\s+|notable\s+)?difference\b(?!\s+in\s+(?:safety|adverse|ae|aes|tolerab|discontinu|serious|bleeding|injection))|'
+    r'no\s+(?:os|pfs|dfs|efs|efficacy|survival|significant|stat-?sig(?:nificant)?|meaningful|clear)?\s*separation\b|'
+    r'did\s?n[o\u2019\']?t\s+separate|failed\s+to\s+separate|'
     r'lack(?:s|ing)?\s+(?:clinical\s+|meaningful\s+)?(?:benefit|differentiation|efficacy|meaningful)|'
     r'(?:not|hardly|barely)\s+(?:clinically\s+)?differentiat|'
     r'(?:fail(?:s|ed|ing)?|does\s?n[o’\']?t|not\s+enough)\s+to\s+(?:justify|warrant|differentiate|support)|'
@@ -1429,7 +1435,7 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'withdraw(?:s|n|ing|al)?\s+(?:its\s+|the\s+)?(?:application|filing|drug|label|approval|indication|product|bla|nda|maa|from (?:the )?market)|withdrew|'
     r'voluntary recall|product recall|recall of|'
     r'lay(?:s|ing)?\s?off|laid off|layoffs?|cut\s+\d+%?\s+(?:of\s+)?staff|cuts?\s+staff|'
-    r'winding down|wind down|shut(?:ting)?\s+down|bankrupt|insolven|going concern|'
+    r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|going concern|'
     r'treatment-related death|tx-related death|patient death|'
     r'\bsetback\b|blow to\b|slash(?:es|ed)?\s+(?:guidance|forecast|staff|workforce|headcount)|'
     r'cut\s+(?:fy\d+\s+)?(?:revenue\s+)?guidance|'
