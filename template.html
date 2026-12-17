@@ -628,6 +628,13 @@ body.has-panel .footer{padding-right:var(--panel-w)}
     background:var(--line-soft);border-radius:999px;padding:3px 9px;font-weight:600}
   .m-ind-arrow{flex:0 0 auto;color:var(--ink-faint)}
   .m-ind-arrow svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+  .m-ind.heat1{box-shadow:var(--shadow),inset 3px 0 0 #E0A94A}
+  .m-ind.heat2{box-shadow:var(--shadow),inset 3px 0 0 #D1603D}
+  .m-ind.heat1 .m-ind-n{background:#F7EBD6;color:#9A6B1E}
+  .m-ind.heat2 .m-ind-n{background:#F6E1D7;color:#B2502E}
+  .m-heat-legend{display:flex;gap:14px;align-items:center;margin:0 1px 10px;font-size:11px;color:var(--ink-faint)}
+  .m-heat-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .m-heat-legend .hh2{background:#D1603D}.m-heat-legend .hh1{background:#E0A94A}
 
   /* indication timeline */
   .m-tl-head{display:flex;align-items:center;gap:11px;padding:15px 1px 6px;position:sticky;
@@ -2465,6 +2472,26 @@ function isMobile(){return window.matchMedia(MQ_MOBILE).matches;}
 state.m={mode:'week', wsort:(WEEKS.length?WEEKS[WEEKS.length-1].meta.sort:null), metric:'big', ta:null, ind:null, indQuery:''};
 
 function mDiseaseRows(){ if(!INDEX)INDEX=flatten(); return INDEX.filter(r=>r.cat==='disease'); }
+// "Heat" guides the eye to the indications/TAs with the most interesting recent
+// news. Relative: each indication/TA gets a recent-activity score (sum of story
+// insight over the recent weeks), and only the top slice lights up.
+const RECENT_SORT = WEEKS.length ? WEEKS[Math.floor(WEEKS.length*0.6)].meta.sort : 0;
+let _HEAT=null;
+function heatData(){
+  if(_HEAT) return _HEAT;
+  const indScore={}, taScore={};
+  mDiseaseRows().forEach(r=>{ if(r.week.meta.sort<RECENT_SORT) return;
+    const s=scoreInsight(r.node);
+    indScore[r.crumbs[0]+'||'+mIndKey(r)]=(indScore[r.crumbs[0]+'||'+mIndKey(r)]||0)+s;
+    taScore[r.crumbs[0]]=(taScore[r.crumbs[0]]||0)+s; });
+  const pct=(obj,p)=>{ const v=Object.values(obj).filter(x=>x>0).sort((a,b)=>a-b); return v.length?v[Math.min(v.length-1,Math.floor(v.length*p))]:Infinity; };
+  _HEAT={indScore,taScore,indHot:pct(indScore,0.85),indWarm:pct(indScore,0.6),taHot:pct(taScore,0.7),taWarm:pct(taScore,0.4)};
+  return _HEAT;
+}
+function indHeatTier(area,ind){ const h=heatData(),s=h.indScore[area+'||'+ind]||0; return s>=h.indHot?2:(s>=h.indWarm?1:0); }
+function taHeatTier(area){ const h=heatData(),s=h.taScore[area]||0; return s>=h.taHot?2:(s>=h.taWarm?1:0); }
+function heatCls(t){ return t===2?' heat2':(t===1?' heat1':''); }
+function heatLegend(){ const l=el('div','m-heat-legend'); l.innerHTML='<span><i class="hh2"></i>hot</span><span><i class="hh1"></i>active</span><span>recent news</span>'; return l; }
 function mIndKey(r){ const c=r.crumbs; let k=c.length>1?c[c.length-1]:c[0]; return k==='Misc.'?c[0]:k; }
 function mWeekBySort(s){ return WEEKS.find(w=>w.meta.sort===s)||WEEKS[WEEKS.length-1]; }
 function mLog10(x){ return Math.log(x)/Math.LN10; }
@@ -2540,34 +2567,45 @@ function indicationTerm(titleText){
   s=s.trim();
   return (s.length>=2 && plausibleDisease(s))?s:null;
 }
-// The target/mechanism is the descriptor right before the modality keyword.
-const _MODWORD=/\b(?:inhibitor|antibody|antibodies|ADC|TCE|bispecific|trispecific|biparatopic|TKI|degrader|agonist|antagonist|mAb|conjugate|modulator|blocker|activator|engager|vaccine|oligonucleotide|ASO|siRNA|RLT|radioligand|superagonist|PROTAC|glue|editor|therapy)\b/i;
-const _ADJWORD=/^(?:oral|iv|sc|intrathecal|subcutaneous|selective|novel|next-?gen(?:eration)?|first-in-class|potent|macrocyclic|allosteric|reversible|irreversible|covalent|bifunctional|autologous|allogeneic|in|vivo|vitro|proximity-based|topo|topo1|topo-1|payload|exatecan|dxd|i|receptor|receptors|channel|channels|protein|antigen|enzyme|axis|pathway|extended-release|long-acting|bitter-taste|cortisol|dual|triple|pan)$/i;
-function targetTerm(titleText){
-  const m=_MODWORD.exec(titleText); if(!m) return null;
-  const toks=titleText.slice(0,m.index).trim().split(/\s+/);
-  let i=toks.length-1; while(i>0 && _ADJWORD.test(toks[i])) i--;
-  const t=(toks[i]||'').replace(/[\u2019'`]s$/,'');
-  return t.length>=2?t:null;
+// A modality/format keyword marks the end of the mechanism descriptor.
+const _MODWORD=/\b(?:inhibitor|antibody|antibodies|ADC|TCE|bispecific|trispecific|biparatopic|TKI|degrader|agonist|antagonist|mAb|conjugate|modulator|blocker|activator|engager|vaccine|oligonucleotide|ASO|siRNA|RLT|radioligand|superagonist|PROTAC|glue|editor|therapy|peptide|platform|assay|screen(?:ing)?|diagnostic|test|cell therapy|gene therapy|nanobody)\b/i;
+const _ADJWORD=/^(?:oral|iv|sc|intrathecal|subcutaneous|selective|non-?selective|multi-?selective|novel|next-?gen(?:eration)?|first-in-class|potent|macrocyclic|allosteric|reversible|irreversible|covalent|bifunctional|autologous|allogeneic|in|vivo|vitro|proximity-based|tumou?r-penetrating|cyclic|urine-based|blood-based|plasma-based|topo|topo1|topo-1|payload|exatecan|dxd|i|receptor|receptors|channel|channels|protein|antigen|enzyme|axis|pathway|extended-release|long-acting|bitter-taste|cortisol|dual|triple|pan|small|molecule)$/i;
+const _TGT_JUNK=/^(?:protein|proteins|target|targets|pathway|receptor|receptors|cell|cells|tumou?r|tumou?rs|disease|cancer|antigen|enzyme|kinase|channel|factor|the|a|an|oral|iv|sc|novel|degrader|inhibitor|agent|therapy|molecule|complex|axis|signal(?:l?ing)?)$/i;
+// A gene/target-like token: 2+ consecutive capitals, or a capital with a digit,
+// or a capitalised combo joined by x or / (PD-1xVEGF, EGFR/HER3), minus the (ON)
+// style qualifier. Catches KRAS, RAS, iRGD, miRNA, GPR93, DARKFOXxCD3.
+function geneLike(raw){
+  let t=raw.replace(/^[^A-Za-z0-9(]+|[^A-Za-z0-9)\]]+$/g,'').replace(/\((?:on|off)\)/ig,'');
+  if(!t||_ADJWORD.test(t)||_TGT_JUNK.test(t)) return null;
+  const core=t.replace(/\([^)]*\)/g,'');
+  if(/[A-Z]{2,}/.test(core) || (/[A-Z]/.test(core)&&/\d/.test(core))) return t;
+  return null;
 }
-// From a slash-list target ("GPR93/CCK-A/bitter-taste"), keep the whole thing
-// when every part is a real target (EGFR/HER3), else the lead gene token (GPR93).
+// From a slash-list ("GPR93/CCK-A/bitter-taste") keep the whole thing when every
+// part is a real target (EGFR/HER3), else the lead gene token (GPR93).
 function cleanTargetTok(t){
+  t=t.replace(/\((?:on|off)\)/ig,'');
   if(t.indexOf('/')<0) return t;
   const parts=t.split('/');
   const isTgt=p=>/[A-Z]/.test(p) && !/^[a-z-]+$/.test(p) && !_TGT_JUNK.test(p);
   if(parts.every(isTgt)) return t;
-  const lead=parts.find(p=>/[A-Z]/.test(p) && (/\d/.test(p) || /[A-Z].*[A-Z]/.test(p)) && !_TGT_JUNK.test(p));
-  return lead || parts.find(isTgt) || t;
+  return parts.find(p=>/[A-Z]/.test(p)&&(/\d/.test(p)||/[A-Z].*[A-Z]/.test(p))&&!_TGT_JUNK.test(p)) || parts.find(isTgt) || t;
 }
-const _TGT_JUNK=/^(?:protein|proteins|target|targets|pathway|receptor|receptors|cell|cells|tumou?r|tumou?rs|disease|cancer|antigen|enzyme|kinase|channel|factor|the|a|an|oral|iv|sc|novel|degrader|inhibitor|agent|therapy|molecule|complex|axis|signal(?:l?ing)?)$/i;
+const _BIOMARKER=/\b(?:miRNA|microRNA|ctDNA|cfDNA|cell-free DNA|circulating tumou?r DNA|methylation|iRGD|CTCs?|MSI-?H?|TMB|[A-Z]{2,}RGD)\b/;
 function targetHi(r){
-  const txt=stripTags(r.node.title);
-  let d=targetTerm(txt); if(d) d=cleanTargetTok(d); if(d && _TGT_JUNK.test(d)) d=null;
-  if(d && /[A-Z0-9]/.test(d) && /[A-Za-z]/.test(d)) return d;      // target-like descriptor
+  const txt=stripTags(r.node.title), co=r.node.company;
+  // descriptor = between the company and the first modality keyword (or the "for")
+  let start=0; if(co && txt.slice(0,co.length)===co) start=co.length;
+  const forI=txt.search(/\bfor\s/i); const hardEnd=forI>=0?forI:txt.length;
+  const mm=_MODWORD.exec(txt); const end=mm?Math.min(mm.index,hardEnd):hardEnd;
+  const desc=txt.slice(start,end);
+  // first gene-like token in the descriptor = the target
+  for(const tok of desc.split(/\s+/)){ const g=geneLike(tok); if(g) return cleanTargetTok(g); }
+  // fallbacks: the curated target field, then a diagnostic biomarker token
   const tgt=(r.node.target && r.node.target!=='None' && !_TGT_JUNK.test(r.node.target))?r.node.target:null;
   if(tgt && new RegExp('\\b'+esc(tgt),'i').test(txt)) return tgt;
-  return d||tgt||null;
+  const bm=_BIOMARKER.exec(txt.slice(0,hardEnd)); if(bm) return bm[0];
+  return tgt||null;
 }
 // Minimal disease tokens — highlight the shortest term that names the indication.
 // Disease abbreviations (case-sensitive so "TR" != "tr" in transcatheter, and
@@ -2627,7 +2665,8 @@ const _NEG_PHRASE=new RegExp([
   '\\bfail(?:s|ed|ing)?\\b(?!\\s+(?:detection|mode|analysis))','no\\s+(?:significant|meaningful)(?:\\s+\\w+){0,2}',
   '\\bCRL\\b(?!\\s+(?:collaborat|partner|deal|agreement))','complete\\s+response\\s+letter','not[-\\s]approvable','refus(?:e|al)\\s+to\\s+file','\\bRTF\\b',
   '(?:FDA|EMA|CHMP)\\s+reject','reject(?:s|ed)\\s+(?:the\\s+)?(?:application|filing|bla|nda)',
-  'clinical\\s+hold','\\bhalt(?:s|ed|ing)?\\b','warning\\s+letter','boxed\\s+warning','black\\s+box','futility','setback',
+  'clinical\\s+hold','voluntary\\s+(?:clinical\\s+)?(?:hold|pause)','placed?\\s+on\\s+(?:a\\s+)?(?:clinical\\s+)?hold','\\bhalt(?:s|ed|ing)?\\b','warning\\s+letter','boxed\\s+warning','black\\s+box','futility','setback',
+  '(?:package\\s+)?insufficient\\s+to\\s+(?:file|support)','(?:package|data\\s+package|dossier)\\s+insufficient','not\\s+sufficient\\s+to\\s+(?:file|support)','inadequate\\s+(?:to\\s+file|for\\s+filing|package|dossier)','declined?\\s+to\\s+file',
   '(?:filing|submission|approval|launch|readout|decision|review|pdufa|bla|nda|maa)\\s+(?:is\\s+|was\\s+|been\\s+|now\\s+|further\\s+)?(?:delay|push(?:ed)?\\s+back|slip(?:ped|s)?|postpon)',
   '(?:delay|postpon)(?:s|ed|ing|ement)?\\s+(?:the\\s+|its\\s+|a\\s+)?(?:filing|submission|approval|launch|readout|decision|review|pdufa|bla|nda|maa)',
   'data\\s+discrepanc','discrepanc(?:y|ies)\\s+in\\b','data[-\\s]integrity\\s+(?:concern|issue|violation|problem)',
@@ -2798,7 +2837,7 @@ function mobileTAs(){
   mDiseaseRows().forEach(r=>{ const a=r.crumbs[0];
     let e=map.get(a); if(!e){e={area:a,rows:[],inds:new Set()};map.set(a,e);}
     e.rows.push(r); e.inds.add(mIndKey(r)); });
-  return [...map.values()].map(e=>({area:e.area,n:e.rows.length,ni:e.inds.size})).sort((a,b)=>b.n-a.n);
+  return [...map.values()].map(e=>({area:e.area,n:e.rows.length,ni:e.inds.size,heat:taHeatTier(e.area)})).sort((a,b)=>b.n-a.n);
 }
 // the indications inside one TA
 function mobileIndsForTA(ta){
@@ -2809,7 +2848,7 @@ function mobileIndsForTA(ta){
 }
 // one indication row (chevron -> timeline)
 function mIndRow(x, withTA){
-  const b=el('button','m-ind');
+  const b=el('button','m-ind'+heatCls(indHeatTier(x.area,x.ind)));
   const sub=(x.ind===x.area)?'General / cross-cutting':(withTA?x.area:'');
   b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(x.ind)+'</span>'+
     (sub?'<span class="m-ind-ta">'+escapeHtml(sub)+'</span>':'')+'</span>'+
@@ -2839,8 +2878,9 @@ function mobileIndMode(root){
     } else {
       const tas=mobileTAs();
       list.appendChild(el('div','m-sec','Therapeutic areas · '+tas.length));
+      list.appendChild(heatLegend());
       tas.forEach(t=>{
-        const b=el('button','m-ind');
+        const b=el('button','m-ind'+heatCls(t.heat));
         b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(t.area)+'</span>'+
           '<span class="m-ind-ta">'+t.ni+' indication'+(t.ni===1?'':'s')+'</span></span>'+
           '<span class="m-ind-n">'+t.n+'</span>'+
@@ -2880,6 +2920,7 @@ function mobileIndListForTA(body){
   const title=el('div','m-tl-title'); title.innerHTML=escapeHtml(ta)+'<small>'+inds.length+' indications · '+tot+' stories</small>';
   head.appendChild(title); body.appendChild(head);
   const list=el('div'); body.appendChild(list);
+  list.appendChild(heatLegend());
 
   // general / cross-cutting bucket pinned to the top
   const general=inds.filter(x=>x.ind===ta);
