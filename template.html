@@ -2571,12 +2571,14 @@ function indicationTerm(titleText){
 const _MODWORD=/\b(?:inhibitor|antibody|antibodies|ADC|TCE|bispecific|trispecific|biparatopic|TKI|degrader|agonist|antagonist|mAb|conjugate|modulator|blocker|activator|engager|vaccine|oligonucleotide|ASO|siRNA|RLT|radioligand|superagonist|PROTAC|glue|editor|therapy|peptide|platform|assay|screen(?:ing)?|diagnostic|test|cell therapy|gene therapy|nanobody)\b/i;
 const _ADJWORD=/^(?:oral|iv|sc|intrathecal|subcutaneous|selective|non-?selective|multi-?selective|novel|next-?gen(?:eration)?|first-in-class|potent|macrocyclic|allosteric|reversible|irreversible|covalent|bifunctional|autologous|allogeneic|in|vivo|vitro|proximity-based|tumou?r-penetrating|cyclic|urine-based|blood-based|plasma-based|topo|topo1|topo-1|payload|exatecan|dxd|i|receptor|receptors|channel|channels|protein|antigen|enzyme|axis|pathway|extended-release|long-acting|bitter-taste|cortisol|dual|triple|pan|small|molecule)$/i;
 const _TGT_JUNK=/^(?:protein|proteins|target|targets|pathway|receptor|receptors|cell|cells|tumou?r|tumou?rs|disease|cancer|antigen|enzyme|kinase|channel|factor|the|a|an|oral|iv|sc|novel|degrader|inhibitor|agent|therapy|molecule|complex|axis|signal(?:l?ing)?)$/i;
+// Acronyms that look gene-like but are regulators, endpoints, roles, geos, etc.
+const _NOTGT=/^(?:FDA|EMA|CHMP|MHRA|PMDA|NICE|NMPA|TGA|EU|US|USA|UK|OS|PFS|ORR|RFS|EFS|DFS|PFS2|DOR|MRD|TTP|SD|AE|AEs|SAE|SAEs|TEAE|HR|CI|QoL|CEO|CSO|CFO|CMO|COO|CTO|GAAP|IPO|NDA|BLA|sBLA|MAA|PDUFA|CRL|RTF|IND|NCT|DSMB|IDMC|ITT|KOL|Ph\d?|Q[1-4]|FY\d*|YE\d*|W\d+|M\d+|D\d+|H[12]|I{1,3}|IV|VI{0,3}|IX|X{1,3})$/;
 // A gene/target-like token: 2+ consecutive capitals, or a capital with a digit,
 // or a capitalised combo joined by x or / (PD-1xVEGF, EGFR/HER3), minus the (ON)
 // style qualifier. Catches KRAS, RAS, iRGD, miRNA, GPR93, DARKFOXxCD3.
 function geneLike(raw){
   let t=raw.replace(/^[^A-Za-z0-9(]+|[^A-Za-z0-9)\]]+$/g,'').replace(/\((?:on|off)\)/ig,'');
-  if(!t||_ADJWORD.test(t)||_TGT_JUNK.test(t)) return null;
+  if(!t||_ADJWORD.test(t)||_TGT_JUNK.test(t)||_NOTGT.test(t)) return null;
   const core=t.replace(/\([^)]*\)/g,'');
   if(/[A-Z]{2,}/.test(core) || (/[A-Z]/.test(core)&&/\d/.test(core))) return t;
   return null;
@@ -2964,52 +2966,84 @@ function progName(r, useDesc){
   if(co&&t) return '<b>'+escapeHtml(co)+'</b>\u2019s '+escapeHtml(t);
   return co?('<b>'+escapeHtml(co)+'</b>'):(t?escapeHtml(t):'');
 }
-// Concise, example-led read: who validated it, what the wall is (with the named
-// programs hitting it) and the opening, and where the momentum is (with an example).
+// Clinically meaningful themes to surface where the action concentrates (route,
+// setting, line, population) — the non-obvious big-picture angle.
+const _THEME=[
+  [/\bintravesical\b/i,'intravesical delivery'],[/\bintratumou?ral\b/i,'intratumoral delivery'],
+  [/\bintrathecal\b/i,'intrathecal delivery'],[/\binhaled\b/i,'inhaled delivery'],
+  [/\bsubcutaneous\b|\bSC\b/,'subcutaneous dosing'],[/\boral\b/i,'oral agents'],
+  [/\bneoadjuvant\b/i,'the neoadjuvant setting'],[/\badjuvant\b/i,'the adjuvant setting'],
+  [/\bperi-?operative\b/i,'the perioperative setting'],[/\bmaintenance\b/i,'maintenance therapy'],
+  [/\b1L\b|first-line|front-?line/i,'first-line treatment'],[/\b2L\b|second-line/i,'later-line treatment'],
+  [/\bR\/R\b|relapsed|refractory/i,'relapsed/refractory disease'],[/\bmetastatic\b/i,'metastatic disease'],
+  [/muscle-invasive|\bMIBC\b/i,'muscle-invasive disease'],[/non-muscle-invasive|\bNMIBC\b/i,'non-muscle-invasive disease'],
+  [/\bBCG-(?:unresponsive|naive)\b/i,'post-BCG disease'],[/\bCNS\b|brain met|leptomeningeal/i,'CNS disease'],
+  [/early(?:-stage)?\b/i,'early-stage disease'],[/combinat|\bcombo\b/i,'combination regimens']
+];
+function detectThemes(rows){
+  const tot=rows.length, out=[];
+  _THEME.forEach(([rx,lab])=>{ const c=rows.filter(r=>rx.test(stripTags(r.node.title))).length; if(c>=2 && c/tot>=0.33) out.push([lab,c]); });
+  return out.sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
+// Modality classes read from the headline text (the modality field is often thin).
+const _MODCLASS=[
+  [/oncolytic/i,'oncolytic virus'],[/\bADC\b|antibody-drug|conjugate/i,'ADCs'],[/bispecific|trispecific|xCD3|\bTCE\b|engager/i,'T-cell engagers'],
+  [/gene therapy|\bAAV\b|gene-edit|CRISPR/i,'gene therapy'],[/CAR-?T|cell therapy/i,'cell therapy'],
+  [/siRNA|antisense|\bASO\b|oligonucleotide/i,'RNA therapies'],[/radioligand|\bRLT\b|177Lu|Lu-?177|actinium/i,'radioligands'],
+  [/\bIL-?\d|interleukin|superagonist|cytokine/i,'cytokines'],[/degrader|PROTAC|molecular glue/i,'degraders'],
+  [/vaccine/i,'vaccines'],[/\bTKI\b|kinase inhibitor/i,'kinase inhibitors'],[/peptide/i,'peptides']
+];
+function modClasses(rows){ const s=new Set(); rows.forEach(r=>{const t=stripTags(r.node.title);_MODCLASS.forEach(([rx,l])=>{if(rx.test(t))s.add(l);});}); return [...s]; }
+// compact program label: "Company (mechanism)"
+function pn(r){ const co=r.node.company, m=targetHi(r);
+  return co?('<b>'+escapeHtml(co)+'</b>'+(m?' ('+escapeHtml(m)+')':'')):(m?escapeHtml(m):'a program'); }
+// "Company (mechanism, result)" — merges the mechanism and efficacy into one paren
+function pnEff(r){ const co=r.node.company, m=targetHi(r), e=r.node.efficacy?escapeHtml(r.node.efficacy.split(';')[0].trim()):'';
+  if(co){ const inner=[m?escapeHtml(m):'',e].filter(Boolean).join(', '); return '<b>'+escapeHtml(co)+'</b>'+(inner?' ('+inner+')':''); }
+  return (m?escapeHtml(m):'a program')+(e?' ('+e+')':''); }
+function uniqByCo(list){ const seen=new Set(),out=[]; list.forEach(r=>{const k=(r.node.company||targetHi(r)||'').toLowerCase(); if(k&&!seen.has(k)){seen.add(k);out.push(r);}}); return out; }
+
+// Big-picture catch-up: where/how the action concentrates, the concrete wins, the
+// breadth of approaches, and the setbacks — built to say something substantive
+// even when limitation/modality fields are sparse.
 function mIndSummary(rows, ind){
-  if(rows.length<3) return null;
-  const sorts=[...new Set(rows.map(r=>r.week.meta.sort))].sort((a,b)=>a-b);
-  const mid=sorts[Math.floor(sorts.length/2)];
-  const isRec=r=>r.week.meta.sort>=mid;
-  const recN=rows.filter(isRec).length||1, earN=(rows.length-rows.filter(isRec).length)||1;
-  const GEN=/^(?:Small molecule|Monoclonal Ab|Biologic|Platform|Antibody|None)$/i;
-  const byInsight=(a,b)=>scoreInsight(b.node)-scoreInsight(a.node);
-  const parts=[];
-
-  // 1. frontier — the single validated leader, named, with its result
-  const lead=rows.filter(r=>r.node.newsKind==='approval'||assetWin(r.node)).sort(byInsight)[0];
-  if(lead){ const eff=lead.node.efficacy?(' ('+escapeHtml(lead.node.efficacy)+')'):'';
-    parts.push('Validated frontier: '+progName(lead,true)+eff+'.'); }
-
-  // 2. the wall — named programs hitting it + the concise opening
+  if(rows.length<2) return null;
+  const n=rows.length;
+  const byI=(a,b)=>scoreInsight(b.node)-scoreInsight(a.node);
+  const eff1=r=>r.node.efficacy?(' ('+escapeHtml(r.node.efficacy.split(';')[0].trim())+')'):'';
+  const approvals=uniqByCo(rows.filter(r=>r.node.newsKind==='approval').sort(byI));
+  const wins=rows.filter(r=>assetWin(r.node)&&r.node.newsKind!=='approval');
+  const setbacks=uniqByCo(rows.filter(r=>r.node.neg).sort(byI));
+  const themes=detectThemes(rows), mods=modClasses(rows);
   const lim={}; rows.forEach(r=>(r.node.limitations||[]).forEach(l=>lim[l]=(lim[l]||0)+1));
   const domLim=LIM_PRIORITY.filter(l=>lim[l]&&lim[l]>=2).sort((a,b)=>lim[b]-lim[a])[0];
-  if(domLim){
-    const seen=new Set(), ex=[];
-    rows.filter(r=>(r.node.limitations||[]).includes(domLim)).sort(byInsight).forEach(r=>{
-      const k=(r.node.company||r.node.target||'').toLowerCase(); if(!k||seen.has(k))return; seen.add(k); ex.push(r); });
-    const two=ex.slice(0,2);
-    let who;
-    if(two.length>=2 && two[0].node.target && two[0].node.target!=='None' && two[0].node.target===two[1].node.target){
-      who='<b>'+escapeHtml(two[0].node.target)+'</b> programs ('+two.map(r=>escapeHtml(r.node.company||'')).filter(Boolean).join(', ')+') keep hitting it';
-    } else if(two.length){
-      const nm=two.map(r=>progName(r,false)).filter(Boolean);
-      who=joinList(nm)+' '+(nm.length>1?'both hit it':'hits it');
-    } else who=lim[domLim]+' programs flag it';
-    parts.push('The wall is <b>'+LIM_LABEL[domLim]+'</b> — '+who+'; the opening is '+(LIM_FIX_SHORT[domLim]||LIM_FIX[domLim])+'.');
+  const S=[];
+
+  // 1. the shape of the field — scale + where the action concentrates
+  const scale=n>=6?'one of the busier areas in this dashboard':(n>=3?'seen steady activity':'seen limited activity');
+  S.push(escapeHtml(ind)+' has been '+scale+' ('+n+' stories)'+(themes.length?(', concentrated in '+joinList(themes.slice(0,2))):'')+'.');
+
+  // 2. the concrete wins, named with their result
+  if(approvals.length){
+    S.push((approvals.length>1?'Approvals landed for ':'Approval for ')+joinList(approvals.slice(0,3).map(pnEff))+'.');
+  } else if(wins.length){
+    S.push('Positive readouts from '+joinList(uniqByCo(wins.sort(byI)).slice(0,3).map(pnEff))+'.');
   }
 
-  // 3. momentum — the rising modality, with a concrete example
-  const mod={}; rows.forEach(r=>{const m=r.node.modality; if(m&&!GEN.test(m)){const e=mod[m]||(mod[m]={n:0,rec:0});e.n++;if(isRec(r))e.rec++;}});
-  let rising=null; Object.entries(mod).forEach(([m,e])=>{ if(e.rec>=2 && (e.rec/recN)>((e.n-e.rec)/earN)+0.08 && (!rising||e.rec>rising.rec)) rising={m,rec:e.rec}; });
-  if(rising && parts.length<3){
-    const leadDesc=lead?targetHi(lead):null;
-    const ex=rows.filter(r=>r.node.modality===rising.m && r!==lead && targetHi(r) && targetHi(r)!==leadDesc).sort(byInsight)[0]
-           || rows.filter(r=>r.node.modality===rising.m && r!==lead).sort(byInsight)[0]
-           || rows.filter(r=>r.node.modality===rising.m).sort(byInsight)[0];
-    parts.push('Momentum is in <b>'+rising.m+'</b>'+(ex?(' \u2014 e.g. '+progName(ex,true)):'')+'.');
+  // 3. breadth of approaches (the non-obvious bit when the race is crowded)
+  if(mods.length>=4) S.push('The modality race is unusually broad — '+joinList(mods.slice(0,4))+' are all in play.');
+  else if(mods.length>=2) S.push('Approaches in play: '+joinList(mods)+'.');
+
+  // 4. setbacks, or (failing that) the recurring ceiling, or what else is moving
+  if(setbacks.length){
+    S.push((setbacks.length>1?'Setbacks at ':'A setback at ')+joinList(setbacks.slice(0,3).map(pn))+'.');
+  } else if(domLim){
+    S.push('The recurring ceiling is <b>'+LIM_LABEL[domLim]+'</b>; the opening is '+(LIM_FIX_SHORT[domLim]||LIM_FIX[domLim])+'.');
+  } else if(approvals.length && wins.length){
+    const others=uniqByCo(wins.filter(r=>!approvals.includes(r)).sort(byI)).slice(0,3);
+    if(others.length) S.push('Also advancing: '+joinList(others.map(pn))+'.');
   }
-  return parts.length ? parts.slice(0,3).join(' ') : null;
+  return S.slice(0,4).join(' ');
 }
 
 function mobileIndTimeline(body){
