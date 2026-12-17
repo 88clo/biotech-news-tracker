@@ -555,6 +555,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
     padding:16px 1px 10px}
   .m-weekhead .wh-title{font-family:var(--serif);font-size:19px;font-weight:600}
   .m-weekhead .wh-sub{font-size:11.5px;color:var(--ink-faint);font-family:var(--mono)}
+  .m-swipehint{text-align:center;font-size:10.5px;color:var(--ink-faint);letter-spacing:.3px;margin:-2px 0 10px;opacity:.7}
   .m-metric{display:flex;gap:5px;margin:0 1px 4px}
   .m-metric button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;
     padding:8px;font-size:12.5px;font-weight:650;color:var(--ink-soft);transition:.15s}
@@ -603,6 +604,8 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   .m-indsearch input:focus{outline:none;border-color:var(--accent)}
   .m-sec{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
     color:var(--ink-faint);margin:16px 1px 7px}
+  .m-sec.m-cluster{color:var(--disease);margin-top:19px;display:flex;align-items:center;gap:9px}
+  .m-sec.m-cluster::after{content:"";flex:1;height:1px;background:var(--line)}
   .m-ind{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
     text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:11px;
     padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
@@ -2504,6 +2507,10 @@ function scoreSurprise(n){
   return s;
 }
 
+// "Most insightful" = the single ranked list we show per week: importance to a
+// developer/investor (scoreBig) plus a lift for the genuinely surprising or novel.
+function scoreInsight(n){ return scoreBig(n) + 0.55*scoreSurprise(n); }
+
 function mStoryCard(r, rank){
   const n=r.node, has=n.details&&n.details.length;
   const card=el('div','m-card'+(has?' hasdetail':'')+(n.neg?' neg':''));
@@ -2558,20 +2565,28 @@ function mobileWeekMode(root){
   const week=mWeekBySort(state.m.wsort);
   const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
   const hd=el('div','m-weekhead');
-  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">top 5 of '+rows.length+'</span>';
+  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">top 10 of '+rows.length+'</span>';
   body.appendChild(hd);
-  const met=el('div','m-metric');
-  const bBig=el('button',state.m.metric==='big'?'on':null,'Biggest<span class="mh">size · stage · readout</span>');
-  const bSur=el('button',state.m.metric==='sur'?'on':null,'Surprising<span class="mh">misses · reversals · novelty</span>');
-  bBig.addEventListener('click',()=>{state.m.metric='big';renderMobile();});
-  bSur.addEventListener('click',()=>{state.m.metric='sur';renderMobile();});
-  met.appendChild(bBig); met.appendChild(bSur); body.appendChild(met);
+  const hint=el('div','m-swipehint','‹ swipe to change week ›'); body.appendChild(hint);
 
-  const fn=state.m.metric==='big'?scoreBig:scoreSurprise;
-  const ranked=rows.map(r=>({r,s:fn(r.node)})).sort((a,b)=>b.s-a.s).slice(0,5);
+  const ranked=rows.map(r=>({r,s:scoreInsight(r.node)})).sort((a,b)=>b.s-a.s).slice(0,10);
   if(!ranked.length){ body.appendChild(el('div','m-empty','No stories indexed for this week.')); }
   else ranked.forEach((x,i)=>body.appendChild(mStoryCard(x.r,i+1)));
+  attachWeekSwipe(body);
   requestAnimationFrame(()=>{ const on=bar.querySelector('.m-wk.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); });
+}
+
+// swipe left -> later week, swipe right -> earlier week (horizontal gestures only)
+function attachWeekSwipe(elm){
+  let x0=null,y0=null,t0=0;
+  elm.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
+  elm.addEventListener('touchend',e=>{
+    if(x0==null)return; const t=e.changedTouches[0]; const dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.4 || (Date.now()-t0)>700) return;
+    const i=WEEKS.findIndex(w=>w.meta.sort===state.m.wsort);
+    const ni = dx<0 ? i+1 : i-1;
+    if(ni>=0 && ni<WEEKS.length){ state.m.wsort=WEEKS[ni].meta.sort; window.scrollTo(0,0); renderMobile(); }
+  },{passive:true});
 }
 
 // flat list of every indication (for search)
@@ -2647,6 +2662,21 @@ function mobileIndMode(root){
   inp.addEventListener('input',e=>{ state.m.indQuery=e.target.value; draw(); });
 }
 
+// map each indication (group label) within a TA to its logical cluster
+// (the curated subgroup in the source hierarchy) and that cluster's order
+function taClusterMeta(ta){
+  const meta={};
+  function visit(node, sg, order){
+    if(node.type==='subgroup'){ (node.children||[]).forEach(c=>visit(c, node.label, (node.order!=null?node.order:99))); }
+    else if(node.type==='group'){ if(!(node.label in meta)) meta[node.label]={sg:sg||'Other', order:(order!=null?order:99)};
+      (node.children||[]).forEach(c=>visit(c, sg, order)); }
+  }
+  WEEKS.forEach(w=>(w.categories.disease||[]).forEach(area=>{
+    if(area.area===ta) (area.children||[]).forEach(n=>visit(n,null,null));
+  }));
+  return meta;
+}
+
 function mobileIndListForTA(body){
   const ta=state.m.ta;
   const head=el('div','m-tl-head');
@@ -2657,9 +2687,26 @@ function mobileIndListForTA(body){
   const tot=inds.reduce((a,x)=>a+x.rows.length,0);
   const title=el('div','m-tl-title'); title.innerHTML=escapeHtml(ta)+'<small>'+inds.length+' indications · '+tot+' stories</small>';
   head.appendChild(title); body.appendChild(head);
-  const sec=el('div','m-sec'); sec.textContent='Pick an indication'; sec.style.marginTop='4px'; body.appendChild(sec);
   const list=el('div'); body.appendChild(list);
-  inds.forEach(x=>list.appendChild(mIndRow(x,false)));
+
+  // general / cross-cutting bucket pinned to the top
+  const general=inds.filter(x=>x.ind===ta);
+  const rest=inds.filter(x=>x.ind!==ta);
+  if(general.length){
+    list.appendChild(el('div','m-sec',ta+' — general'));
+    general.forEach(x=>list.appendChild(mIndRow(x,false)));
+  }
+  // cluster the rest by their curated subgroup, in the source order
+  const meta=taClusterMeta(ta), groups=new Map();
+  rest.forEach(x=>{ const m=meta[x.ind]||{sg:'Other',order:98}; const key=m.sg||'Other';
+    let g=groups.get(key); if(!g){g={label:key,order:m.order,inds:[]};groups.set(key,g);} g.inds.push(x); });
+  const clusters=[...groups.values()].sort((a,b)=>(a.order-b.order)||(b.inds.length-a.inds.length));
+  // if a TA has no real sub-structure (one catch-all cluster), drop the header
+  const single=clusters.length===1 && !general.length;
+  clusters.forEach(c=>{
+    if(!single) list.appendChild(el('div','m-sec m-cluster',c.label));
+    c.inds.sort((a,b)=>b.rows.length-a.rows.length).forEach(x=>list.appendChild(mIndRow(x,false)));
+  });
 }
 
 function mobileIndTimeline(body){
