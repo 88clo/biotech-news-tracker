@@ -585,10 +585,8 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   .m-summary b{color:var(--ink);font-weight:650}
   .m-summary .ms-label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
     color:var(--ink-faint);margin-bottom:5px}
-  @keyframes m-in-left{from{opacity:.2;transform:translateX(30px)}to{opacity:1;transform:none}}
-  @keyframes m-in-right{from{opacity:.2;transform:translateX(-30px)}to{opacity:1;transform:none}}
-  .m-body.m-slide-left{animation:m-in-left .24s cubic-bezier(.2,.7,.3,1)}
-  .m-body.m-slide-right{animation:m-in-right .24s cubic-bezier(.2,.7,.3,1)}
+  .m-swipeclip{overflow:hidden;overflow:clip}
+  .m-swipeclip .m-body{will-change:transform;touch-action:pan-y}
   .m-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
   .m-meta .m-crumb{font-size:11px;font-weight:650;color:var(--ink-soft)}
   .m-meta .m-stage{font-size:10.5px;font-family:var(--mono);color:var(--ink-faint);
@@ -2647,8 +2645,8 @@ function mobileWeekMode(root){
   });
   wrap.appendChild(bar); root.appendChild(wrap);
 
-  const body=el('div','m-body'); root.appendChild(body);
-  if(state.m._slide){ body.classList.add('m-slide-'+state.m._slide); state.m._slide=null; }
+  const clip=el('div','m-swipeclip');
+  const body=el('div','m-body'); clip.appendChild(body); root.appendChild(clip);
   const week=mWeekBySort(state.m.wsort);
   const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
   const hd=el('div','m-weekhead');
@@ -2660,20 +2658,49 @@ function mobileWeekMode(root){
   if(!ranked.length){ body.appendChild(el('div','m-empty','No stories indexed for this week.')); }
   else ranked.forEach((x,i)=>body.appendChild(mStoryCard(x.r,i+1,{term:topTerm(x.r),cls:'m-hi-ind'})));
   attachWeekSwipe(body);
+  // continuous slide-in for the week we just moved to (matches the swipe direction)
+  if(state.m._slide){
+    const from=state.m._slide==='left'?'100%':'-100%'; state.m._slide=null; window.scrollTo(0,0);
+    body.style.transition='none'; body.style.transform='translateX('+from+')'; body.style.opacity='0';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      body.style.transition='transform .24s cubic-bezier(.22,.61,.36,1), opacity .24s ease';
+      body.style.transform='translateX(0)'; body.style.opacity='1';
+    }));
+  }
   requestAnimationFrame(()=>{ const on=bar.querySelector('.m-wk.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); });
 }
 
 // swipe left -> later week, swipe right -> earlier week (horizontal gestures only)
+// Live, finger-following week swipe: the cards track the drag, then settle.
 function attachWeekSwipe(elm){
-  let x0=null,y0=null,t0=0;
-  elm.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
-  elm.addEventListener('touchend',e=>{
-    if(x0==null)return; const t=e.changedTouches[0]; const dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
-    if(Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.4 || (Date.now()-t0)>700) return;
-    const i=WEEKS.findIndex(w=>w.meta.sort===state.m.wsort);
-    const ni = dx<0 ? i+1 : i-1;
-    if(ni>=0 && ni<WEEKS.length){ state.m._slide=(dx<0?'left':'right'); state.m.wsort=WEEKS[ni].meta.sort; window.scrollTo(0,0); renderMobile(); }
-  },{passive:true});
+  let x0=0,y0=0,axis=null,dragging=false,committed=false;
+  const W=()=>elm.offsetWidth||window.innerWidth||360;
+  const idx=()=>WEEKS.findIndex(w=>w.meta.sort===state.m.wsort);
+  elm.addEventListener('touchstart',e=>{ if(e.touches.length>1){dragging=false;return;} const t=e.changedTouches[0];
+    x0=t.clientX;y0=t.clientY;axis=null;dragging=true;committed=false; elm.style.transition='none'; },{passive:true});
+  elm.addEventListener('touchmove',e=>{
+    if(!dragging) return; const t=e.changedTouches[0]; const dx=t.clientX-x0, dy=t.clientY-y0;
+    if(axis===null){ if(Math.abs(dx)<6 && Math.abs(dy)<6) return; axis=(Math.abs(dx)>Math.abs(dy)*1.2)?'x':'y'; }
+    if(axis!=='x'){ return; }                 // vertical -> let the page scroll
+    e.preventDefault();                        // own the horizontal gesture (no page jiggle)
+    let d=dx; const i=idx();
+    if((d>0&&i<=0)||(d<0&&i>=WEEKS.length-1)) d*=0.32;   // resistance at the ends
+    elm.style.transform='translateX('+d+'px)';
+    elm.style.opacity=String(Math.max(.6,1-Math.abs(d)/(W()*2.2)));
+  },{passive:false});
+  function endDrag(e){
+    if(!dragging) return; dragging=false; if(axis!=='x'){ elm.style.transform=''; elm.style.opacity=''; return; }
+    const dx=e.changedTouches[0].clientX-x0, w=W(), i=idx();
+    const go = Math.abs(dx)>w*0.25;
+    elm.style.transition='transform .22s cubic-bezier(.22,.61,.36,1), opacity .22s ease';
+    if(go && dx<0 && i<WEEKS.length-1){ committed=true; elm.style.transform='translateX(-'+w+'px)'; elm.style.opacity='0';
+      setTimeout(()=>{ state.m._slide='left'; state.m.wsort=WEEKS[i+1].meta.sort; renderMobile(); },170);
+    } else if(go && dx>0 && i>0){ committed=true; elm.style.transform='translateX('+w+'px)'; elm.style.opacity='0';
+      setTimeout(()=>{ state.m._slide='right'; state.m.wsort=WEEKS[i-1].meta.sort; renderMobile(); },170);
+    } else { elm.style.transform='translateX(0)'; elm.style.opacity='1'; }   // snap back
+  }
+  elm.addEventListener('touchend',endDrag,{passive:true});
+  elm.addEventListener('touchcancel',endDrag,{passive:true});
 }
 
 // flat list of every indication (for search)
@@ -2797,32 +2824,57 @@ function mobileIndListForTA(body){
 }
 
 function joinList(a){ a=a.filter(Boolean); if(a.length<=1)return a[0]||''; if(a.length===2)return a[0]+' and '+a[1]; return a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
-// deterministic 1-paragraph read on an indication's recent activity
+// Interpretive read on an indication: where the field is, what's rising, and —
+// most useful to a developer — the recurring ceiling and the way to beat it.
 function mIndSummary(rows, ind){
   if(rows.length<3) return null;
-  const n=rows.length;
-  const wins=rows.filter(r=>assetWin(r.node)).length;
-  const setbacks=rows.filter(r=>r.node.neg).length;
-  const approvals=rows.filter(r=>r.node.newsKind==='approval').length;
-  const posReadouts=Math.max(0,wins-approvals);
-  const tally=(f)=>{const m={};rows.forEach(r=>{const v=f(r.node);if(v)m[v]=(m[v]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
-  const GEN=/^(?:Small molecule|Monoclonal Ab|Biologic|Platform|Antibody)$/i;
-  const mods=tally(nn=>GEN.test(nn.modality||'')?null:nn.modality).filter(x=>x[1]>=2).slice(0,3).map(x=>x[0]);
-  const tgts=tally(nn=>(nn.target&&nn.target!=='None')?nn.target:null).filter(x=>x[1]>=2).slice(0,3).map(x=>x[0]);
-  const lead=rows.filter(r=>r.node.newsKind==='approval'||assetWin(r.node))
-                 .sort((a,b)=>scoreInsight(b.node)-scoreInsight(a.node))[0];
-  let s='<b>'+n+' stories tracked.</b> ';
-  const flow=[];
-  if(approvals) flow.push(approvals+' approval'+(approvals>1?'s':''));
-  if(posReadouts) flow.push(posReadouts+' positive readout'+(posReadouts>1?'s':''));
-  if(setbacks) flow.push(setbacks+' setback'+(setbacks>1?'s':''));
-  if(flow.length) s+='Recent flow: '+joinList(flow)+'. ';
-  if(tgts.length) s+='Activity centers on '+joinList(tgts)+(mods.length?(' — mostly '+joinList(mods)):'')+'. ';
-  else if(mods.length) s+='Activity is led by '+joinList(mods)+'. ';
-  if(lead){ const co=lead.node.company, isAppr=lead.node.newsKind==='approval';
-    s+='Standout: '+(co?'<b>'+escapeHtml(co)+'</b>\u2019s ':'')+(isAppr?'approval':'readout')+
-       (lead.node.efficacy?(' ('+escapeHtml(lead.node.efficacy)+')'):'')+'.'; }
-  return s;
+  const sorts=[...new Set(rows.map(r=>r.week.meta.sort))].sort((a,b)=>a-b);
+  const mid=sorts[Math.floor(sorts.length/2)];
+  const isRec=r=>r.week.meta.sort>=mid;
+  const recN=rows.filter(isRec).length||1, earN=(rows.length-rows.filter(isRec).length)||1;
+  const GEN=/^(?:Small molecule|Monoclonal Ab|Biologic|Platform|Antibody|None)$/i;
+  const mod={}, tgt={}, lim={}; let approvals=0,setbacks=0;
+  rows.forEach(r=>{const n=r.node;
+    if(n.newsKind==='approval')approvals++;
+    if(n.neg)setbacks++;
+    const m=n.modality; if(m&&!GEN.test(m)){const e=mod[m]||(mod[m]={n:0,rec:0});e.n++;if(isRec(r))e.rec++;}
+    const t=n.target; if(t&&t!=='None'){const e=tgt[t]||(tgt[t]={n:0});e.n++;}
+    (n.limitations||[]).forEach(l=>lim[l]=(lim[l]||0)+1);
+  });
+  const modArr=Object.entries(mod).sort((a,b)=>b[1].n-a[1].n);
+  const topMods=modArr.slice(0,2).map(x=>x[0]);
+  const topTgts=Object.entries(tgt).filter(x=>x[1].n>=2).sort((a,b)=>b[1].n-a[1].n).slice(0,3).map(x=>x[0]);
+  const domLim=LIM_PRIORITY.filter(l=>lim[l]&&lim[l]>=2).sort((a,b)=>lim[b]-lim[a])[0];
+  const lead=rows.filter(r=>r.node.newsKind==='approval'||assetWin(r.node)).sort((a,b)=>scoreInsight(b.node)-scoreInsight(a.node))[0];
+
+  const parts=[];
+  // 1. where the field sits (validated frontier / convergence)
+  const tp=topTgts.length?('<b>'+joinList(topTgts)+'</b>'):'';
+  const mp=topMods.length?('<b>'+topMods[0]+'</b>'+(topMods[1]?(' and '+topMods[1]):'')):'';
+  if(tp||mp){
+    if(approvals>0) parts.push(escapeHtml(ind)+' has reached validated ground: '+(mp?mp+' ':'')+'programs'+(tp?(' against '+tp):'')+' now hold approvals'+(lead&&lead.node.efficacy?(', led by <b>'+escapeHtml(lead.node.company||'the frontier')+'</b> ('+escapeHtml(lead.node.efficacy)+')'):'')+'.');
+    else parts.push('Development is converging on '+(tp||mp)+(tp&&mp?(' via '+mp):'')+' — the most de-risked path so far in '+escapeHtml(ind)+'.');
+  }
+  // 2. the recurring ceiling and the differentiated move (the developer's angle)
+  if(domLim){
+    const cls=topTgts.map(t=>targetClass(t)).find(Boolean);
+    const opening=cls?classOpening(cls.kind,domLim):LIM_FIX[domLim];
+    parts.push('The recurring ceiling is <b>'+LIM_LABEL[domLim]+'</b> — '+lim[domLim]+' programs run into it — so the differentiated move is '+opening+'.');
+  }
+  // 3. momentum: a modality clearly on the rise
+  let rising=null;
+  modArr.forEach(([m,e])=>{ if(e.rec>=2 && (e.rec/recN)>((e.n-e.rec)/earN)+0.08 && (!rising||e.rec>rising.rec)) rising={m,rec:e.rec}; });
+  if(rising) parts.push('<b>'+rising.m+'</b> is the momentum modality of late, reshaping how the indication is being drugged.');
+  else if(modArr.length>=4) parts.push('The strategy is still contested — '+modArr.length+' distinct modalities are in play, with no single approach dominant yet.');
+  // 4. what the setbacks mean
+  if(setbacks>=2 && parts.length<3){
+    const fails=rows.filter(r=>r.node.neg);
+    const solv=fails.filter(r=>failureReason(r.node).solvable).length;
+    parts.push(solv>=Math.ceil(fails.length/2)
+      ? 'Recent setbacks read as execution problems, not target invalidation — rescuable with better engineering.'
+      : 'Recent setbacks are a reminder the biology stays hard here; de-risking the mechanism early matters.');
+  }
+  return parts.length ? parts.slice(0,3).join(' ') : null;
 }
 
 function mobileIndTimeline(body){
