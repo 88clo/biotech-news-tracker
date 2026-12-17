@@ -2902,7 +2902,8 @@ function taClusterMeta(ta){
   const meta={};
   function visit(node, sg, order){
     if(node.type==='subgroup'){ (node.children||[]).forEach(c=>visit(c, node.label, (node.order!=null?node.order:99))); }
-    else if(node.type==='group'){ if(!(node.label in meta)) meta[node.label]={sg:sg||'Other', order:(order!=null?order:99)};
+    else if(node.type==='group'){ const cur=meta[node.label];
+      if(!cur || (cur.sg==='Other' && sg)) meta[node.label]={sg:sg||'Other', order:(order!=null?order:99)};  // a real subgroup beats a flat-week 'Other'
       (node.children||[]).forEach(c=>visit(c, sg, order)); }
   }
   WEEKS.forEach(w=>(w.categories.disease||[]).forEach(area=>{
