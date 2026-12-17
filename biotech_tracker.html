@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biotech News Tracker</title>
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Biotech">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --paper:#F6F5F1; --panel:#FFFFFF; --ink:#191C22; --ink-soft:#565C68;
@@ -59,7 +67,11 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .search.has .clear{display:inline-flex;align-items:center;justify-content:center}
 
 /* ---------- controls row ---------- */
-.controls{max-width:1500px;margin:0 auto;padding:12px 26px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.controls{position:sticky;top:var(--hdr-h,56px);z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line-soft);
+  padding:10px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.controls>.timeline{max-width:1500px}
+.controls .spacer,.controls .tgls,.controls .pin-note{margin-left:0}
 .timeline{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:2px}
 .wk{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 11px;white-space:nowrap;
   font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:1px;line-height:1.25;transition:.15s}
@@ -498,6 +510,125 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   body.has-panel main,body.has-panel #controls,body.has-panel .footer{padding-right:0}
   .sidepanel{box-shadow:-8px 0 40px rgba(20,24,34,.18)}
 }
+
+/* ============================================================
+   MOBILE / iPhone app view
+   ============================================================ */
+#mobile{display:none}
+@media (max-width:760px){
+  /* hide the desktop carousel chrome entirely */
+  .tabs,.controls,main,.sidepanel,.footer,#searchWrap{display:none!important}
+  body.has-panel main{padding-right:0}
+  header.top{top:0}
+  .top-inner{padding:10px 15px;gap:10px;justify-content:space-between;flex-wrap:nowrap}
+  .brand h1{font-size:16px}
+  .brand .glyph{font-size:12px;padding:3px 6px}
+  .brand .sub{display:none}
+  #mobile{display:block;padding-bottom:40px}
+
+  /* mode switch (segmented) */
+  .m-modes{position:sticky;top:var(--hdr-h,52px);z-index:28;display:flex;gap:6px;
+    padding:9px 15px;background:color-mix(in srgb,var(--paper) 94%,transparent);
+    backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line-soft)}
+  .m-mode{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:9px;
+    padding:9px 8px;font-size:13.5px;font-weight:650;color:var(--ink-soft);display:flex;
+    align-items:center;justify-content:center;gap:6px;transition:.15s}
+  .m-mode.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* sticky week strip — always tells you which week you're on */
+  .m-weekbar-wrap{position:sticky;top:calc(var(--hdr-h,52px) + var(--mmodes-h,52px));z-index:26;
+    background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(1.3) blur(10px);
+    border-bottom:1px solid var(--line-soft)}
+  .m-weekbar{display:flex;gap:7px;overflow-x:auto;padding:9px 15px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-weekbar::-webkit-scrollbar{display:none}
+  .m-wk{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;
+    padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;
+    font-family:var(--mono);scroll-margin:15px;transition:.15s}
+  .m-wk b{font-family:var(--sans);font-weight:700}
+  .m-wk.on{background:var(--disease-bg);border-color:var(--disease);color:var(--disease)}
+  .m-wk .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2C7A4B;margin-left:5px;vertical-align:middle}
+
+  .m-body{padding:0 15px}
+
+  /* week-mode heading + metric toggle */
+  .m-weekhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:16px 1px 10px}
+  .m-weekhead .wh-title{font-family:var(--serif);font-size:19px;font-weight:600}
+  .m-weekhead .wh-sub{font-size:11.5px;color:var(--ink-faint);font-family:var(--mono)}
+  .m-metric{display:flex;gap:5px;margin:0 1px 4px}
+  .m-metric button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;
+    padding:8px;font-size:12.5px;font-weight:650;color:var(--ink-soft);transition:.15s}
+  .m-metric button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+  .m-metric .mh{display:block;font-size:9.5px;font-weight:600;color:var(--ink-faint);
+    text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+  .m-metric button.on .mh{color:var(--accent)}
+
+  /* story card */
+  .m-card{border:1px solid var(--line);background:var(--panel);border-radius:13px;
+    margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+  .m-card.neg{border-left:3px solid #C0453B}
+  .m-card-head{display:flex;gap:9px;width:100%;text-align:left;background:none;border:0;
+    padding:13px 14px;align-items:flex-start}
+  .m-rank{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:var(--accent-bg);
+    color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;
+    justify-content:center;font-family:var(--mono);margin-top:1px}
+  .m-card-body{flex:1;min-width:0}
+  .m-title{font-size:15px;line-height:1.4;color:var(--ink);font-weight:500}
+  .m-title.neg{color:#B23A30}
+  .m-card.neg .m-title{color:#B23A30}
+  .m-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .m-meta .m-crumb{font-size:11px;font-weight:650;color:var(--ink-soft)}
+  .m-meta .m-stage{font-size:10.5px;font-family:var(--mono);color:var(--ink-faint);
+    border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .m-kind{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
+    border-radius:5px;padding:2px 6px}
+  .m-kind.pos{background:#E6F1EA;color:#1E6E43}
+  .m-kind.neg{background:#FBE9E7;color:#B23A30}
+  .m-kind.neu{background:var(--line-soft);color:var(--ink-soft)}
+  .m-tw{flex:0 0 auto;align-self:center;color:var(--ink-faint);transition:transform .2s}
+  .m-tw svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:2.4}
+  .m-card.open .m-tw{transform:rotate(90deg)}
+  .m-card.hasdetail .m-card-head{cursor:pointer}
+  .m-detail{display:none;padding:0 14px 13px 44px}
+  .m-card.open .m-detail{display:block}
+  .m-detail ul{margin:0;padding-left:16px}
+  .m-detail li{font-size:13px;line-height:1.5;color:var(--ink-soft);margin:4px 0}
+  .m-detail .mktcap{font-size:10px}
+  .m-title .mktcap{margin-left:7px;vertical-align:middle}
+
+  /* indication picker */
+  .m-indsearch{position:relative;margin:14px 1px 6px}
+  .m-indsearch input{width:100%;border:1px solid var(--line);background:var(--panel);
+    border-radius:11px;padding:12px 14px;font-size:15px;font-family:var(--sans);color:var(--ink)}
+  .m-indsearch input:focus{outline:none;border-color:var(--accent)}
+  .m-sec{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    color:var(--ink-faint);margin:16px 1px 7px}
+  .m-ind{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:11px;
+    padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .m-ind-l{min-width:0}
+  .m-ind-name{font-size:15px;font-weight:600;color:var(--ink);display:block}
+  .m-ind-ta{font-size:11px;color:var(--ink-faint);margin-top:2px}
+  .m-ind-n{flex:0 0 auto;font-family:var(--mono);font-size:12px;color:var(--ink-soft);
+    background:var(--line-soft);border-radius:999px;padding:3px 9px;font-weight:600}
+  .m-ind-arrow{flex:0 0 auto;color:var(--ink-faint)}
+  .m-ind-arrow svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+
+  /* indication timeline */
+  .m-tl-head{display:flex;align-items:center;gap:11px;padding:15px 1px 6px;position:sticky;
+    top:calc(var(--hdr-h,52px) + var(--mmodes-h,52px));z-index:20;
+    background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(1.3) blur(10px)}
+  .m-back{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:9px;
+    width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+  .m-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+  .m-tl-title{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.15}
+  .m-tl-title small{display:block;font-family:var(--sans);font-size:11px;color:var(--ink-faint);font-weight:400;margin-top:2px}
+  .m-wkgroup{margin-top:14px}
+  .m-wkgroup-label{font-size:11px;font-weight:700;color:var(--accent);font-family:var(--mono);
+    letter-spacing:.3px;margin:0 1px 8px;display:flex;align-items:center;gap:8px}
+  .m-wkgroup-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .m-empty{color:var(--ink-faint);font-size:13.5px;text-align:center;padding:30px 20px}
+}
 </style>
 </head>
 <body>
@@ -543,6 +674,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   </section>
   <section class="results" id="results" style="display:none"></section>
 </main>
+<div id="mobile"></div>
 <aside class="sidepanel" id="sidepanel" aria-hidden="true"></aside>
 
 <footer class="footer">
@@ -1540,7 +1672,7 @@ function navTo(i){
   if(state.cat==='signals')return;      // signals view has no week carousel
   const nCols=document.getElementById('track').children.length;  // weeks + overview (disease view)
   if(i<0||i>=nCols||i===state.focus)return;
-  state.focus=i; layout();
+  state.focus=i; layout(); syncTimelineFocus();
   // No re-align here: alignPinned already shifted every week (not just the
   // visible ones) onto the same row, so switching weeks needs no vertical move.
 }
@@ -1564,6 +1696,15 @@ function gotoStory(uid, week){
       elm.classList.add('flash'); setTimeout(()=>elm.classList.remove('flash'),1500);
     });
   });
+}
+
+/* keep the sticky week strip's highlight in sync when moving left/right, and
+   scroll the active week into view so you always see where you are */
+function syncTimelineFocus(){
+  const tl=document.getElementById('timeline'); if(!tl)return;
+  [...tl.children].forEach((b,i)=>b.classList.toggle('focus',i===state.focus));
+  const f=tl.children[state.focus];
+  if(f&&f.scrollIntoView) f.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 }
 
 /* ---------- timeline ---------- */
@@ -2291,7 +2432,195 @@ window.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')navTo(state.focus-1);
   if(e.key==='ArrowRight')navTo(state.focus+1);
 });
-window.addEventListener('resize',()=>{setHdrH(); if(!state.search){layout(); if(state.pin) alignPinned(false);}});
+window.addEventListener('resize',()=>{
+  setHdrH();
+  const mob=isMobile();
+  if(mob!==state._mob){ applyView(); return; }   // crossed the breakpoint -> swap views
+  if(mob) return;                                 // mobile view is static; no layout()
+  if(!state.search){layout(); if(state.pin) alignPinned(false);}
+});
+
+/* ============================================================
+   MOBILE VIEW  —  iPhone app experience
+   Two modes: (1) pick a week -> top-5 by Biggest/Surprising,
+              (2) pick an indication -> reverse-chron timeline.
+   ============================================================ */
+const MQ_MOBILE='(max-width:760px)';
+function isMobile(){return window.matchMedia(MQ_MOBILE).matches;}
+state.m={mode:'week', wsort:(WEEKS.length?WEEKS[WEEKS.length-1].meta.sort:null), metric:'big', ind:null, indQuery:''};
+
+function mDiseaseRows(){ if(!INDEX)INDEX=flatten(); return INDEX.filter(r=>r.cat==='disease'); }
+function mIndKey(r){ const c=r.crumbs; let k=c.length>1?c[c.length-1]:c[0]; return k==='Misc.'?c[0]:k; }
+function mWeekBySort(s){ return WEEKS.find(w=>w.meta.sort===s)||WEEKS[WEEKS.length-1]; }
+function mLog10(x){ return Math.log(x)/Math.LN10; }
+
+// label + tone for each news kind chip
+const MKIND={approval:['approval','pos'],'positive data':['positive','pos'],
+ 'regulatory filing':['filing','neu'],deal:['deal','neu'],financing:['financing','neu'],
+ 'negative data':['missed','neg'],discontinued:['discontinued','neg'],
+ 'regulatory setback':['setback','neg'],setback:['setback','neg'],
+ restructuring:['restructuring','neg'],'in development':['in dev','neu'],update:['update','neu']};
+
+// "Biggest" = the stories that move the field: late stage, large market, hard readouts.
+function scoreBig(n){
+  let s=(n.stageRank||0)*1.4;
+  if(n.mkt) s+=Math.min(6.5, mLog10(n.mkt)*1.7);   // ~750M->4.9, ~10B->6.5
+  const kw={approval:6,'positive data':5,'regulatory filing':3,deal:4,financing:1.5,
+    'negative data':4.5,discontinued:4,'regulatory setback':4.5,setback:2,restructuring:1.5,
+    'in development':1,update:0};
+  s+=(kw[n.newsKind]||0);
+  if(n.interesting) s+=1.6;
+  return s;
+}
+// "Surprising" = the unexpected: a validated/late program missing or pulled, a
+// reversal, or a novel early-stage win nobody had priced in.
+function scoreSurprise(n){
+  const sw={'negative data':6,discontinued:5.5,'regulatory setback':5.5,setback:3,restructuring:3,
+    approval:2.5,'positive data':1.8,deal:3,financing:1.5,'regulatory filing':1,
+    'in development':1,update:0};
+  let s=(sw[n.newsKind]||0);
+  if(n.neg) s+=(n.stageRank||0)*0.8 + (n.mkt?Math.min(4,mLog10(n.mkt)*1.1):0);  // big/late fail = bigger surprise
+  if(!n.neg && (n.stageRank||0)<=3 && n.interesting) s+=2.2;                     // novel early positive
+  if(n.interesting) s+=1;
+  return s;
+}
+
+function mStoryCard(r, rank){
+  const n=r.node, has=n.details&&n.details.length;
+  const card=el('div','m-card'+(has?' hasdetail':'')+(n.neg?' neg':''));
+  if(n._uid) card.dataset.uid=n._uid;
+  const head=el('button','m-card-head');
+  if(rank!=null) head.appendChild(el('span','m-rank',String(rank)));
+  const body=el('div','m-card-body');
+  const t=el('div','m-title'+(n.neg?' neg':''));
+  t.innerHTML=withCompany(n.title,n.company,coClass(n));
+  appendMkt(t,n);
+  body.appendChild(t);
+  const meta=el('div','m-meta');
+  meta.appendChild(el('span','m-crumb',escapeHtml(mIndKey(r))));
+  if(n.stage) meta.appendChild(el('span','m-stage',escapeHtml(n.stage)));
+  const k=MKIND[n.newsKind]; if(k) meta.appendChild(el('span','m-kind '+k[1],k[0]));
+  body.appendChild(meta);
+  head.appendChild(body);
+  if(has) head.appendChild(el('span','m-tw',TWCHEV));
+  card.appendChild(head);
+  if(has){ const d=el('div','m-detail'); d.appendChild(detailList(n.details)); card.appendChild(d);
+    head.addEventListener('click',()=>card.classList.toggle('open')); }
+  else head.style.cursor='default';
+  return card;
+}
+
+function renderMobile(){
+  const root=document.getElementById('mobile'); if(!root)return;
+  setAccent('disease');
+  root.innerHTML='';
+  const modes=el('div','m-modes');
+  const mWeek=el('button','m-mode'+(state.m.mode==='week'?' on':''),'Top stories');
+  const mInd =el('button','m-mode'+(state.m.mode==='ind'?' on':''),'By indication');
+  mWeek.addEventListener('click',()=>{state.m.mode='week';renderMobile();});
+  mInd .addEventListener('click',()=>{state.m.mode='ind';renderMobile();});
+  modes.appendChild(mWeek); modes.appendChild(mInd); root.appendChild(modes);
+  requestAnimationFrame(()=>{ if(modes.offsetHeight) document.documentElement.style.setProperty('--mmodes-h',modes.offsetHeight+'px'); });
+  if(state.m.mode==='week') mobileWeekMode(root); else mobileIndMode(root);
+}
+
+function mobileWeekMode(root){
+  const wrap=el('div','m-weekbar-wrap'), bar=el('div','m-weekbar');
+  WEEKS.forEach((w,i)=>{
+    const on=w.meta.sort===state.m.wsort;
+    const chip=el('button','m-wk'+(on?' on':''));
+    chip.innerHTML='<b>'+escapeHtml(w.meta.short||w.meta.label)+'</b>'+(i===WEEKS.length-1?'<span class="live-dot"></span>':'');
+    chip.addEventListener('click',()=>{state.m.wsort=w.meta.sort;renderMobile();});
+    bar.appendChild(chip);
+  });
+  wrap.appendChild(bar); root.appendChild(wrap);
+
+  const body=el('div','m-body'); root.appendChild(body);
+  const week=mWeekBySort(state.m.wsort);
+  const rows=mDiseaseRows().filter(r=>r.week===week);
+  const hd=el('div','m-weekhead');
+  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">'+rows.length+' stories</span>';
+  body.appendChild(hd);
+  const met=el('div','m-metric');
+  const bBig=el('button',state.m.metric==='big'?'on':null,'Biggest<span class="mh">size · stage · readout</span>');
+  const bSur=el('button',state.m.metric==='sur'?'on':null,'Surprising<span class="mh">misses · reversals · novelty</span>');
+  bBig.addEventListener('click',()=>{state.m.metric='big';renderMobile();});
+  bSur.addEventListener('click',()=>{state.m.metric='sur';renderMobile();});
+  met.appendChild(bBig); met.appendChild(bSur); body.appendChild(met);
+
+  const fn=state.m.metric==='big'?scoreBig:scoreSurprise;
+  const ranked=rows.map(r=>({r,s:fn(r.node)})).sort((a,b)=>b.s-a.s).slice(0,5);
+  if(!ranked.length){ body.appendChild(el('div','m-empty','No stories indexed for this week.')); }
+  else ranked.forEach((x,i)=>body.appendChild(mStoryCard(x.r,i+1)));
+  requestAnimationFrame(()=>{ const on=bar.querySelector('.m-wk.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); });
+}
+
+function mobileInds(){
+  const map=new Map();
+  mDiseaseRows().forEach(r=>{
+    const ind=mIndKey(r), area=r.crumbs[0];
+    const key=area+'||'+ind;
+    let e=map.get(key); if(!e){e={area,ind,rows:[]};map.set(key,e);}
+    e.rows.push(r);
+  });
+  return [...map.values()].sort((a,b)=>b.rows.length-a.rows.length);
+}
+
+function mobileIndMode(root){
+  const body=el('div','m-body'); root.appendChild(body);
+  if(state.m.ind){ mobileIndTimeline(body); return; }
+  const sw=el('div','m-indsearch');
+  const inp=el('input'); inp.type='search'; inp.placeholder='Search an indication…'; inp.value=state.m.indQuery;
+  sw.appendChild(inp); body.appendChild(sw);
+  const list=el('div'); body.appendChild(list);
+  const draw=()=>{
+    list.innerHTML='';
+    const q=state.m.indQuery.trim().toLowerCase();
+    let inds=mobileInds();
+    if(q) inds=inds.filter(x=>x.ind.toLowerCase().includes(q)||x.area.toLowerCase().includes(q));
+    if(!inds.length){ list.appendChild(el('div','m-empty','No indications match that search.')); return; }
+    list.appendChild(el('div','m-sec',(q?'Matches':'All indications')+' · '+inds.length));
+    inds.slice(0,q?60:90).forEach(x=>{
+      const b=el('button','m-ind');
+      const sub=(x.ind===x.area)?'General / cross-cutting':x.area;
+      b.innerHTML='<span class="m-ind-l"><span class="m-ind-name">'+escapeHtml(x.ind)+'</span><span class="m-ind-ta">'+escapeHtml(sub)+'</span></span>'+
+        '<span class="m-ind-n">'+x.rows.length+'</span>'+
+        '<span class="m-ind-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
+      b.addEventListener('click',()=>{state.m.ind={area:x.area,ind:x.ind};window.scrollTo(0,0);renderMobile();});
+      list.appendChild(b);
+    });
+  };
+  draw();
+  inp.addEventListener('input',e=>{ state.m.indQuery=e.target.value; draw(); });
+}
+
+function mobileIndTimeline(body){
+  const sel=state.m.ind;
+  const head=el('div','m-tl-head');
+  const back=el('button','m-back','<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>');
+  back.addEventListener('click',()=>{state.m.ind=null;renderMobile();});
+  head.appendChild(back);
+  const rows=mDiseaseRows().filter(r=>r.crumbs[0]===sel.area && mIndKey(r)===sel.ind);
+  const tlSub=(sel.ind===sel.area)?'General / cross-cutting':sel.area;
+  const title=el('div','m-tl-title'); title.innerHTML=escapeHtml(sel.ind)+'<small>'+escapeHtml(tlSub)+' · '+rows.length+' stories</small>';
+  head.appendChild(title); body.appendChild(head);
+  if(!rows.length){ body.appendChild(el('div','m-empty','No stories.')); return; }
+  const byW=new Map();
+  rows.forEach(r=>{ const k=r.week.meta.sort; if(!byW.has(k))byW.set(k,{week:r.week,rows:[]}); byW.get(k).rows.push(r); });
+  [...byW.values()].sort((a,b)=>b.week.meta.sort-a.week.meta.sort).forEach(g=>{
+    const gp=el('div','m-wkgroup');
+    gp.appendChild(el('div','m-wkgroup-label',escapeHtml(g.week.meta.label)));
+    g.rows.map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null)));
+    body.appendChild(gp);
+  });
+}
+
+function applyView(){
+  state._mob=isMobile();
+  document.body.classList.toggle('is-mobile',state._mob);
+  if(state._mob){ document.getElementById('mobile').innerHTML=''; renderMobile(); }
+  else{ if(state.search) renderSearch(state.search); else renderCarousel(); }
+}
 
 /* ---------- init ---------- */
 function init(){
@@ -2300,7 +2629,8 @@ function init(){
   document.getElementById('genLabel').textContent=WEEKS.length+' weeks indexed';
   setHdrH();
   if(!INDEX)INDEX=flatten();   // assigns stable _uid to every story node before first render
-  renderCarousel();
+  state._mob=isMobile();
+  if(state._mob) renderMobile(); else renderCarousel();
 }
 init();
 })();
