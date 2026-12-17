@@ -244,6 +244,14 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 /* opportunity pattern color (the star signal) */
 .thesis.opp{border-left-color:#8a5cf6}
 .thesis.opp .th-pat{background:#efe9fd;color:#6b3fd4}
+/* class-level & platform insights (the higher-order signals) */
+.thesis.cls{border-left-color:#c2410c}
+.thesis.cls .th-pat{background:#fdecdf;color:#b24310}
+.thesis.plat{border-left-color:#0e7490}
+.thesis.plat .th-pat{background:#d9f2f6;color:#0b6072}
+.sig-ta-li .th-pat.cls{background:#fdecdf;color:#b24310}
+.sig-ta-li .th-pat.plat{background:#d9f2f6;color:#0b6072}
+.sig-ta-li .th-pat.opp{background:#efe9fd;color:#6b3fd4}
 /* a page of TA cards, each filled with its theses; a card expands to full width */
 .sig-ta{border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden;align-self:start}
 .sig-ta.empty{opacity:.62}
@@ -1170,14 +1178,101 @@ function allOpportunities(){
   out.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
   return out;
 }
+/* ---------- CLASS-LEVEL insight: abstract up from single targets ---------- */
+// target -> {label, kind}. The smarter insight is often about a whole class
+// (surface antigens, kinases, incretin GPCRs) rather than one target.
+const _CLASSDEF=[
+  ['receptor tyrosine kinases','kinase',['egfr','her2','her3','cmet','met','kit','alk','ret','fgfr','vegfr2','igf-1r','flt3']],
+  ['intracellular kinases','kinase',['btk','jak1','tyk2','pi3k','mtor','braf']],
+  ['RAS / oncogenic GTPases','kinase',['kras','nras']],
+  ['cell-surface antigens','antigen',['cd19','cd20','cd38','bcma','nectin-4','psma','trop2','b7-h3','cldn6','cldn18','cd228','5t4','cd79[ab]','sstr2','gprc5d','wt1','fr[aα]']],
+  ['immune checkpoints','checkpoint',['pd-1','pd-l1','ctla-4','tigit','lag-3']],
+  ['metabolic GPCRs / incretins','gpcr',['glp-1','gip','glucagon','amylin','mc4r','ucn2']],
+  ['neuro / aminergic GPCRs','gpcr',['d2','5-ht2a','orexin','cgrp','mc1r']],
+  ['cytokine axes','cytokine',['il-13','il-6','il-17[a-f]','il-2','il-15','il-5','il-31','tslp','tl1a','tnf','baff','april','ige']],
+  ['complement & coagulation','cascade',['c5','c3','fxia']],
+  ['ion channels','channel',['nav1','kcnt1','cftr']],
+  ['neurodegeneration aggregates','aggregate',['amyloid','tau','sod1','htt','tdp-43']],
+  ['lipid / cardiometabolic','metabolic',['pcsk9','apoc3','angptl3','lp','fgf21']],
+];
+const TARGET_CLASS={};
+_CLASSDEF.forEach(([label,kind,keys])=>keys.forEach(k=>TARGET_CLASS[k]={label,kind}));
+function targetClass(t){ return t?(TARGET_CLASS[t.toLowerCase()]||null):null; }
+function classOpening(kind,lim){
+  if(kind==='kinase'){
+    if(lim==='resistance')return 'a resistance-proof modality applied across the class — degraders that remove the protein, or allosteric / reversible chemistry — rather than another ATP-competitive inhibitor against a single target';
+    return 'a more selective or allosteric chemistry that widens the therapeutic index across the class';
+  }
+  if(kind==='antigen'){
+    if(lim==='resistance')return 'a multi-antigen or logic-gated design that blocks antigen escape across the class';
+    return 'a safer, off-the-shelf way to hit these antigens — allogeneic or in-vivo CAR, T-cell engagers, or ADC payloads — that generalizes across the class instead of one autologous CAR per antigen';
+  }
+  if(kind==='gpcr'){
+    if(lim==='convenience')return 'an oral or long-acting format shared across the class';
+    return 'a biased / titratable agonist chemistry across the class, or combinations that lift the tolerability ceiling';
+  }
+  if(kind==='checkpoint')return 'a next-generation IO approach — conditional activation, new co-inhibitory nodes, or rational combinations — that answers resistance across checkpoints, not one axis at a time';
+  if(kind==='cytokine')return 'an upstream or multi-cytokine approach that captures the shared axis rather than blocking one cytokine at a time';
+  return LIM_FIX[lim]||('a modality that fixes the shared '+(LIM_LABEL[lim]||lim)+' across the class');
+}
+// validated members of a class that share a limitation -> one class-level thesis
+function detClassShared(rows){
+  const out=[], subsumed=new Set(), byClass={};
+  dimMomentum(rows,n=>n.target).forEach(x=>{ const c=targetClass(x.key); if(!c)return;
+    (byClass[c.label]=byClass[c.label]||{kind:c.kind,members:[]}).members.push(x.key); });
+  Object.entries(byClass).forEach(([label,c])=>{
+    const vmembers=c.members.map(k=>{ const sub=rows.filter(r=>r.node.target===k); const opp=targetOpportunity(k,sub); return opp?{key:k,meta:opp.meta,sub}:null; }).filter(Boolean);
+    if(vmembers.length<2)return;
+    const limAgg={}; vmembers.forEach(m=>Object.entries(m.meta.lims).forEach(([l,cnt])=>limAgg[l]=(limAgg[l]||0)+cnt));
+    const dom=LIM_PRIORITY.filter(l=>limAgg[l]).sort((a,b)=>limAgg[b]-limAgg[a])[0]; if(!dom)return;
+    const sharers=vmembers.filter(m=>m.meta.lims[dom]); if(sharers.length<2)return;
+    const names=sharers.map(m=>m.key); names.forEach(n=>subsumed.add(n));
+    const ev=[]; sharers.forEach(m=>{ const e=m.sub.filter(r=>r.node.efficacy||(r.node.stageRank||0)>=6).sort((a,b)=>frontierScore(b)-frontierScore(a))[0]; if(e)ev.push(e); });
+    const totN=vmembers.reduce((a,m)=>a+m.sub.length,0);
+    out.push(mkThesis('Class signal',
+      'The '+label+' are validated but share '+(LIM_LABEL[dom]||dom)+' — fix the class, not one target',
+      'A class-level pattern, not '+names.length+' separate copycat ideas: '+names.join(', ')+' are all clinically validated '+label+', and they all run into '+(LIM_LABEL[dom]||dom)+'. The edge is '+classOpening(c.kind,dom)+'.',
+      [{label:label,dir:'flat',detail:sharers.length+' validated targets · shared '+(LIM_LABEL[dom]||dom)}].concat(names.slice(0,5).map(n=>({label:n,dir:'up'}))),
+      ev.slice(0,4), 200+sharers.length*12+totN, convic(totN,sharers.length+1,sharers.length)));
+  });
+  return {theses:out, subsumed};
+}
+// a whole MODALITY PLATFORM broadening across many targets (play the platform)
+const MODALITY_PLATFORM={
+  'T-cell engager':'Adaptive-immune engagement','Bispecific Ab':'Adaptive-immune engagement','CAR-T':'Adaptive-immune engagement','TCR-T':'Adaptive-immune engagement','Cell therapy':'Adaptive-immune engagement','Vaccine':'Adaptive-immune engagement',
+  'Protein degrader':'Targeted protein degradation',
+  'siRNA/RNAi':'Genetic medicine','ASO/antisense':'Genetic medicine','mRNA':'Genetic medicine','Gene therapy':'Genetic medicine','CRISPR/editing':'Genetic medicine','Base editing':'Genetic medicine',
+  'ADC':'Conjugate / payload delivery','Radiopharma':'Conjugate / payload delivery',
+};
+function modalityPlatform(m){ return m?MODALITY_PLATFORM[m]||null:null; }
+function detPlatformWave(rows){
+  const out=[], byPlat={};
+  rows.forEach(r=>{ const p=modalityPlatform(r.node.modality); if(!p)return;
+    const b=byPlat[p]||(byPlat[p]={rows:[],targets:new Set(),mods:new Set()}); b.rows.push(r); if(r.node.target)b.targets.add(r.node.target); b.mods.add(r.node.modality); });
+  Object.entries(byPlat).forEach(([plat,b])=>{
+    if(b.targets.size>=4 && b.mods.size>=2 && b.rows.length>=6){
+      const wl=winStats(b.rows), mods=[...b.mods].slice(0,5);
+      out.push(mkThesis('Platform',
+        plat+' is broadening across the field — play the platform, not one program',
+        plat+' now spans '+b.targets.size+' distinct targets through '+mods.join(', ')+' ('+b.rows.length+' programs, '+wl.w+'W/'+wl.l+'L). The signal is the platform generalizing, not any single mechanism — the developer bet is extending it (new targets, safer or off-the-shelf delivery), not chasing one validated program.',
+        [{label:plat,dir:'up',detail:b.targets.size+' targets'}].concat(mods.map(m=>({label:m,dir:'up'}))),
+        b.rows.sort(byRecent).slice(0,4), 120+b.targets.size*4+wl.w, convic(b.rows.length,b.mods.size,wl.w-wl.l)));
+    }
+  });
+  return out;
+}
 const _CONV_RANK={'High conviction':3,'Building':2,'Early signal':1};
+// higher-order insights (class / platform) outrank single-target fast-follows
+const _PAT_WEIGHT={'Class signal':9,'Platform':8,'Opportunity':5,'Landscape':4,'Unmet need':4,'Validation':3,'Displacement':3,'Migration':2};
 function buildTheses(rows, area){
-  let all=[].concat(detBeachhead(rows),detLandscape(rows,area),detValidated(rows),detDisplacement(rows),detUnmet(rows),detMigration(rows));
+  const cls=detClassShared(rows), plat=detPlatformWave(rows);
+  const beach=detBeachhead(rows).filter(t=>!(t.meta&&cls.subsumed.has(t.meta.target)));  // drop targets rolled into a class thesis
+  let all=[].concat(cls.theses,plat,beach,detLandscape(rows,area),detValidated(rows),detDisplacement(rows),detUnmet(rows),detMigration(rows));
   const seen=new Set(); all=all.filter(t=>{ if(seen.has(t.claim))return false; seen.add(t.claim); return true; });
-  all.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
-  // cap repetition per pattern so one TA doesn't show five near-identical theses
-  const caps={Opportunity:3,Landscape:1,Validation:1,Displacement:1,'Unmet need':2,Migration:1}, used={}, out=[];
-  all.forEach(t=>{ const c=caps[t.pattern]||1; used[t.pattern]=(used[t.pattern]||0); if(used[t.pattern]<c&&out.length<7){ out.push(t); used[t.pattern]++; } });
+  all.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||((_PAT_WEIGHT[b.pattern]||0)-(_PAT_WEIGHT[a.pattern]||0))||(b.score-a.score));
+  // cap repetition per pattern so one TA doesn't show near-identical theses
+  const caps={'Class signal':3,Platform:2,Opportunity:2,Landscape:1,Validation:1,Displacement:1,'Unmet need':2,Migration:1}, used={}, out=[];
+  all.forEach(t=>{ const c=caps[t.pattern]||1; used[t.pattern]=(used[t.pattern]||0); if(used[t.pattern]<c&&out.length<8){ out.push(t); used[t.pattern]++; } });
   return out;
 }
 // Cross-TA meta-themes: a DRIVER dimension rising across two or more areas (cell
@@ -1211,7 +1306,7 @@ function crossThemes(){
 }
 
 /* ---------- rendering ---------- */
-const PAT_CLASS={Opportunity:'opp','Unmet need':'crowd',Landscape:'ws',Validation:'conv',Displacement:'disp',Convergence:'conv',Migration:'migr',Whitespace:'ws',Crowding:'crowd','Cross-TA wave':'xta','Cross-TA rotation':'xta'};
+const PAT_CLASS={'Class signal':'cls',Platform:'plat',Opportunity:'opp','Unmet need':'crowd',Landscape:'ws',Validation:'conv',Displacement:'disp',Convergence:'conv',Migration:'migr',Whitespace:'ws',Crowding:'crowd','Cross-TA wave':'xta','Cross-TA rotation':'xta'};
 function thesisCard(t,opts){
   opts=opts||{};
   const c=el('div','thesis '+(PAT_CLASS[t.pattern]||''));
