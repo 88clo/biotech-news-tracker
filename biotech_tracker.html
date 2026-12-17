@@ -2671,11 +2671,13 @@ function coNegTitle(node){
   return paintTitle(text,[{ranges:coR,cls},{ranges:negR,cls:'neg-clause'}]);
 }
 
+// Headline-only card — no expandable detail bullets (the phone view shows
+// headlines; details live in the source notes / desktop deep-dive).
 function mStoryCard(r, rank, hi){
-  const n=r.node, has=n.details&&n.details.length;
-  const card=el('div','m-card'+(has?' hasdetail':'')+(n.neg?' neg':''));
+  const n=r.node;
+  const card=el('div','m-card'+(n.neg?' neg':''));
   if(n._uid) card.dataset.uid=n._uid;
-  const head=el('button','m-card-head');
+  const head=el('div','m-card-head');
   if(rank!=null) head.appendChild(el('span','m-rank',String(rank)));
   const body=el('div','m-card-body');
   const t=el('div','m-title'+(n.neg?' neg':''));
@@ -2692,11 +2694,7 @@ function mStoryCard(r, rank, hi){
   const k=MKIND[n.newsKind]; if(k) meta.appendChild(el('span','m-kind '+k[1],k[0]));
   body.appendChild(meta);
   head.appendChild(body);
-  if(has) head.appendChild(el('span','m-tw',TWCHEV));
   card.appendChild(head);
-  if(has){ const d=el('div','m-detail'); d.appendChild(detailList(n.details)); card.appendChild(d);
-    head.addEventListener('click',()=>card.classList.toggle('open')); }
-  else head.style.cursor='default';
   return card;
 }
 
