@@ -2548,11 +2548,12 @@ function targetTerm(titleText){
   const t=(toks[i]||'').replace(/[’'`]s$/,'');
   return t.length>=2?t:null;
 }
+const _TGT_JUNK=/^(?:protein|proteins|target|targets|pathway|receptor|receptors|cell|cells|tumou?r|tumou?rs|disease|cancer|antigen|enzyme|kinase|channel|factor|the|a|an|oral|iv|sc|novel|degrader|inhibitor|agent|therapy|molecule|complex|axis|signal(?:l?ing)?)$/i;
 function targetHi(r){
   const txt=stripTags(r.node.title);
-  const d=targetTerm(txt);
+  let d=targetTerm(txt); if(d && _TGT_JUNK.test(d)) d=null;
   if(d && /[A-Z0-9]/.test(d) && /[A-Za-z]/.test(d)) return d;      // target-like descriptor
-  const tgt=(r.node.target && r.node.target!=='None')?r.node.target:null;
+  const tgt=(r.node.target && r.node.target!=='None' && !_TGT_JUNK.test(r.node.target))?r.node.target:null;
   if(tgt && new RegExp('\\b'+esc(tgt),'i').test(txt)) return tgt;
   return d||tgt||null;
 }
@@ -2826,6 +2827,27 @@ function mobileIndListForTA(body){
 function joinList(a){ a=a.filter(Boolean); if(a.length<=1)return a[0]||''; if(a.length===2)return a[0]+' and '+a[1]; return a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
 // Interpretive read on an indication: where the field is, what's rising, and —
 // most useful to a developer — the recurring ceiling and the way to beat it.
+// short, punchy version of the engineering fix for each limitation
+const LIM_FIX_SHORT={
+  resistance:'a resistance-proof design (a degrader or allosteric chemistry), not another inhibitor',
+  safety:'a cleaner, more selective molecule',
+  tolerability:'a better-tolerated or titratable version',
+  durability:'deeper, more durable responses',
+  incomplete:'fuller target engagement \u2014 a degrader or a rational combination',
+  convenience:'an oral or long-acting format',
+  manufacturing:'an off-the-shelf / in-vivo format',
+  narrow:'a design that reaches beyond the current label'
+};
+// name a program compactly: "Company's <target/mechanism>"
+function progName(r, useDesc){
+  const n=r.node, co=n.company;
+  const cleanTgt=(n.target&&n.target!=='None'&&!_TGT_JUNK.test(n.target))?n.target:null;
+  const t=useDesc?targetHi(r):(cleanTgt||targetHi(r));
+  if(co&&t) return '<b>'+escapeHtml(co)+'</b>\u2019s '+escapeHtml(t);
+  return co?('<b>'+escapeHtml(co)+'</b>'):(t?escapeHtml(t):'');
+}
+// Concise, example-led read: who validated it, what the wall is (with the named
+// programs hitting it) and the opening, and where the momentum is (with an example).
 function mIndSummary(rows, ind){
   if(rows.length<3) return null;
   const sorts=[...new Set(rows.map(r=>r.week.meta.sort))].sort((a,b)=>a-b);
@@ -2833,46 +2855,41 @@ function mIndSummary(rows, ind){
   const isRec=r=>r.week.meta.sort>=mid;
   const recN=rows.filter(isRec).length||1, earN=(rows.length-rows.filter(isRec).length)||1;
   const GEN=/^(?:Small molecule|Monoclonal Ab|Biologic|Platform|Antibody|None)$/i;
-  const mod={}, tgt={}, lim={}; let approvals=0,setbacks=0;
-  rows.forEach(r=>{const n=r.node;
-    if(n.newsKind==='approval')approvals++;
-    if(n.neg)setbacks++;
-    const m=n.modality; if(m&&!GEN.test(m)){const e=mod[m]||(mod[m]={n:0,rec:0});e.n++;if(isRec(r))e.rec++;}
-    const t=n.target; if(t&&t!=='None'){const e=tgt[t]||(tgt[t]={n:0});e.n++;}
-    (n.limitations||[]).forEach(l=>lim[l]=(lim[l]||0)+1);
-  });
-  const modArr=Object.entries(mod).sort((a,b)=>b[1].n-a[1].n);
-  const topMods=modArr.slice(0,2).map(x=>x[0]);
-  const topTgts=Object.entries(tgt).filter(x=>x[1].n>=2).sort((a,b)=>b[1].n-a[1].n).slice(0,3).map(x=>x[0]);
-  const domLim=LIM_PRIORITY.filter(l=>lim[l]&&lim[l]>=2).sort((a,b)=>lim[b]-lim[a])[0];
-  const lead=rows.filter(r=>r.node.newsKind==='approval'||assetWin(r.node)).sort((a,b)=>scoreInsight(b.node)-scoreInsight(a.node))[0];
-
+  const byInsight=(a,b)=>scoreInsight(b.node)-scoreInsight(a.node);
   const parts=[];
-  // 1. where the field sits (validated frontier / convergence)
-  const tp=topTgts.length?('<b>'+joinList(topTgts)+'</b>'):'';
-  const mp=topMods.length?('<b>'+topMods[0]+'</b>'+(topMods[1]?(' and '+topMods[1]):'')):'';
-  if(tp||mp){
-    if(approvals>0) parts.push(escapeHtml(ind)+' has reached validated ground: '+(mp?mp+' ':'')+'programs'+(tp?(' against '+tp):'')+' now hold approvals'+(lead&&lead.node.efficacy?(', led by <b>'+escapeHtml(lead.node.company||'the frontier')+'</b> ('+escapeHtml(lead.node.efficacy)+')'):'')+'.');
-    else parts.push('Development is converging on '+(tp||mp)+(tp&&mp?(' via '+mp):'')+' — the most de-risked path so far in '+escapeHtml(ind)+'.');
-  }
-  // 2. the recurring ceiling and the differentiated move (the developer's angle)
+
+  // 1. frontier — the single validated leader, named, with its result
+  const lead=rows.filter(r=>r.node.newsKind==='approval'||assetWin(r.node)).sort(byInsight)[0];
+  if(lead){ const eff=lead.node.efficacy?(' ('+escapeHtml(lead.node.efficacy)+')'):'';
+    parts.push('Validated frontier: '+progName(lead,true)+eff+'.'); }
+
+  // 2. the wall — named programs hitting it + the concise opening
+  const lim={}; rows.forEach(r=>(r.node.limitations||[]).forEach(l=>lim[l]=(lim[l]||0)+1));
+  const domLim=LIM_PRIORITY.filter(l=>lim[l]&&lim[l]>=2).sort((a,b)=>lim[b]-lim[a])[0];
   if(domLim){
-    const cls=topTgts.map(t=>targetClass(t)).find(Boolean);
-    const opening=cls?classOpening(cls.kind,domLim):LIM_FIX[domLim];
-    parts.push('The recurring ceiling is <b>'+LIM_LABEL[domLim]+'</b> — '+lim[domLim]+' programs run into it — so the differentiated move is '+opening+'.');
+    const seen=new Set(), ex=[];
+    rows.filter(r=>(r.node.limitations||[]).includes(domLim)).sort(byInsight).forEach(r=>{
+      const k=(r.node.company||r.node.target||'').toLowerCase(); if(!k||seen.has(k))return; seen.add(k); ex.push(r); });
+    const two=ex.slice(0,2);
+    let who;
+    if(two.length>=2 && two[0].node.target && two[0].node.target!=='None' && two[0].node.target===two[1].node.target){
+      who='<b>'+escapeHtml(two[0].node.target)+'</b> programs ('+two.map(r=>escapeHtml(r.node.company||'')).filter(Boolean).join(', ')+') keep hitting it';
+    } else if(two.length){
+      const nm=two.map(r=>progName(r,false)).filter(Boolean);
+      who=joinList(nm)+' '+(nm.length>1?'both hit it':'hits it');
+    } else who=lim[domLim]+' programs flag it';
+    parts.push('The wall is <b>'+LIM_LABEL[domLim]+'</b> — '+who+'; the opening is '+(LIM_FIX_SHORT[domLim]||LIM_FIX[domLim])+'.');
   }
-  // 3. momentum: a modality clearly on the rise
-  let rising=null;
-  modArr.forEach(([m,e])=>{ if(e.rec>=2 && (e.rec/recN)>((e.n-e.rec)/earN)+0.08 && (!rising||e.rec>rising.rec)) rising={m,rec:e.rec}; });
-  if(rising) parts.push('<b>'+rising.m+'</b> is the momentum modality of late, reshaping how the indication is being drugged.');
-  else if(modArr.length>=4) parts.push('The strategy is still contested — '+modArr.length+' distinct modalities are in play, with no single approach dominant yet.');
-  // 4. what the setbacks mean
-  if(setbacks>=2 && parts.length<3){
-    const fails=rows.filter(r=>r.node.neg);
-    const solv=fails.filter(r=>failureReason(r.node).solvable).length;
-    parts.push(solv>=Math.ceil(fails.length/2)
-      ? 'Recent setbacks read as execution problems, not target invalidation — rescuable with better engineering.'
-      : 'Recent setbacks are a reminder the biology stays hard here; de-risking the mechanism early matters.');
+
+  // 3. momentum — the rising modality, with a concrete example
+  const mod={}; rows.forEach(r=>{const m=r.node.modality; if(m&&!GEN.test(m)){const e=mod[m]||(mod[m]={n:0,rec:0});e.n++;if(isRec(r))e.rec++;}});
+  let rising=null; Object.entries(mod).forEach(([m,e])=>{ if(e.rec>=2 && (e.rec/recN)>((e.n-e.rec)/earN)+0.08 && (!rising||e.rec>rising.rec)) rising={m,rec:e.rec}; });
+  if(rising && parts.length<3){
+    const leadDesc=lead?targetHi(lead):null;
+    const ex=rows.filter(r=>r.node.modality===rising.m && r!==lead && targetHi(r) && targetHi(r)!==leadDesc).sort(byInsight)[0]
+           || rows.filter(r=>r.node.modality===rising.m && r!==lead).sort(byInsight)[0]
+           || rows.filter(r=>r.node.modality===rising.m).sort(byInsight)[0];
+    parts.push('Momentum is in <b>'+rising.m+'</b>'+(ex?(' \u2014 e.g. '+progName(ex,true)):'')+'.');
   }
   return parts.length ? parts.slice(0,3).join(' ') : null;
 }
