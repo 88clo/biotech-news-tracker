@@ -176,7 +176,8 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 
 /* ---------- Signals view (cross-indication dimension momentum per TA) ---------- */
 .stage.signals-stage{overflow:visible}
-.track.signals{display:grid;grid-template-columns:minmax(0,900px);justify-content:center;gap:12px;transform:none!important;transition:none;padding:4px 8px 60px}
+.track.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));align-items:start;gap:12px;transform:none!important;transition:none;padding:4px 8px 60px}
+@media(max-width:920px){.track.signals{grid-template-columns:1fr}}
 .sig-intro{grid-column:1/-1;margin:2px 2px 2px;color:var(--ink-soft);font-size:13px;line-height:1.5}
 .sig-intro b{color:var(--ink)}
 .sig-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 15px;cursor:pointer;transition:border-color .14s,box-shadow .14s;display:flex;flex-direction:column;gap:9px}
@@ -243,16 +244,26 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 /* opportunity pattern color (the star signal) */
 .thesis.opp{border-left-color:#8a5cf6}
 .thesis.opp .th-pat{background:#efe9fd;color:#6b3fd4}
-/* by-therapeutic-area accordion (inline full read, full readable width) */
-.sig-ta{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+/* a page of TA cards, each filled with its theses; a card expands to full width */
+.sig-ta{border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden;align-self:start}
+.sig-ta.empty{opacity:.62}
+.sig-ta.open{grid-column:1/-1}
 .sig-ta-head{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:11px 14px}
+.sig-ta.empty .sig-ta-head{cursor:default}
 .sig-ta-head:hover{background:var(--accent-bg)}
 .sig-ta-head .chev{font-size:13px;color:var(--ink-faint);transition:transform .16s;flex:0 0 auto}
+.sig-ta.empty .sig-ta-head .chev{visibility:hidden}
 .sig-ta.open>.sig-ta-head .chev{transform:rotate(90deg)}
 .sig-ta-head .nm{font-size:14.5px;font-weight:700;color:var(--ink)}
 .sig-ta-head .ct{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
-.sig-ta-prev{padding:0 14px 11px 34px;font-size:12px;line-height:1.7;color:var(--ink-soft)}
-.sig-ta.open>.sig-ta-prev{display:none}
+/* collapsed: the list of this TA's thesis headlines */
+.sig-ta-list{padding:2px 14px 12px}
+.sig-ta-li{display:flex;align-items:baseline;gap:7px;padding:4px 0;border-top:1px solid var(--line-soft);line-height:1.4}
+.sig-ta-li:first-child{border-top:0}
+.sig-ta-li .th-pat{flex:0 0 auto;align-self:flex-start;margin-top:1px}
+.sig-ta-li .cl{flex:1 1 auto;font-size:12.5px;color:var(--ink);font-weight:600}
+.sig-ta-li .th-conv{flex:0 0 auto;margin-left:auto}
+.sig-ta.open>.sig-ta-list{display:none}
 .sig-ta-body{display:none;padding:4px 14px 14px;border-top:1px solid var(--line-soft)}
 .sig-ta.open>.sig-ta-body{display:block}
 .sig-tables-h{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-faint);margin:14px 2px 6px;padding-top:10px;border-top:1px dotted var(--line)}
@@ -1235,56 +1246,41 @@ function renderSignals(){
   const track=document.getElementById('track');
   track.className='track signals'; track.style.transform='none'; track.innerHTML='';
   const intro=el('div','sig-intro');
-  intro.innerHTML='<b>Signals</b> — a developer\u2019s read on where to build, computed from the tracked weeks. The best openings are not the loudest headlines but <b>validated targets with a fixable flaw</b>: a proven mechanism whose current drugs are held back by a safety risk, resistance, or incomplete engagement that a better molecule could solve.';
+  intro.innerHTML='<b>Signals</b> — a developer\u2019s read on where to build, by therapeutic area. The strongest openings are <b>validated targets with a fixable flaw</b> (proven biology held back by a safety risk, resistance, or incomplete engagement a better molecule could solve), alongside where the landscape is crowded vs open. Click an area for the full read.';
   track.appendChild(intro);
 
-  // === 1. WHERE TO BUILD — validated targets with a fixable flaw (the opportunities) ===
-  const opps=allOpportunities();
-  const sec1=el('div','sig-sec-head'); sec1.innerHTML='<h3>Where to build</h3><span>clinically validated targets whose current drugs are held back by something a better molecule could fix</span>';
-  track.appendChild(sec1);
-  if(opps.length){ opps.slice(0,8).forEach(t=>track.appendChild(thesisCard(t))); }
-  else { const d=el('div','sig-thin'); d.style.gridColumn='1/-1'; d.textContent='No validated-but-flawed targets surfaced yet — needs more weeks of data.'; track.appendChild(d); }
-
-  // === 2. UNMET NEED — busy targets still waiting for a drug that works ===
-  const unmet=[]; const seenU=new Set();
-  [...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))].forEach(a=>{
-    detUnmet(sigRowsForTA(a)).forEach(t=>{ if(!seenU.has(t.claim)){ seenU.add(t.claim); unmet.push(t); } });
-  });
-  unmet.sort((a,b)=>(_CONV_RANK[b.conviction]-_CONV_RANK[a.conviction])||(b.score-a.score));
-  if(unmet.length){
-    const sec2=el('div','sig-sec-head'); sec2.innerHTML='<h3>Open unmet need</h3><span>active targets where nothing has yet set a convincing bar — higher risk, higher reward</span>';
-    track.appendChild(sec2);
-    unmet.slice(0,4).forEach(t=>track.appendChild(thesisCard(t)));
-  }
-
-  // === 3. THE BIG PICTURE — cross-TA shifts ===
-  const xt=crossThemes();
-  if(xt.length){
-    const sec3=el('div','sig-sec-head'); sec3.innerHTML='<h3>The big picture</h3><span>cross-area shifts reshaping development</span>';
-    track.appendChild(sec3);
-    xt.slice(0,4).forEach(t=>track.appendChild(thesisCard(t)));
-  }
-
-  // === 4. BY THERAPEUTIC AREA — accordion, full read inline (no thin panel) ===
-  const sec4=el('div','sig-sec-head'); sec4.innerHTML='<h3>By therapeutic area</h3><span>click an area to expand its full thesis set + underlying momentum</span>';
-  track.appendChild(sec4);
+  // a page of therapeutic areas, each filled with its own theses (opportunities first)
   const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
   const sized=areas.map(a=>({a,n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
   sized.forEach(({a,n})=>{
     const th=buildTheses(sigRowsForTA(a), a);
-    const block=el('div','sig-ta');
+    const block=el('div','sig-ta'+(th.length?'':' empty'));
     const head=el('button','sig-ta-head');
     head.innerHTML='<span class="chev">\u203A</span><span class="nm">'+escapeHtml(a)+'</span>'+
       '<span class="ct">'+n+' stories \u00b7 '+th.length+' thesis'+(th.length===1?'':'es')+'</span>';
-    const prev=el('div','sig-ta-prev');
-    prev.innerHTML=th.length? th.slice(0,2).map(t=>'<span class="th-pat '+(PAT_CLASS[t.pattern]||'')+'">'+escapeHtml(t.pattern)+'</span> '+escapeHtml(t.claim)).join('<br>') : '<span class="sig-thin">No multi-signal thesis yet \u2014 too few stories.</span>';
-    const bodyC=el('div','sig-ta-body');
-    let built=false;
+    block.appendChild(head);
+    // collapsed preview: the full list of this TA's thesis headlines (the "clearer theses")
+    const list=el('div','sig-ta-list');
+    if(th.length){
+      th.forEach(t=>{
+        const row=el('div','sig-ta-li');
+        row.innerHTML='<span class="th-pat '+(PAT_CLASS[t.pattern]||'')+'">'+escapeHtml(t.pattern)+'</span>'+
+          '<span class="cl">'+escapeHtml(t.claim)+'</span>'+
+          '<span class="th-conv cv'+_CONV_RANK[t.conviction]+'">'+escapeHtml(t.conviction)+'</span>';
+        list.appendChild(row);
+      });
+    } else {
+      list.innerHTML='<span class="sig-thin">No multi-signal thesis yet \u2014 too few stories.</span>';
+    }
+    block.appendChild(list);
+    // expanded full read, inline at full readable width
+    const bodyC=el('div','sig-ta-body'); let built=false;
     head.addEventListener('click',()=>{
+      if(!th.length)return;
       const open=block.classList.toggle('open');
       if(open&&!built){ renderTAFull(a, bodyC); built=true; }
     });
-    block.appendChild(head); block.appendChild(prev); block.appendChild(bodyC);
+    block.appendChild(bodyC);
     track.appendChild(block);
   });
 }
