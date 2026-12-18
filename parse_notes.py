@@ -1461,8 +1461,18 @@ _DELAY_RX = re.compile(r'(?i:'
 # treatment-related deaths, SAEs, or a flagged safety signal. Guarded so "0
 # deaths" / "no SAEs" (reassuring) and composite-endpoint "death" don't trip it.
 _SAFETY_RX = re.compile(
-    r'(?<![0-9])\b[1-9]\d*\s+(?:patient\s+|treatment-related\s+|drug-related\s+|new\s+|additional\s+|reported\s+)?deaths\b'
-    r'|(?i:(?:patient|treatment-related|tx-related|drug-related|on-treatment)\s+deaths?\b'
+    # an explicit count of deaths (plural): "3 deaths", "7 patient deaths", "3 trial deaths"
+    r'(?<![0-9])\b[1-9]\d*\s+(?:patient\s+|treatment-related\s+|drug-related\s+|trial\s+|study\s+|new\s+|additional\s+|reported\s+)?deaths\b'
+    r'|(?i:'
+    # a death / deaths in a clinical or treatment context (singular allowed) -- e.g.
+    # "ARDS death", "covered-up death", "trial deaths", "patient death". NOT "CV death"
+    # or "all-cause death" (endpoint names), which are left out of the descriptor list.
+    r'(?:patient|treatment-related|tx-related|drug-related|on-treatment|on-study|on-trial|trial|study|toxic|toxicity|unexpected|unexplained|covered-up|undisclosed|hidden|sepsis|hemorrhagic|ARDS|multi-?organ)\s+deaths?\b'
+    # a person who died, or a death of/from/after a cause or treatment
+    r'|(?:patients?|participants?|subjects?|volunteers?|recipients?|child|children|infants?|boys?|girls?|teens?|adolescents?)\s+(?:\w+[-\s]){0,5}?died\b'
+    r'|\bdied\s+(?:of|from|due\s+to|after|following|post)\b'
+    # a fatal event (but not "non-fatal MI/stroke", which are endpoint components)
+    r'|(?<!non-)fatal\s+(?:\w+[-\s]){0,2}(?:adverse|toxicit|event|reaction|death|o?edema|case|outcome)'
     r'|(?<!no\s)\bSAEs\b'
     r'|(?<!no\s)serious\s+adverse\s+events\b'
     r'|safety\s+(?:signal|concern|hold)\b'

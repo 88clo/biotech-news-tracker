@@ -2679,7 +2679,15 @@ const _NEG_PHRASE=new RegExp([
   '(?:delay|postpon)(?:s|ed|ing|ement)?\\s+(?:the\\s+|its\\s+|a\\s+)?(?:filing|submission|approval|launch|readout|decision|review|pdufa|bla|nda|maa)',
   'data\\s+discrepanc','discrepanc(?:y|ies)\\s+in\\b','data[-\\s]integrity\\s+(?:concern|issue|violation|problem)',
   'fell?\\s+short','falls?\\s+short','short\\s+of\\b','below\\s+expectations',
-  'underwhelm\\w*','disappoint\\w*'
+  'underwhelm\\w*','disappoint\\w*',
+  // safety / deaths (qualified so benefit clauses like "19 vs 43 deaths" or endpoint
+  // "CV death" don't match; no JS look-behind for old-Safari safety)
+  '(?:patient|treatment-related|drug-related|trial|study|toxic|unexpected|covered-up|undisclosed|ARDS|multi-?organ)\\s+deaths?',
+  '[1-9]\\d*\\s+(?:patient\\s+|trial\\s+|study\\s+|treatment-related\\s+)deaths',
+  '(?:patients?|participants?|subjects?|child|children|infants?)\\s+(?:\\w+[-\\s]){0,5}?died',
+  'died\\s+(?:of|from|due\\s+to|after|following|post)',
+  'fatal\\s+(?:adverse|toxicit|reaction|event|cerebral|respiratory|hepat|death|o?edema|case)',
+  '\\d+\\+?\\s+SAEs','serious\\s+adverse\\s+events?','safety\\s+(?:signal|concern)'
 ].join('|'),'i');
 // Split a headline into clauses (at ; : and contrastive conjunctions) and return
 // the ranges of the clauses that contain a negative signal — so only the bad
