@@ -2621,9 +2621,9 @@ function targetHi(r){
 // Disease abbreviations (case-sensitive so "TR" != "tr" in transcatheter, and
 // "PD" doesn't match the PD-1 target). Prefixable onc abbreviations carry an
 // optional sq/nsq/m so sqNSCLC and mCRPC are captured whole.
-const _DIS_ABBR=/\b(?:(?:sq|nsq|m)?(?:NSCLC|SCLC|CRPC|PDAC|TNBC|CRC|HCC|RCC)|HNSCC|SCCHN|DLBCL|GIST|GBM|AML|CLL|CML|MDS|NHL|CVID|PROC|MM|DMD|SMA|ALS|ASCVD|HCM|HFpEF|HFrEF|ATTR(?:-CM|-PN)?|IgAN|FSGS|CKD|COPD|IPF|MASH|NASH|T1D|T2D|SCD|ITP|PNH|AATD|HSV|DME|nAMD|wAMD|AMD|SAD|MDD|TRD|GAD|OCD|PTSD|ADHD|NMOSD|NET|BTC|CSCC|BCC|HS|VMS|FOP|FSHD|HHT|HLH|PWS|TED|SCA|gMG|MG|PsA|SLE|SSc|RA|MS|AD|UC|CD|OC|EC|GC|PV|MF|CF|TR|MR|BC|PD(?!-))\b/;
+const _DIS_ABBR=/\b(?:(?:sq|nsq|m)?(?:NSCLC|SCLC|CRPC|PDAC|TNBC|CRC|HCC|RCC)|HNSCC|SCCHN|DLBCL|GIST|GBM|AML|CLL|CML|MDS|NHL|CVID|PROC|MM|DMD|SMA|ALS|ASCVD|HCM|HFpEF|HFrEF|ATTR(?:-CM|-PN)?|IgAN|FSGS|CKD|COPD|IPF|MASH|NASH|T1D|T2D|SCD|ITP|PNH|AATD|HSV|DME|nAMD|wAMD|AMD|SAD|MDD|TRD|GAD|OCD|PTSD|ADHD|RRMM|NMOSD|NET|BTC|CSCC|BCC|HS|VMS|FOP|FSHD|HHT|HLH|PWS|TED|SCA|gMG|MG|PsA|SLE|SSc|RA|MS|AD|UC|CD|OC|EC|GC|PV|MF|CF|TR|MR|BC|PD(?!-))\b/;
 const _DIS_PHRASE=/\b(?:prostate|breast|lung|ovarian|gastric|bladder|cervical|endometrial|colorectal|pancreatic|liver|kidney|renal|thyroid|es(?:o|oe)phageal|gastroesophageal|head and neck|skin|anal|biliary|uterine|testicular|brain|bone|gallbladder) cancer\b/i;
-const _DIS_WORD=/\b(?:obesity|melanoma|mesothelioma|sarcoma|glioblastoma|lymphoma|myelofibrosis|leukemia|migraine|asthma|lupus|epilepsy|narcolepsy|social anxiety|anxiety|herpes|schizophren\w*|depression|vitiligo|glaucoma|uveitis|sarcoidosis|cachexia|hypertension|diabetes|dyslipidemia|atherosclerosis|cardiomyopathy|bronchiectasis|hepatitis|influenza|measles|ebola|hemophilia|angioedema|menopause|osteoarthritis|psoriasis|eczema|dermatitis|nephropathy|nephritis|vasculitis|myositis|achondroplasia|alzheimer(?:['\u2019]s)?|parkinson(?:['\u2019]s)?|huntington(?:['\u2019]s)?|cushing(?:['\u2019]s)?|crohn(?:['\u2019]s)?|fabry|gaucher|pompe|stargardt|prader-?willi|duchenne|covid(?:-19)?|hiv|stroke|retinopathy|dystrophy|ataxia|neuropathy|carcinoma|myeloma|cholangiocarcinoma|cirrhosis|fibrosis|colitis|rosacea|gout|anemia|thalassemia|porphyria|amyloidosis|myasthenia|hidradenitis)\b/i;
+const _DIS_WORD=/\b(?:obesity|melanoma|mesothelioma|sarcoma|glioblastoma|lymphoma|myelofibrosis|leukemia|migraine|asthma|lupus|epilepsy|narcolepsy|social anxiety|anxiety|herpes|long covid|cancer screening|multi-cancer|schizophren\w*|depression|vitiligo|glaucoma|uveitis|sarcoidosis|cachexia|hypertension|diabetes|dyslipidemia|atherosclerosis|cardiomyopathy|bronchiectasis|hepatitis|influenza|measles|ebola|hemophilia|angioedema|menopause|osteoarthritis|psoriasis|eczema|dermatitis|nephropathy|nephritis|vasculitis|myositis|achondroplasia|alzheimer(?:['\u2019]s)?|parkinson(?:['\u2019]s)?|huntington(?:['\u2019]s)?|cushing(?:['\u2019]s)?|crohn(?:['\u2019]s)?|fabry|gaucher|pompe|stargardt|prader-?willi|duchenne|covid(?:-19)?|hiv|stroke|retinopathy|dystrophy|ataxia|neuropathy|carcinoma|myeloma|cholangiocarcinoma|cirrhosis|fibrosis|colitis|rosacea|gout|anemia|thalassemia|porphyria|amyloidosis|myasthenia|hidradenitis)\b/i;
 // find every disease token in txt[start,end) -> [{index,len}], non-overlapping
 function findDiseases(txt,start,end){
   const region=txt.slice(start,end); const hits=[];
@@ -2631,7 +2631,11 @@ function findDiseases(txt,start,end){
     while((m=g.exec(region))){ hits.push({index:start+m.index,len:m[0].length}); if(g.lastIndex===m.index)g.lastIndex++; } };
   scan(_DIS_ABBR,false); scan(_DIS_PHRASE,true); scan(_DIS_WORD,true);
   hits.sort((a,b)=>a.index-b.index||b.len-a.len);
-  const out=[]; hits.forEach(h=>{ if(!out.some(o=>h.index<o.index+o.len&&o.index<h.index+h.len)) out.push(h); });
+  let out=[]; hits.forEach(h=>{ if(!out.some(o=>h.index<o.index+o.len&&o.index<h.index+h.len)) out.push(h); });
+  // if a more specific form is present (e.g. "long COVID"), drop the bare token
+  // ("COVID") elsewhere in the title so the disease is highlighted once, specifically
+  const low=t=>region.slice(t.index-start,t.index-start+t.len).toLowerCase();
+  if(out.some(h=>low(h)==='long covid')) out=out.filter(h=>!/^covid(-19)?$/.test(low(h)));
   return out;
 }
 // indication highlight ranges: the disease(s) in the "for <X>:" clause; if that
@@ -2692,7 +2696,9 @@ const _NEG_PHRASE=new RegExp([
   '(?:patients?|participants?|subjects?|child|children|infants?)\\s+(?:\\w+[-\\s]){0,5}?died',
   'died\\s+(?:of|from|due\\s+to|after|following|post)',
   'fatal\\s+(?:adverse|toxicit|reaction|event|cerebral|respiratory|hepat|death|o?edema|case)',
-  '\\d+\\+?\\s+SAEs','serious\\s+adverse\\s+events?','safety\\s+(?:signal|concern)'
+  '\\d+\\+?\\s+SAEs','serious\\s+adverse\\s+events?','safety\\s+(?:signal|concern)',
+  // commercial/adoption caveat — reddens just this clause in an otherwise-positive launch
+  '(?:uptake|uptick)\\s+has\\s+been\\s+limited','limited\\s+(?:uptake|adoption)','adoption\\s+(?:barrier|gate|hurdle)s?'
 ].join('|'),'i');
 // Split a headline into clauses (at ; : and contrastive conjunctions) and return
 // the ranges of the clauses that contain a negative signal — so only the bad

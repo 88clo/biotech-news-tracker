@@ -1376,7 +1376,8 @@ NEGATIVE_RX = re.compile(
     r'negative\s+(?:opinion|topline|result|data|read)|'
     r'(?:FDA|EMA|CHMP|regulators?)\s+reject|reject(?:s|ed)\s+(?:the\s+)?(?:application|filing|BLA|NDA|approval)|'
     r'withdraw(?:s|n|al|ing)?|delist|'
-    r'lay(?:s|ing)?\s?off|laid off|layoffs?|cut\s+\d+%?\s+(?:of\s+)?staff|cuts?\s+staff|'
+    r'lay(?:s|ing)?\s?off|laid off|layoffs?|cuts?\s+(?:~?[\d,.]+%?\s+(?:of\s+)?)?(?:staff|workforce|headcount|jobs?)|[\d,.]+[KM]?\s+job\s+cuts|job\s+cuts|'
+    r'under\s+scrutiny|\bexodus\b|team\s+exits|talent\s+(?:exits|exodus|loss)|'
     r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|'
     r'warning letter|boxed warning|black box|patient death|'
     r'treatment-related death|tx-related death|voluntary recall|product recall|recall of|'
@@ -1402,8 +1403,22 @@ NEGATIVE_RX = re.compile(
     r'loss of exclusivity|'
     r'\bsetback\b|blow to\b|slash(?:es|ed)?\s+(?:guidance|forecast|staff|workforce|headcount)|'
     r'dilutive|down\s?round|'
-    r'questions?\s+(?:the\s+)?(?:value|benefit|efficacy|data)|cast(?:s|ing)?\s+doubt'
+    r'questions?\s+(?:the\s+)?(?:value|benefit|efficacy|data)|cast(?:s|ing)?\s+doubt|'
+    # --- supply / manufacturing disruption ---
+    r'supply\s+(?:disruption|shortage|constraint|interruption)|drug\s+shortage|manufacturing\s+(?:disruption|halt|failure)|out\s+of\s+stock|'
+    # --- drug toxicity / lab abnormalities (NOT "ALT normalization", which is a win) ---
+    r'liver\s+transaminase|transaminase\s+(?:elevation|increase|rise)|elevated\s+(?:liver\s+)?transaminase|hepatotoxic|transaminitis|\bDILI\b|drug-induced\s+liver|hy\u2019?s?\s+law\b|'
+    # --- disease outbreak / epidemic worsening ---
+    r'\boutbreak\b|\bepidemic\b|confirms?\s+\d+\s+(?:\w+[-\s]){0,3}(?:cases?|infections?|deaths?)|cases?\s+and\s+[\d,.]+[KM]?\s+deaths|\bresurgence\b|record-breaking\s+.{0,20}(?:outbreak|cases|measles)|'
+    # --- financial distress ---
+    r'covenant|minimum\s+cash|debt\s+(?:payment|load|maturit)|default(?:s|ing|ed)?\s+(?:on|under)\b|payment\s+default|chapter\s+11|reverse\s+(?:stock\s+)?split|liquidity\s+(?:crisis|crunch|concern)|'
+    # --- adoption barriers (wholly-negative sentiment; 'limited uptake' is handled
+    # as a clause-level red in the frontend so a mostly-positive launch stays green) ---
+    r'adoption\s+(?:barrier|gate|hurdle)s?'
     r')')
+# Litigation that is adverse to the subject (soft; a clear resolution/win vetoes it).
+_LITIGATION_RX = re.compile(r'(?i:\blawsuits?\b|declaratory-judgment|class action|patent infringement|reviving\s+(?:the\s+)?claims|\bsued\b|\bsues\b)')
+_LIT_OK_RX = re.compile(r'(?i:victory|prevail|\bwon\b|removed from|\bsettl(?:e|ed|es|ement|ing)\b|dismiss(?:ed|al)|sues?\s+(?:cms|hhs|fda|hrsa|the\s+government|the\s+administration)|in\s+(?:its|their)\s+favor|rules?\s+in\s+favor|court\s+blocks|finding\s+(?:\w+\s+){0,3}infringement|blocks?\s+(?:rival|competitor|generic))')
 # Unambiguous WIN signals. If one of these is present, a merely negative-SOUNDING
 # word (often part of a composite endpoint name like "death / ventilation /
 # withdrawal", which the drug is PREVENTING) must not flip the story negative.
@@ -1434,7 +1449,7 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'discontinu(?:e|es|ed|ing)\b(?!\s*\d{4})|terminat(?:e|es|ed|ion)|deprioriti[sz]|shelv(?:e|ed|ing)|scrap(?:s|ped)?|abandon(?:s|ed)?|'
     r'withdraw(?:s|n|ing|al)?\s+(?:its\s+|the\s+)?(?:application|filing|drug|label|approval|indication|product|bla|nda|maa|from (?:the )?market)|withdrew|'
     r'voluntary recall|product recall|recall of|'
-    r'lay(?:s|ing)?\s?off|laid off|layoffs?|cut\s+\d+%?\s+(?:of\s+)?staff|cuts?\s+staff|'
+    r'lay(?:s|ing)?\s?off|laid off|layoffs?|cuts?\s+(?:~?[\d,.]+%?\s+(?:of\s+)?)?(?:staff|workforce|headcount|jobs?)|[\d,.]+[KM]?\s+job\s+cuts|job\s+cuts|'
     r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|going concern|'
     r'treatment-related death|tx-related death|patient death|'
     r'\bsetback\b|blow to\b|slash(?:es|ed)?\s+(?:guidance|forecast|staff|workforce|headcount)|'
@@ -1487,6 +1502,13 @@ def is_negative(blob):
     # clear win (an efficacy win with a safety note is mixed, not wholly negative
     # — the frontend reddens just the safety clause there).
     if _SAFETY_RX.search(blob) and not _STRONG_POSITIVE_RX.search(blob):
+        return True
+    # Adverse litigation (a lawsuit/suit against the subject) counts unless the
+    # headline reports a clear win or resolution, or the subject is suing a
+    # government agency over policy (advocacy, not a program setback).
+    # (no clinical-win veto here: a lawsuit headline mentioning 'FDA approval' -- e.g.
+    # 'slow-walked FDA approvals' -- is not a litigation win; only _LIT_OK_RX vetoes.)
+    if _LITIGATION_RX.search(blob) and not _LIT_OK_RX.search(blob):
         return True
     # A merely negative-sounding word only counts if there's no clear win in the
     # same headline (guards against composite-endpoint words like "withdrawal").
