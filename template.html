@@ -649,6 +649,23 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   .m-summary b{color:var(--ink);font-weight:650}
   .m-summary .ms-label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
     color:var(--ink-faint);margin-bottom:5px}
+  /* competitive landscape (who's ahead) */
+  .m-comp{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 1px 10px;overflow:hidden}
+  .m-comp-head{display:flex;align-items:center;gap:7px;width:100%;background:none;border:none;text-align:left;cursor:pointer;
+    padding:11px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint)}
+  .m-comp-head .chev{transition:transform .15s;font-size:12px} .m-comp.open .m-comp-head .chev{transform:rotate(90deg)}
+  .m-comp-head small{text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink-soft);margin-left:auto;font-size:11px}
+  .m-comp-body{display:none;padding:0 2px 4px} .m-comp.open .m-comp-body{display:block}
+  .m-comp-row{padding:8px 13px;border-top:1px solid var(--line-soft)}
+  .m-comp-row .cl1{display:flex;align-items:baseline;gap:7px}
+  .m-comp-row .cco{font-weight:650;color:var(--ink);font-size:13px;background:none}
+  .m-comp-row .ctg{font-size:11px;color:#4A3A00;background:#FCE588;border-radius:4px;padding:0 5px;font-weight:600}
+  .m-comp-row .cstg{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .m-comp-row .crs{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+  .m-comp-row.neg .cco{color:#C0453B} .m-comp-row.neg .crs{color:#C0453B}
+  .m-comp-row .bar-a{color:#1f7a4d;font-weight:600} .m-comp-row .bar-p{color:var(--ink-faint)}
+  .m-comp-more{display:block;width:100%;background:none;border:none;border-top:1px solid var(--line-soft);
+    padding:8px;font-size:11.5px;font-weight:600;color:var(--accent,#2563c9);cursor:pointer}
   .m-swipeclip{overflow:hidden;overflow:clip}
   .m-weektrack{position:relative;touch-action:pan-y}
   .m-weekpanel{padding:0 15px;box-sizing:border-box}
@@ -3326,6 +3343,7 @@ function mobileIndTimeline(body){
   if(!rows.length){ body.appendChild(el('div','m-empty','No stories.')); return; }
   const summ=mIndSummary(rows,sel.ind);
   if(summ){ const box=el('div','m-summary'); box.innerHTML='<span class="ms-label">Key trends</span>'+summ; body.appendChild(box); }
+  mCompLandscape(rows, body);
   const byW=new Map();
   rows.forEach(r=>{ const k=r.week.meta.sort; if(!byW.has(k))byW.set(k,{week:r.week,rows:[]}); byW.get(k).rows.push(r); });
   [...byW.values()].sort((a,b)=>b.week.meta.sort-a.week.meta.sort).forEach(g=>{
@@ -3334,6 +3352,53 @@ function mobileIndTimeline(body){
     g.rows.map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null,{ranges:targetRanges(x.r),cls:'m-hi-tgt'})));
     body.appendChild(gp);
   });
+}
+
+// Competitive landscape: one row per program (deduped by company), most-advanced
+// first, with its latest result and the bar it cleared — the "who's ahead" drill-down.
+function mCompLandscape(rows, body){
+  const prog=new Map();
+  rows.forEach(r=>{
+    const n=r.node, k=(n.company||targetHi(r)||'').toLowerCase().trim(); if(!k) return;
+    const sr=n.stageRank||0, wk=r.week.meta.sort;
+    let g=prog.get(k); if(!g){g={r,sr,wk,eff:null,bar:null,neg:false,approved:false};prog.set(k,g);}
+    if(sr>g.sr || (sr===g.sr && wk>g.wk)){ g.r=r; g.sr=sr; g.wk=wk; }   // most advanced/recent -> stage
+    if(!g.eff && n.efficacy){ g.eff=n.efficacy.split(';')[0].trim(); g.bar=n.bar; }  // best result across its stories
+    if(n.neg) g.neg=true;
+    if(n.newsKind==='approval') g.approved=true;
+  });
+  const list=[...prog.values()].sort((a,b)=>b.sr-a.sr || b.wk-a.wk);
+  if(list.length<2) return;
+  const wrap=el('div','m-comp');
+  const head=el('button','m-comp-head');
+  head.innerHTML='<span class="chev">\u203A</span>Competitive landscape<small>'+list.length+' programs \u00b7 who\u2019s ahead</small>';
+  const bodyC=el('div','m-comp-body');
+  function barTag(bar){ return bar?' <span class="'+(bar==='active'?'bar-a">vs SoC':'bar-p">vs pbo')+'</span>':''; }
+  function resultHTML(g){
+    const st=g.r.node.stage||'';
+    if(/Marketed/i.test(st)) return g.eff?escapeHtml(g.eff)+barTag(g.bar):'marketed';
+    if(g.approved || /Approved/i.test(st)) return g.eff?escapeHtml(g.eff)+barTag(g.bar):'approved';
+    if(g.eff) return escapeHtml(g.eff)+barTag(g.bar);
+    if(g.neg) return 'setback';
+    if(g.bar) return '<span class="'+(g.bar==='active'?'bar-a">beat active comparator':'bar-p">vs placebo')+'</span>';
+    return escapeHtml((g.r.node.newsKind||'').replace(/^\w/,c=>c.toUpperCase()));
+  }
+  function add(g){
+    const n=g.r.node, co=n.company||targetHi(g.r)||'\u2013', tgt=(n.target||'').trim();
+    const live=/Marketed|Approved/i.test(n.stage||'')||g.approved||g.eff;
+    const tr=el('div','m-comp-row'+(g.neg&&!live?' neg':''));
+    tr.innerHTML='<span class="cl1"><span class="cco">'+escapeHtml(co)+'</span>'+(tgt?'<span class="ctg">'+escapeHtml(tgt)+'</span>':'')+
+      '<span class="cstg">'+escapeHtml(n.stage||'')+'</span></span><span class="crs">'+resultHTML(g)+'</span>';
+    bodyC.appendChild(tr);
+  }
+  list.slice(0,8).forEach(add);
+  if(list.length>8){
+    const more=el('button','m-comp-more','Show all '+list.length+' programs');
+    more.addEventListener('click',()=>{ list.slice(8).forEach(add); more.remove(); });
+    bodyC.appendChild(more);
+  }
+  head.addEventListener('click',()=>wrap.classList.toggle('open'));
+  wrap.appendChild(head); wrap.appendChild(bodyC); body.appendChild(wrap);
 }
 
 function applyView(){

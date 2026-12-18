@@ -1255,6 +1255,25 @@ def extract_efficacy(blob):
     if m: out.append((m.group(3) or 'OS').upper() + ' ' + m.group(1) + ' vs ' + m.group(2) + 'mo')
     for m in re.finditer(r'(?i)median\s*(PFS|OS)\s*(?:of\s*)?(\d+\.?\d*)\s*(?:mo|months)', blob):
         out.append('m' + m.group(1).upper() + ' ' + m.group(2) + 'mo')
+    m = re.search(r'(?i)(\d{1,3})%\s*weight\s*loss', blob)
+    if m and not any('weight' in o for o in out):
+        out.append(m.group(1) + '% weight loss')
+    # a RECOGNIZED efficacy endpoint scored as "EASI 72% vs 27%" -- the common
+    # non-oncology readout format. Gated to a curated endpoint list so adverse-event
+    # rates ("infections 10% vs 1%") and filler words are never mistaken for efficacy.
+    if not out:
+        ep = (r'EASI(?:-\d+)?|PASI(?:-?\d+)?|SRI-?4?|BICLA|ACR\d*|CRR|\bCR\b|DORIS|MADRS|'
+              r'HAM-?D|proptosis|PP-?NRS|\bNRS\b|SALT|IGA|response|remission|responders?|'
+              r'clearance|cleared|\bSVR\d*\b|seizure-?free|abstinence|continence|ASAS\d*|'
+              r'renal response|complete response')
+        m = re.search(r'(?i)(' + ep + r')\s*\(?(\d{1,3})%\s*vs\s*(\d{1,3})%', blob) \
+            or re.search(r'(?i)(\d{1,3})%\s*vs\s*(\d{1,3})%\s*(?:on\s+|in\s+)?(' + ep + r')', blob)
+        if m:
+            g = m.groups()
+            if g[0] and not g[0][0].isdigit():
+                out.append(g[0].strip() + ' ' + g[1] + '% vs ' + g[2] + '%')
+            else:
+                out.append(g[2].strip() + ' ' + g[0] + '% vs ' + g[1] + '%')
     seen = []
     for x in out:
         if x not in seen:
@@ -1266,6 +1285,21 @@ def extract_efficacy(blob):
     if mq:
         g = mq.group(1).upper()
         return 'met ' + ('primary endpoint' if g == 'ENDPOINT' else g + ' endpoint')
+    return None
+
+# The bar a readout was measured against: beating placebo is the low bar; beating an
+# active drug / standard of care is the high bar (the real differentiation signal).
+_SOC_RX = re.compile(r'(?i)\bvs\.?\s+(?:SoC|standard[- ]of[- ]care|standard\s+(?:tx|therapy|care)|'
+                     r'active\s+comparator|aflibercept|pembrolizumab|keytruda|nivolumab|R-?CHOP|'
+                     r'daratumumab|dara|lenalidomide|\w+(?:mab|nib|tide|ciclib|degib|parib|sertib|lisib))\b')
+_PBO_RX = re.compile(r'(?i)\bvs\.?\s+(?:pbo|placebo|sham|control|observation|best\s+supportive)\b')
+def extract_bar(blob):
+    soc = bool(_SOC_RX.search(blob))
+    pbo = bool(_PBO_RX.search(blob))
+    if soc:
+        return 'active'          # measured against an approved drug / standard of care
+    if pbo:
+        return 'placebo'
     return None
 
 # Nature of the news (for the "concepts rising vs failing" summaries).
@@ -1667,6 +1701,7 @@ def parse_week(path, meta):
             'stage': stage, 'stageRank': stage_rank,
             'newsKind': news_kind(blob, neg, positive, stage_rank),
             'efficacy': extract_efficacy(blob),
+            'bar': extract_bar(blob),
             'seg': extract_segments(blob),
             'asset': asset, 'interesting': interesting,
             'details': _market_first([to_detail(k) for k in node['kids']]),
