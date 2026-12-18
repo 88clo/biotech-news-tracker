@@ -1466,7 +1466,7 @@ _LIT_OK_RX = re.compile(r'(?i:victory|prevail|\bwon\b|removed from|\bsettl(?:e|e
 # withdrawal", which the drug is PREVENTING) must not flip the story negative.
 _STRONG_POSITIVE_RX = re.compile(r'(?i:'
     r'met (?:the )?(?:primary|co-primary|key|all)|hit (?:the )?primary|achieved (?:the )?primary|'
-    r'statistically significant|stat-?sig|superiority|superior to|non-?inferior|'
+    r'(?<!not )(?<!not-)statistically significant|(?<!not )(?<!not-)stat-?sig|superiority|superior to|non-?inferior|'
     r'FDA approv|accelerated approval|full approval|CHMP positive|positive opinion|breakthrough (?:therapy|designation)|'
     r'\bHR\s*(?:of\s*)?0?\.[0-6]\d?\b|hazard ratio\s*(?:of\s*)?0?\.[0-6]|'      # HR <=~0.69 => clear benefit
     r'risk reduction|reduc(?:ed|es|tion)\s+(?:the\s+)?risk|'
@@ -1499,7 +1499,17 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'cut\s+(?:fy\d+\s+)?(?:revenue\s+)?guidance|'
     r'\btrivial\b|\bme-too\b|not\s+(?:clinically\s+)?meaningful|no\s+meaningful\s+(?:benefit|improvement|difference)|'
     r'fell?\s+short|falls?\s+short|short of\s+(?:expectations|the\s+bar)|below\s+expectations|'
-    r'patent\s+cliff|loss of exclusivity|(?:patent|claims?)\s+(?:invalidat|struck down|ruled invalid)'
+    r'patent\s+cliff|loss of exclusivity|(?:patent|claims?)\s+(?:invalidat|struck down|ruled invalid)|'
+    # primary-endpoint statistical miss: "not stat-sig vs placebo/sham/vehicle/control" or "...on (the) primary"
+    r'not\s+stat-?sig(?:nificant)?(?:ally)?\s+(?:vs|versus|against|on|for)\s+(?:the\s+)?(?:pbo|placebo|sham|vehicle|control|primary)|'
+    # p-value miss stated inline: "(not stat-sig, p=0.40)"
+    r'not\s+(?:statistically\s+significant|stat-?sig(?:nificant)?)[,\s]+p\s*[=<>]|'
+    # guidance cut (either word order) — a real fundamental setback, not just sentiment
+    r'guidance\s+(?:cut|lowered|reduced|slashed|trimmed)|(?:sales|revenue)\s+guidance\s+cut|'
+    # severe stock crash (>=25%) tied to shares/stock: a dip under 25% is often just sentiment
+    # on an otherwise-good print (a sales beat), so only a large drop counts; never a bare -N%
+    # (which can be a good weight-loss result)
+    r'(?:shares?|stock)\s+(?:down\s+|fell\s+|dropped\s+|plunged\s+|sank\s+|slid\s+|tumbled\s+|cratered\s+)?~?[-\u2013]?\s?(?:2[5-9]|[3-9]\d|100)%'
     r')')
 
 # Regulatory / development DELAYS and DATA-INTEGRITY flags. These are bad news
@@ -1513,7 +1523,8 @@ _DELAY_RX = re.compile(r'(?i:'
       r'(?:filing|submission|resubmission|approval|launch|readout|decision|review|pdufa|bla|nda|maa|trial|program)|'
     r'push(?:es|ed)?\s+back\s+(?:the\s+|its\s+)?(?:filing|submission|approval|launch|readout|decision|pdufa|timeline)|'
     r'data\s+discrepanc|discrepanc(?:y|ies)\s+in\b|inconsistenc(?:y|ies)\s+in\s+(?:the\s+)?data|'
-    r'data[- ]integrity\s+(?:concern|issue|question|problem)|flagged\s+(?:data|discrepanc))')
+    r'data[- ]integrity\s+(?:concern|issue|question|problem)|flagged\s+(?:data|discrepanc)|'
+    r'misse[ds]?\s+[^.]{0,15}?pdufa|pdufa\s+(?:date\s+)?(?:missed|passed|lapsed|came and went))')
 
 # Safety signals that make a story negative: a non-zero count of deaths,
 # treatment-related deaths, SAEs, or a flagged safety signal. Guarded so "0
