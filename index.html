@@ -528,13 +528,18 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   #mobile{display:block;padding-bottom:40px}
 
   /* mode switch (segmented) */
-  .m-modes{position:sticky;top:var(--hdr-h,52px);z-index:28;display:flex;gap:6px;
-    padding:9px 15px;background:color-mix(in srgb,var(--paper) 94%,transparent);
+  .m-modes{position:sticky;top:var(--hdr-h,52px);z-index:28;display:flex;gap:5px;
+    padding:9px 12px;background:color-mix(in srgb,var(--paper) 94%,transparent);
     backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line-soft)}
-  .m-mode{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:9px;
-    padding:9px 8px;font-size:13.5px;font-weight:650;color:var(--ink-soft);display:flex;
-    align-items:center;justify-content:center;gap:6px;transition:.15s}
+  .m-mode{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:9px;
+    padding:9px 4px;font-size:12.5px;font-weight:650;color:var(--ink-soft);display:flex;white-space:nowrap;
+    letter-spacing:-.2px;align-items:center;justify-content:center;gap:6px;transition:.15s}
   .m-mode.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  /* area section header in the All-stories view */
+  .m-allsec{display:flex;align-items:baseline;gap:8px;margin:16px 0 7px;padding:0 2px}
+  .m-allsec .as-name{font-family:var(--serif,Georgia,serif);font-size:19px;font-weight:600;color:var(--ink)}
+  .m-allsec .as-n{font-size:12px;font-weight:600;color:var(--ink-faint,#9a9a9a)}
+  .m-allsec::after{content:"";flex:1;height:1px;background:var(--line-soft);align-self:center}
 
   /* sticky week strip — always tells you which week you're on */
   .m-weekbar-wrap{position:sticky;top:calc(var(--hdr-h,52px) + var(--mmodes-h,52px));z-index:26;
@@ -2758,13 +2763,17 @@ function renderMobile(){
   setAccent('disease');
   root.innerHTML='';
   const modes=el('div','m-modes');
+  const mAll =el('button','m-mode'+(state.m.mode==='all'?' on':''),'All stories');
   const mWeek=el('button','m-mode'+(state.m.mode==='week'?' on':''),'Top stories');
   const mInd =el('button','m-mode'+(state.m.mode==='ind'?' on':''),'By indication');
+  mAll .addEventListener('click',()=>{state.m.mode='all';renderMobile();});
   mWeek.addEventListener('click',()=>{state.m.mode='week';renderMobile();});
   mInd .addEventListener('click',()=>{state.m.mode='ind';renderMobile();});
-  modes.appendChild(mWeek); modes.appendChild(mInd); root.appendChild(modes);
+  modes.appendChild(mAll); modes.appendChild(mWeek); modes.appendChild(mInd); root.appendChild(modes);
   requestAnimationFrame(()=>{ if(modes.offsetHeight) document.documentElement.style.setProperty('--mmodes-h',modes.offsetHeight+'px'); });
-  if(state.m.mode==='week') mobileWeekMode(root); else mobileIndMode(root);
+  if(state.m.mode==='all') mobileAllMode(root);
+  else if(state.m.mode==='week') mobileWeekMode(root);
+  else mobileIndMode(root);
 }
 
 // one week's panel: heading + top-10 headline cards
@@ -2781,7 +2790,32 @@ function buildWeekPanel(week, cls){
   return p;
 }
 
-function mobileWeekMode(root){
+// every story in the week, grouped by therapeutic area (busiest area first), each
+// group sorted by impact. Same card + swipe as Top stories, just the full set.
+function buildAllPanel(week, cls){
+  const p=el('div','m-weekpanel'+(cls?' '+cls:''));
+  if(!week) return p;
+  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
+  const hd=el('div','m-weekhead');
+  hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">all '+rows.length+' stories</span>';
+  p.appendChild(hd);
+  if(!rows.length){ p.appendChild(el('div','m-empty','No stories indexed for this week.')); return p; }
+  const byArea=new Map();
+  rows.forEach(r=>{ const a=r.crumbs[0]||'Other'; if(!byArea.has(a))byArea.set(a,[]); byArea.get(a).push(r); });
+  [...byArea.entries()].sort((a,b)=>b[1].length-a[1].length || a[0].localeCompare(b[0]))
+    .forEach(([area,list])=>{
+      list.sort((x,y)=>scoreInsight(y.node)-scoreInsight(x.node));
+      const h=el('div','m-allsec');
+      h.innerHTML='<span class="as-name">'+escapeHtml(area)+'</span><span class="as-n">'+list.length+'</span>';
+      p.appendChild(h);
+      list.forEach(r=>p.appendChild(mStoryCard(r,null,{ranges:topHighlights(r),cls:'m-hi-ind'})));
+    });
+  return p;
+}
+
+// shared week carousel used by both Top stories and All stories: sticky week chips,
+// swipe hint, and a 3-panel track whose neighbours slide in under the finger.
+function mobileCarousel(root, panelFn){
   const wrap=el('div','m-weekbar-wrap'), bar=el('div','m-weekbar');
   WEEKS.forEach((w,i)=>{
     const chip=el('button','m-wk'+(w.meta.sort===state.m.wsort?' on':''));
@@ -2794,13 +2828,15 @@ function mobileWeekMode(root){
 
   const i=WEEKS.findIndex(w=>w.meta.sort===state.m.wsort);
   const clip=el('div','m-swipeclip'), track=el('div','m-weektrack');
-  track.appendChild(buildWeekPanel(WEEKS[i-1]||null,'m-wp-prev'));   // absolute, off to the left
-  track.appendChild(buildWeekPanel(WEEKS[i]));                       // current (defines height)
-  track.appendChild(buildWeekPanel(WEEKS[i+1]||null,'m-wp-next'));   // absolute, off to the right
+  track.appendChild(panelFn(WEEKS[i-1]||null,'m-wp-prev'));   // absolute, off to the left
+  track.appendChild(panelFn(WEEKS[i]));                       // current (defines height)
+  track.appendChild(panelFn(WEEKS[i+1]||null,'m-wp-next'));   // absolute, off to the right
   clip.appendChild(track); root.appendChild(clip);
   attachWeekCarousel(track, clip);
   requestAnimationFrame(()=>{ const on=bar.querySelector('.m-wk.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); });
 }
+function mobileWeekMode(root){ mobileCarousel(root, buildWeekPanel); }
+function mobileAllMode(root){ mobileCarousel(root, buildAllPanel); }
 
 // Carousel swipe: the neighbouring week tracks the finger and slides in; on
 // release it either completes to that week or snaps back.
