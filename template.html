@@ -13,22 +13,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-/* Auto-update: register the service worker so the installed app always loads the
-   latest build on launch when online, and reload once when a new version takes over. */
+/* Service worker removed: proactively unregister any previously-installed worker
+   and clear its caches so no stale controller can block the page from loading. */
 if ('serviceWorker' in navigator) {
-  addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').then(reg => {
-      reg.update();
-      setInterval(() => reg.update(), 60 * 60 * 1000);          // hourly while open
-      document.addEventListener('visibilitychange', () => {      // and on refocus
-        if (document.visibilityState === 'visible') reg.update();
-      });
-    }).catch(() => {});
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloaded) return; reloaded = true; location.reload();  // new version activated
-    });
-  });
+  navigator.serviceWorker.getRegistrations()
+    .then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+}
+if (window.caches && caches.keys) {
+  caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
 </script>
 <style>
