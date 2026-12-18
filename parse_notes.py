@@ -557,7 +557,8 @@ _DP_RAW = {
     ('Complicated bacterial infection', r'cUTI|cIAI|HABP|VABP|(?i:complicated urinary|urinary tract infection)'),
  ],
  'Eye': [
-    ('Geographic atrophy / AMD', r'\bGA\b|AMD|(?i:geographic atrophy|macular degeneration|wet AMD)'),
+    ('Geographic atrophy (dry AMD)', r'(?i:geographic atrophy|dry AMD)|\bGA\b'),
+    ('Wet AMD (nAMD)', r'nAMD|wAMD|(?i:wet AMD|neovascular|macular degeneration)|\bAMD\b'),
     ('Diabetic eye disease', r'DME|(?i:macular edema|diabetic retinopath)'),
     ('Uveitis', r'(?i:uveitis|non-infectious)'),
     ('Stargardt disease', r'(?i:stargardt)'),

@@ -145,6 +145,25 @@ INSIGHTS = {
   "White space: the GDF-15 axis for the immunosuppression/cachexia barrier (<b>CatalYm</b> visugromab) and "
   "ctDNA-guided dosing, both targeting why solid-tumor immunotherapy underperforms.",
 
+ "Eye > Geographic atrophy (dry AMD)":
+  "Geographic atrophy is defined by its ceiling: the approved complement inhibitors (<b>Apellis</b> "
+  "Syfovre/C3, <b>Astellas</b> Izervay/C5) only slow lesion growth modestly, with no demonstrated vision "
+  "benefit and real intraocular-inflammation risk \u2014 so the bar has moved from beating placebo to beating "
+  "complement, which is exactly what sank <b>Aviceda</b>'s SIGLEC agonist (no difference vs avacincaptad). "
+  "The underappreciated lesson: anatomic lesion-slowing is a commoditized, possibly dead-end endpoint. White "
+  "space for a better drug: a <em>functional/vision</em> endpoint rather than lesion area, durable or "
+  "one-time delivery (gene therapy for sustained complement modulation), and non-complement mechanisms "
+  "(neuroprotection, mitochondrial rescue) that address why photoreceptors actually die.",
+
+ "Eye > Wet AMD (nAMD)":
+  "Wet AMD is a mature anti-VEGF franchise where the whole game is now <em>durability</em>, not efficacy \u2014 "
+  "every entrant has to match aflibercept on vision while stretching the dosing interval. The signal: "
+  "sustained-release and bispecific approaches are delivering (<b>Kodiak</b> Zenkuda non-inferior with 54% of "
+  "patients on 6-monthly dosing; <b>Ollin/Innovent</b>'s VEGF\u00d7Ang2 drew a $2.2B <b>J&amp;J</b> buyout), "
+  "while straight TKI inserts stumble on the non-inferiority bar (<b>EyePoint</b> Duravyu missed). White space: "
+  "true 6-month-plus durability with a clean safety profile, and VEGF-independent mechanisms for the roughly "
+  "half of patients who respond incompletely to anti-VEGF.",
+
  "Infectious > Measles":
   "This isn't a drug-development race \u2014 it's a policy-risk signal: the US lost measles-elimination status, "
   "kindergarten exemptions hit record highs, and federal action (the MMR-split executive order) is amplifying "
