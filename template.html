@@ -536,10 +536,13 @@ body.has-panel .footer{padding-right:var(--panel-w)}
     letter-spacing:-.2px;align-items:center;justify-content:center;gap:6px;transition:.15s}
   .m-mode.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   /* area section header in the All-stories view */
-  .m-allsec{display:flex;align-items:baseline;gap:8px;margin:16px 0 7px;padding:0 2px}
+  /* floats below the mode bar + week chips so the current TA stays visible while scrolling */
+  .m-allsec{position:sticky;top:calc(var(--hdr-h,52px) + var(--mmodes-h,52px) + var(--mweekbar-h,46px));z-index:18;
+    display:flex;align-items:baseline;gap:8px;margin:0 -15px 7px;padding:9px 17px 7px;
+    background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:saturate(1.3) blur(8px);
+    border-bottom:1px solid var(--line-soft)}
   .m-allsec .as-name{font-family:var(--serif,Georgia,serif);font-size:19px;font-weight:600;color:var(--ink)}
   .m-allsec .as-n{font-size:12px;font-weight:600;color:var(--ink-faint,#9a9a9a)}
-  .m-allsec::after{content:"";flex:1;height:1px;background:var(--line-soft);align-self:center}
 
   /* sticky week strip — always tells you which week you're on */
   .m-weekbar-wrap{position:sticky;top:calc(var(--hdr-h,52px) + var(--mmodes-h,52px));z-index:26;
@@ -593,7 +596,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
   .m-summary .ms-label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
     color:var(--ink-faint);margin-bottom:5px}
   .m-swipeclip{overflow:hidden;overflow:clip}
-  .m-weektrack{position:relative;will-change:transform;touch-action:pan-y}
+  .m-weektrack{position:relative;touch-action:pan-y}
   .m-weekpanel{padding:0 15px;box-sizing:border-box}
   .m-weekpanel.m-wp-prev{position:absolute;top:0;left:-100%;width:100%}
   .m-weekpanel.m-wp-next{position:absolute;top:0;left:100%;width:100%}
@@ -2698,14 +2701,17 @@ const _NEG_PHRASE=new RegExp([
   'fatal\\s+(?:adverse|toxicit|reaction|event|cerebral|respiratory|hepat|death|o?edema|case)',
   '\\d+\\+?\\s+SAEs','serious\\s+adverse\\s+events?','safety\\s+(?:signal|concern)',
   // commercial/adoption caveat — reddens just this clause in an otherwise-positive launch
-  '(?:uptake|uptick)\\s+has\\s+been\\s+limited','limited\\s+(?:uptake|adoption)','adoption\\s+(?:barrier|gate|hurdle)s?'
+  '(?:uptake|uptick)\\s+has\\s+been\\s+limited','limited\\s+(?:uptake|adoption)','adoption\\s+(?:barrier|gate|hurdle)s?',
+  // mixed-story caveats: redden only the negative phrase, card stays non-negative
+  'not\\s+indicated\\s+for','stall\\s+tactic','(?:sales\\s+)?guidance\\s+cut','cut\\s+(?:fy\\d+\\s+)?(?:sales\\s+|revenue\\s+)?guidance',
+  'not\\s+additive','mandatory\\s+[\\d.%]*\\s*price\\s+cut','price\\s+cut\\s+on\\s+track','keeping\\s+[\\w\\s\u2019\\x27\\%-]{0,20}price\\s+cut'
 ].join('|'),'i');
 // Split a headline into clauses (at ; : and contrastive conjunctions) and return
 // the ranges of the clauses that contain a negative signal — so only the bad
 // part of a mixed headline is reddened.
 function negClauseRanges(text){
   const segs=[]; let start=0;
-  const re=/\s*;\s*|:\s+|,?\s+(?:but|however|though|although|yet|while|whereas|despite)\s+/gi;
+  const re=/\s*;\s*|:\s+|,?\s+(?:but|however|though|although|yet|while|whereas|despite|based\s+(?:on|upon))\s+/gi;
   let m; while((m=re.exec(text))){ if(m.index>start) segs.push({start,end:m.index}); start=m.index+m[0].length; }
   if(start<text.length) segs.push({start,end:text.length});
   const red=[];
@@ -2830,6 +2836,7 @@ function mobileCarousel(root, panelFn){
     bar.appendChild(chip);
   });
   wrap.appendChild(bar); root.appendChild(wrap);
+  requestAnimationFrame(()=>{ if(wrap.offsetHeight) document.documentElement.style.setProperty('--mweekbar-h',wrap.offsetHeight+'px'); });
   root.appendChild(el('div','m-swipehint','‹ swipe to change week ›'));
 
   const i=WEEKS.findIndex(w=>w.meta.sort===state.m.wsort);

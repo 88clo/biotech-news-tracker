@@ -379,8 +379,8 @@ KNOWN_GROUP_LABELS = {
     'ovarian', 'nsclc', 'sarcoma', 'allergy', 'arthritis', 'gut', 'kidney',
     'neuro', 'skin', 'respiratory', 'atherosclerosis', 'blood pressure',
     'cardiomyopathy', 'hf', 'thrombosis', 'diabetes', 'obesity', 't2d', 'mash',
-    'enzyme deficiency', 'triglycerides', 'antibiotic', 'antiviral', 'vaccines',
-    'non-therapeutics',
+    'enzyme deficiency', 'triglycerides', 'lipids', 'dyslipidemia', 'cholesterol',
+    'antibiotic', 'antiviral', 'vaccines', 'non-therapeutics',
 }
 
 DISEASE_ALIASES = {
@@ -750,6 +750,11 @@ def is_group_label(label, nkids):
     if low in CONTAINERS or low in KNOWN_GROUP_LABELS:
         return True
     if word_count(low) <= 2 and nkids >= 2 and not re.search(r'[\d$:]', label):
+        return True
+    # a bare single-word bullet with an indented story under it (e.g. a plain
+    # "Lipids" header written without the usual underline) is a grouping level,
+    # not a story -- STORY_MARKERS above already excludes real short headlines.
+    if word_count(low) == 1 and nkids >= 1 and not re.search(r'[\d$:()%/]', label):
         return True
     return False
 
@@ -1410,6 +1415,8 @@ NEGATIVE_RX = re.compile(
     r'liver\s+transaminase|transaminase\s+(?:elevation|increase|rise)|elevated\s+(?:liver\s+)?transaminase|hepatotoxic|transaminitis|\bDILI\b|drug-induced\s+liver|hy\u2019?s?\s+law\b|'
     # --- disease outbreak / epidemic worsening ---
     r'\boutbreak\b|\bepidemic\b|confirms?\s+\d+\s+(?:\w+[-\s]){0,3}(?:cases?|infections?|deaths?)|cases?\s+and\s+[\d,.]+[KM]?\s+deaths|\bresurgence\b|record-breaking\s+.{0,20}(?:outbreak|cases|measles)|'
+    # --- vaccine hesitancy / public-health policy ---
+    r'vaccine\s+exemptions?|exemptions?\s+(?:hit|rose|rising|climb|record)|vaccination\s+(?:rate|coverage|completion)\s+(?:drop|declin|fall|fell|reduc)|refutes?\s+[\w\s.,\u2019\'-]{0,55}testimony|'
     # --- financial distress ---
     r'covenant|minimum\s+cash|debt\s+(?:payment|load|maturit)|default(?:s|ing|ed)?\s+(?:on|under)\b|payment\s+default|chapter\s+11|reverse\s+(?:stock\s+)?split|liquidity\s+(?:crisis|crunch|concern)|'
     # --- adoption barriers (wholly-negative sentiment; 'limited uptake' is handled
@@ -1445,6 +1452,7 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'not\s+sufficient\s+to\s+(?:file|support)|inadequate\s+(?:to\s+file|for\s+filing|(?:data\s+)?package|dossier)|'
     r'cannot\s+be\s+filed|declined?\s+to\s+file|insufficient\s+(?:to\s+)?(?:support\s+)?(?:a\s+)?(?:bla|nda|maa|filing|submission)|'
     r'(?:FDA|EMA|CHMP|regulators?)\s+reject|reject(?:s|ed)\s+(?:the\s+)?(?:application|filing|BLA|NDA|approval)|'
+    r'revoke[sd]?\s+(?:the\s+)?(?:\w+\s+){0,3}(?:authori[sz]ation|approval|licen[sc]e)|revocation\s+of|serious\s+breach|'
     r'clinical hold|voluntary\s+(?:clinical\s+)?(?:hold|pause)|placed?\s+on\s+(?:a\s+)?(?:clinical\s+)?hold|on\s+(?:a\s+)?voluntary\s+hold|\bhalt(?:s|ed|ing)?\b|warning letter|boxed warning|black box|'
     r'discontinu(?:e|es|ed|ing)\b(?!\s*\d{4})|terminat(?:e|es|ed|ion)|deprioriti[sz]|shelv(?:e|ed|ing)|scrap(?:s|ped)?|abandon(?:s|ed)?|'
     r'withdraw(?:s|n|ing|al)?\s+(?:its\s+|the\s+)?(?:application|filing|drug|label|approval|indication|product|bla|nda|maa|from (?:the )?market)|withdrew|'
