@@ -235,6 +235,17 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .gy-row{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:7px 4px;border-top:1px solid var(--line-soft);font-size:12.5px;align-items:baseline}
 .gy-ind{font-size:11px;color:var(--ink-soft)} .gy-ind b{color:var(--ink);display:block;font-size:12px}
 .gy-txt{color:var(--ink-soft);line-height:1.4} .gy-txt b{color:#C0453B}
+/* field map: one compact card, collapsible rows */
+.fm-row{border-top:1px solid var(--line-soft)}
+.fm-row:first-of-type{border-top:none}
+.fm-head{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:10px 2px}
+.fm-head .fm-chev{color:var(--ink-faint,#9a9a9a);font-size:13px;transition:transform .15s;line-height:1.3}
+.fm-row.open .fm-chev{transform:rotate(90deg)}
+.fm-head .fm-t{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap}
+.fm-head .fm-s{color:var(--ink-soft);font-size:12px;line-height:1.45;flex:1}
+.fm-head .fm-s b{color:var(--ink)} .fm-head .fm-s .up{color:#2f9e68;font-weight:700} .fm-head .fm-s .dn{color:#C0453B;font-weight:700}
+.fm-body{display:none;padding:2px 2px 10px 24px} .fm-row.open .fm-body{display:block}
+.xc-note{color:var(--ink-faint,#9a9a9a);font-size:11px;line-height:1.4;margin:0 0 6px}
 .sig-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 15px;cursor:pointer;transition:border-color .14s,box-shadow .14s;display:flex;flex-direction:column;gap:9px}
 .sig-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
 .sig-card-h{display:flex;align-items:baseline;gap:8px}
@@ -1552,9 +1563,7 @@ function renderSignals(){
   intro.innerHTML='<b>Signals</b> — a developer\u2019s read on where to build, by therapeutic area. The strongest openings are <b>validated targets with a fixable flaw</b> (proven biology held back by a safety risk, resistance, or incomplete engagement a better molecule could solve), alongside where the landscape is crowded vs open. Click an area for the full read.';
   track.appendChild(intro);
 
-  renderWhitespace(track);   // cross-indication "where to build" ranking
-  renderModalityMigration(track);
-  renderGraveyard(track);
+  renderFieldMap(track);   // one compact, collapsible cross-cutting summary
 
   // a page of therapeutic areas, each filled with its own theses (opportunities first)
   const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
@@ -1627,13 +1636,29 @@ function indAgg(){
   return out.filter(g=>g.n>=3 && (g.validated || g.capital>=1 || g.neg>=2));
 }
 const _WS_SORTS=[['score','White-space score'],['neg','Most setbacks'],['capital','Most capital in'],['openness','Least crowded'],['n','Most active']];
-function renderWhitespace(track){
-  const data=indAgg();
-  const sec=el('div','xc');
-  sec.innerHTML='<div class="xc-h"><span class="t">Where to build</span>'+
-    '<span class="d">Indications ranked as white space \u2014 a validated or funded market whose current drugs have a fixable flaw (setbacks, a recurring ceiling), not yet saturated. Score = (flaw + market pull) \u00f7 crowding; crowding is measured by coverage in this feed, so switch to <i>Most setbacks</i> for the crowded graveyards.</span></div>';
-  const sorts=el('div','xc-sorts');
-  const body=el('div','ws-body');
+// ---- compute: modality migration ----
+function modMigData(){
+  const m={};
+  mDiseaseRows().forEach(r=>{ const ind=r.crumbs[0]+'\u241f'+mIndKey(r);
+    modClasses([r]).forEach(c=>{ let g=m[c]||(m[c]={inds:new Set(),n:0,wins:0,neg:0}); g.inds.add(ind); g.n++; if(assetWin(r.node))g.wins++; if(r.node.neg)g.neg++; }); });
+  return Object.entries(m).map(([c,g])=>({c,spread:g.inds.size,n:g.n,wins:g.wins,neg:g.neg,
+      verdict:g.wins>g.neg*1.5?'paying off':(g.neg>g.wins?'struggling':'mixed')}))
+    .filter(x=>x.spread>=2).sort((a,b)=>b.spread-a.spread||b.n-a.n);
+}
+// ---- compute: graveyard ----
+function graveyardData(){
+  const seen=new Set(), fails=[];
+  mDiseaseRows().forEach(r=>{ const n=r.node; if(!n.neg) return;
+    if(!/discontinued|negative data|setback|regulatory setback/.test(n.newsKind||'')) return;
+    const t=stripTags(n.title); if(seen.has(t))return; seen.add(t);
+    if(/\bapprov(ed|al)\b/i.test(t) && !/withdraw|revoked|rescind|pulled|not approv|crl\b/i.test(t)) return;
+    fails.push({r,n,t,rank:n.stageRank||0}); });
+  fails.sort((a,b)=>b.rank-a.rank || scoreInsight(b.n)-scoreInsight(a.n));
+  return fails;
+}
+// ---- detail tables (lazy-built inside the collapsible field map) ----
+function wsDetail(body,data){
+  const sorts=el('div','xc-sorts'); const tbl=el('div','ws-body');
   function sortKey(g,k){ return k==='openness'? -g.n : (k==='score'?g.score:g[k]); }
   function draw(k){
     [...sorts.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));
@@ -1641,84 +1666,55 @@ function renderWhitespace(track){
     let h='<div class="ws-row hd"><span></span><span>Indication</span><span class="ws-hidecol">Programs</span><span class="ws-hidecol">Setbacks</span><span class="ws-hidecol">Capital</span><span>Why it\u2019s open</span></div>';
     const max=rows.length?rows[0].score:1;
     rows.forEach((g,i)=>{
-      const sc=Math.round(g.score);
-      const cls=g.score>=max*0.75?'hot':(g.score>=max*0.5?'warm':'');
-      const why=(g.validated?'<b>Validated</b> market':'Emerging market')+
-        (g.neg?', '+g.neg+' setback'+(g.neg>1?'s':''):'')+
-        (g.domLim?', ceiling: <b>'+LIM_LABEL[g.domLim]+'</b>':'')+
-        (g.capital?', '+g.capital+' deal/financing':'')+
-        (g.domT?' \u00b7 bets on <b>'+escapeHtml(g.domT)+'</b>':'')+
-        ' \u00b7 '+g.n+' programs.';
-      h+='<div class="ws-row"><span class="ws-rk">'+(i+1)+'</span>'+
-        '<span class="ws-nm"><b>'+escapeHtml(g.ind)+'</b><span class="ar">'+escapeHtml(g.area)+'</span></span>'+
-        '<span class="ws-num ws-hidecol">'+g.n+'</span>'+
-        '<span class="ws-num neg ws-hidecol">'+(g.neg||'\u2013')+'</span>'+
-        '<span class="ws-num cap ws-hidecol">'+(g.capital||'\u2013')+'</span>'+
+      const sc=Math.round(g.score), cls=g.score>=max*0.75?'hot':(g.score>=max*0.5?'warm':'');
+      const why=(g.validated?'<b>Validated</b> market':'Emerging market')+(g.neg?', '+g.neg+' setback'+(g.neg>1?'s':''):'')+
+        (g.domLim?', ceiling: <b>'+LIM_LABEL[g.domLim]+'</b>':'')+(g.capital?', '+g.capital+' deal/financing':'')+
+        (g.domT?' \u00b7 bets on <b>'+escapeHtml(g.domT)+'</b>':'')+' \u00b7 '+g.n+' programs.';
+      h+='<div class="ws-row"><span class="ws-rk">'+(i+1)+'</span><span class="ws-nm"><b>'+escapeHtml(g.ind)+'</b><span class="ar">'+escapeHtml(g.area)+'</span></span>'+
+        '<span class="ws-num ws-hidecol">'+g.n+'</span><span class="ws-num neg ws-hidecol">'+(g.neg||'\u2013')+'</span><span class="ws-num cap ws-hidecol">'+(g.capital||'\u2013')+'</span>'+
         '<span class="ws-why"><span class="ws-score '+cls+'">'+sc+'</span> '+why+'</span></div>';
     });
-    body.innerHTML=h;
+    tbl.innerHTML=h;
   }
   _WS_SORTS.forEach(([k,lab])=>{ const b=el('button','xc-sort'+(k==='score'?' on':''),lab); b.dataset.k=k; b.addEventListener('click',()=>draw(k)); sorts.appendChild(b); });
-  sec.appendChild(sorts); sec.appendChild(body); track.appendChild(sec);
-  draw('score');
+  body.appendChild(el('div','xc-note','Validated/funded market \u00d7 a fixable flaw \u00f7 crowding. Crowding = coverage in this feed, so use Most setbacks for the crowded graveyards.'));
+  body.appendChild(sorts); body.appendChild(tbl); draw('score');
 }
-// ---- modality migration: which platforms are spreading across indications ----
-function renderModalityMigration(track){
-  const m={};
-  mDiseaseRows().forEach(r=>{
-    const ind=r.crumbs[0]+'\u241f'+mIndKey(r);
-    modClasses([r]).forEach(c=>{
-      let g=m[c]||(m[c]={inds:new Set(),n:0,wins:0,neg:0,areas:new Set()});
-      g.inds.add(ind); g.areas.add(r.crumbs[0]); g.n++;
-      if(assetWin(r.node))g.wins++; if(r.node.neg)g.neg++;
-    });
-  });
-  const list=Object.entries(m).map(([c,g])=>({c,spread:g.inds.size,areas:g.areas.size,n:g.n,wins:g.wins,neg:g.neg}))
-    .filter(x=>x.spread>=2).sort((a,b)=>b.spread-a.spread||b.n-a.n);
-  if(!list.length) return;
-  const sec=el('div','xc');
-  sec.innerHTML='<div class="xc-h"><span class="t">Modality migration</span>'+
-    '<span class="d">Which platforms are spreading across the most indications \u2014 and whether the bet is paying off (green) or struggling (red). A modality fanning out into new diseases with wins behind it is the clearest momentum signal.</span></div>'+
-    '<div class="mm-row hd"><span>Platform</span><span>Spread</span><span>Track record</span></div>';
+function mmDetail(body,list){
+  body.appendChild(el('div','mm-row hd','<span>Platform</span><span>Spread</span><span>Track record</span>',true));
   list.forEach(x=>{
-    const tot=Math.max(1,x.wins+x.neg);
-    const verdict=x.wins>x.neg*1.5?'paying off':(x.neg>x.wins?'struggling':'mixed');
     const row=el('div','mm-row');
-    row.innerHTML='<span class="mm-nm">'+escapeHtml(x.c)+'</span>'+
-      '<span class="mm-spread">'+x.spread+'<span class="mm-inds"> ind.</span></span>'+
+    row.innerHTML='<span class="mm-nm">'+escapeHtml(x.c)+'</span><span class="mm-spread">'+x.spread+'<span class="mm-inds"> ind.</span></span>'+
       '<span class="mm-trail"><span class="mm-bar"><span class="w" style="flex:'+x.wins+'"></span><span class="l" style="flex:'+x.neg+'"></span></span>'+
-      x.n+' programs \u00b7 '+x.wins+'W/'+x.neg+'L \u00b7 <b>'+verdict+'</b></span>';
-    sec.appendChild(row);
+      x.n+' programs \u00b7 '+x.wins+'W/'+x.neg+'L \u00b7 <b>'+x.verdict+'</b></span>';
+    body.appendChild(row);
   });
-  track.appendChild(sec);
 }
-// ---- graveyard: the instructive failures, late-stage first (the lessons) ----
-function renderGraveyard(track){
-  const seen=new Set(), fails=[];
-  mDiseaseRows().forEach(r=>{
-    const n=r.node;
-    if(!n.neg) return;
-    if(!/discontinued|negative data|setback|regulatory setback/.test(n.newsKind||'')) return;
-    const t=stripTags(n.title); if(seen.has(t))return; seen.add(t);
-    // skip stories that are fundamentally a win (an approval that merely mentions a
-    // failed arm) unless the approval itself was pulled back
-    if(/\bapprov(ed|al)\b/i.test(t) && !/withdraw|revoked|rescind|pulled|not approv|crl\b/i.test(t)) return;
-    fails.push({r,n,t,rank:n.stageRank||0});
+function gyDetail(body,fails){
+  fails.slice(0,16).forEach(({r,n})=>{
+    const ind=mIndKey(r), tgt=(n.target||'').trim(), row=el('div','gy-row');
+    row.innerHTML='<span class="gy-ind"><b>'+escapeHtml(ind)+'</b>'+escapeHtml(r.crumbs[0])+(tgt?' \u00b7 '+escapeHtml(tgt):'')+'</span><span class="gy-txt">'+coNegTitle(n)+'</span>';
+    body.appendChild(row);
   });
-  if(!fails.length) return;
-  fails.sort((a,b)=>b.rank-a.rank || scoreInsight(b.n)-scoreInsight(a.n));
-  const sec=el('div','xc');
-  sec.innerHTML='<div class="xc-h"><span class="t">The graveyard</span>'+
-    '<span class="d">The instructive failures, latest-stage first \u2014 what didn\u2019t work and why. Patterns here (a mechanism failing in several indications, a repeated endpoint miss) are the lessons a better program is built on.</span></div>';
-  fails.slice(0,16).forEach(({r,n,t})=>{
-    const ind=mIndKey(r), tgt=(n.target||'').trim();
-    const row=el('div','gy-row');
-    const txt=t.length>170?t.slice(0,168)+'\u2026':t;
-    row.innerHTML='<span class="gy-ind"><b>'+escapeHtml(ind)+'</b>'+escapeHtml(r.crumbs[0])+(tgt?' \u00b7 '+escapeHtml(tgt):'')+'</span>'+
-      '<span class="gy-txt">'+coNegTitle(n)+'</span>';
-    sec.appendChild(row);
-  });
-  track.appendChild(sec);
+}
+// ---- the field map: one compact card, three collapsible one-line rows ----
+function fmCollap(card,title,summaryHTML,build){
+  const row=el('div','fm-row'); const head=el('button','fm-head');
+  head.innerHTML='<span class="fm-chev">\u203A</span><span class="fm-t">'+title+'</span><span class="fm-s">'+summaryHTML+'</span>';
+  const body=el('div','fm-body'); let built=false;
+  head.addEventListener('click',()=>{ const open=row.classList.toggle('open'); if(open&&!built){build(body);built=true;} });
+  row.appendChild(head); row.appendChild(body); card.appendChild(row);
+}
+function renderFieldMap(track){
+  const ws=indAgg().slice().sort((a,b)=>b.score-a.score), mm=modMigData(), gy=graveyardData();
+  const card=el('div','xc');
+  card.innerHTML='<div class="xc-h"><span class="t">Field map</span><span class="d">The cross-cutting read \u2014 a line each; open a row for the full table.</span></div>';
+  fmCollap(card,'Where to build','Top openings: '+ws.slice(0,6).map(g=>'<b>'+escapeHtml(g.ind)+'</b>').join(', ')+(ws.length>6?'\u2026':''), b=>wsDetail(b,ws));
+  const winning=mm.filter(x=>x.verdict==='paying off'&&x.spread>=4).slice(0,4).map(x=>x.c);
+  const losing=mm.filter(x=>x.verdict==='struggling'&&x.spread>=3).slice(0,3).map(x=>x.c);
+  fmCollap(card,'Momentum','<span class="up">Spreading &amp; winning</span>: '+(winning.join(', ')||'\u2014')+' \u00b7 <span class="dn">losing ground</span>: '+(losing.join(', ')||'\u2014')+'.', b=>mmDetail(b,mm));
+  fmCollap(card,'Graveyard',gy.length+' instructive failures \u2014 e.g. '+gy.slice(0,3).map(f=>'<b>'+escapeHtml(mIndKey(f.r))+'</b>').join(', ')+'.', b=>gyDetail(b,gy));
+  track.appendChild(card);
 }
 // full per-TA read rendered INLINE (full width, readable) — theses + dimension tables
 function renderTAFull(area, body){
