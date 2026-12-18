@@ -3106,6 +3106,10 @@ function uniqByCo(list){ const seen=new Set(),out=[]; list.forEach(r=>{const k=(
 // breadth of approaches, and the setbacks — built to say something substantive
 // even when limitation/modality fields are sparse.
 function mIndSummary(rows, ind){
+  // curated analyst insight (hybrid tier) wins when present for this indication
+  const area=rows.length?rows[0].crumbs[0]:'';
+  const curated=(DATA.insights||{})[area+' > '+ind];
+  if(curated) return curated;
   if(rows.length<2) return null;
   const n=rows.length;
   const byI=(a,b)=>scoreInsight(b.node)-scoreInsight(a.node);
@@ -3117,30 +3121,41 @@ function mIndSummary(rows, ind){
   const lim={}; rows.forEach(r=>(r.node.limitations||[]).forEach(l=>lim[l]=(lim[l]||0)+1));
   const domLim=LIM_PRIORITY.filter(l=>lim[l]&&lim[l]>=2).sort((a,b)=>lim[b]-lim[a])[0];
   const S=[];
+  const allWins=rows.filter(r=>assetWin(r.node));
 
-  // 1. the shape of the field — scale + where the action concentrates
-  const scale=n>=6?'one of the busier areas in this dashboard':(n>=3?'seen steady activity':'seen limited activity');
-  S.push(escapeHtml(ind)+' has been '+scale+' ('+n+' stories)'+(themes.length?(', concentrated in '+joinList(themes.slice(0,2))):'')+'.');
+  // 1. maturity + momentum (which way is the field moving, and is money/data flowing in)
+  const LATE=/Phase ?3|Filed|Approved|Marketed|Registration|NDA|BLA/i;
+  const lateFrac=rows.filter(r=>LATE.test(r.node.stage||'')).length/n;
+  const maturity=approvals.length?'a commercially live field':(lateFrac>=0.5?'a late-stage field':(lateFrac>=0.25?'maturing':'still early'));
+  const net=allWins.length-setbacks.length;
+  const momentum=(setbacks.length&&allWins.length)?(net>=2?'wins outpacing setbacks':(net<=-2?'setbacks outpacing wins':'wins and setbacks roughly even'))
+                 :(setbacks.length>=2?'setbacks dominating lately':(allWins.length?'momentum positive':''));
+  S.push(escapeHtml(ind)+' is '+maturity+' ('+n+' stories'+(momentum?', '+momentum:'')+')'+(themes.length?(', concentrated in '+joinList(themes.slice(0,2))):'')+'.');
 
-  // 2. the concrete wins, named with their result
-  if(approvals.length){
-    S.push((approvals.length>1?'Approvals landed for ':'Approval for ')+joinList(approvals.slice(0,3).map(pnEff))+'.');
-  } else if(wins.length){
-    S.push('Positive readouts from '+joinList(uniqByCo(wins.sort(byI)).slice(0,3).map(pnEff))+'.');
+  // 2. WHERE BETS CONCENTRATE + whether they're paying off (the investment lens)
+  const tc={}; rows.forEach(r=>{const t=(r.node.target||'').trim(); if(t) tc[t]=(tc[t]||0)+1;});
+  const domT=Object.keys(tc).sort((a,b)=>tc[b]-tc[a])[0];
+  if(domT && tc[domT]>=Math.max(2,Math.ceil(n*0.25))){
+    const g=rows.filter(r=>(r.node.target||'').trim()===domT);
+    const gw=g.filter(r=>assetWin(r.node)).length, gs=g.filter(r=>r.node.neg).length;
+    const verdict=gw&&!gs?'and it is paying off':(gs&&!gw?'and it keeps disappointing — a crowded bet that has yet to clear':(gw&&gs?'with mixed results so far':'but none has broken out yet'));
+    S.push('The bets concentrate on <b>'+escapeHtml(domT)+'</b> ('+tc[domT]+' of '+n+' programs) '+verdict+'.');
+  } else if(mods.length>=4){
+    S.push('No single mechanism dominates — '+joinList(mods.slice(0,4))+' are all in play, so the field is still fragmented.');
   }
 
-  // 3. breadth of approaches (the non-obvious bit when the race is crowded)
-  if(mods.length>=4) S.push('The modality race is unusually broad — '+joinList(mods.slice(0,4))+' are all in play.');
-  else if(mods.length>=2) S.push('Approaches in play: '+joinList(mods)+'.');
+  // 3. the concrete wins, named with their result
+  if(approvals.length){
+    S.push((approvals.length>1?'Approvals for ':'Approval for ')+joinList(approvals.slice(0,2).map(pnEff))+'.');
+  } else if(allWins.length){
+    S.push('Positive readouts from '+joinList(uniqByCo(allWins.sort(byI)).slice(0,2).map(pnEff))+'.');
+  }
 
-  // 4. setbacks, or (failing that) the recurring ceiling, or what else is moving
-  if(setbacks.length){
-    S.push((setbacks.length>1?'Setbacks at ':'A setback at ')+joinList(setbacks.slice(0,3).map(pn))+'.');
-  } else if(domLim){
-    S.push('The recurring ceiling is <b>'+LIM_LABEL[domLim]+'</b>; the opening is '+(LIM_FIX_SHORT[domLim]||LIM_FIX[domLim])+'.');
-  } else if(approvals.length && wins.length){
-    const others=uniqByCo(wins.filter(r=>!approvals.includes(r)).sort(byI)).slice(0,3);
-    if(others.length) S.push('Also advancing: '+joinList(others.map(pn))+'.');
+  // 4. the OPENING / white space — the ceiling to beat, or what the setbacks reveal
+  if(domLim){
+    S.push('The recurring ceiling is <b>'+LIM_LABEL[domLim]+'</b>, so the opening is '+(LIM_FIX_SHORT[domLim]||LIM_FIX[domLim])+'.');
+  } else if(setbacks.length){
+    S.push((setbacks.length>1?'Recent setbacks — ':'A recent setback — ')+joinList(setbacks.slice(0,3).map(pn))+' — mark the bar a better drug has to clear.');
   }
   return S.slice(0,4).join(' ');
 }

@@ -1971,6 +1971,13 @@ def main():
                  'in the notes folder and try again.')
 
     data = build(files)
+    # attach curated, analyst-authored indication insights (the hybrid tier); the
+    # page falls back to the deterministic heuristic for any indication without one.
+    try:
+        from insights import INSIGHTS
+        data['insights'] = INSIGHTS
+    except Exception as _e:
+        data['insights'] = {}
     if args.json:
         with open(args.json, 'w') as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
