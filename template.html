@@ -1723,14 +1723,13 @@ function fmCollap(card,title,summaryHTML,build){
   row.appendChild(head); row.appendChild(body); card.appendChild(row);
 }
 function renderFieldMap(track){
-  const ws=indAgg().slice().sort((a,b)=>b.score-a.score), mm=modMigData(), gy=graveyardData();
+  const ws=indAgg().slice().sort((a,b)=>b.score-a.score), mm=modMigData();
   const card=el('div','xc');
   card.innerHTML='<div class="xc-h"><span class="t">Field map</span><span class="d">The cross-cutting read \u2014 a line each; open a row for the full table.</span></div>';
   fmCollap(card,'Where to build','Top openings: '+ws.slice(0,6).map(g=>'<b>'+escapeHtml(g.ind)+'</b>').join(', ')+(ws.length>6?'\u2026':''), b=>wsDetail(b,ws));
   const winning=mm.filter(x=>x.verdict==='paying off'&&x.spread>=4).slice(0,4).map(x=>x.c);
   const losing=mm.filter(x=>x.verdict==='struggling'&&x.spread>=3).slice(0,3).map(x=>x.c);
   fmCollap(card,'Momentum','<span class="up">Spreading &amp; winning</span>: '+(winning.join(', ')||'\u2014')+' \u00b7 <span class="dn">losing ground</span>: '+(losing.join(', ')||'\u2014')+'.', b=>mmDetail(b,mm));
-  fmCollap(card,'Graveyard',gy.length+' instructive failures \u2014 e.g. '+gy.slice(0,3).map(f=>'<b>'+escapeHtml(mIndKey(f.r))+'</b>').join(', ')+'.', b=>gyDetail(b,gy));
   track.appendChild(card);
 }
 // full per-TA read rendered INLINE (full width, readable) — theses + dimension tables
