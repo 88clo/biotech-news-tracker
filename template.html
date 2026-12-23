@@ -58,6 +58,8 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
   color:#fff;background:var(--ink);padding:4px 7px;border-radius:5px;line-height:1}
 .brand h1{font-family:var(--serif);font-weight:600;font-size:20px;margin:0;letter-spacing:.1px}
 .brand .sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.3px}
+.brand .chat-link{font-family:var(--mono);font-size:11px;letter-spacing:.3px;color:var(--accent,#2b6cb0);text-decoration:none;border:1px solid var(--line,#d8d8d8);border-radius:6px;padding:2px 8px;white-space:nowrap;transition:background .15s}
+.brand .chat-link:hover{background:var(--line-soft,#f0f0f0)}
 
 .tabs{display:flex;gap:4px;background:var(--line-soft);padding:3px;border-radius:9px}
 .tab{border:0;background:transparent;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;
@@ -742,6 +744,7 @@ body.has-panel .footer{padding-right:var(--panel-w)}
       <span class="glyph">Rx</span>
       <h1>Biotech News Tracker</h1>
       <span class="sub" id="rangeLabel"></span>
+      <a class="chat-link" href="https://claude.ai/code/session_01TkzY63ZmzoZ6ihMvvjeEhM" target="_blank" rel="noopener">Open chat ↗</a>
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-cat="disease"><span class="dot"></span>Diseases</button>
