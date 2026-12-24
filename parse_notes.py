@@ -1504,6 +1504,9 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'not\s+stat-?sig(?:nificant)?(?:ally)?\s+(?:vs|versus|against|on|for)\s+(?:the\s+)?(?:pbo|placebo|sham|vehicle|control|primary)|'
     # p-value miss stated inline: "(not stat-sig, p=0.40)"
     r'not\s+(?:statistically\s+significant|stat-?sig(?:nificant)?)[,\s]+p\s*[=<>]|'
+    # "did not reach/meet ... vs sham/placebo" or "... (statistical) significance/threshold/endpoint"
+    r'(?:did\s+not|didn\u2019t|didn\'t|failed\s+to)\s+(?:reach|meet|hit|achieve)\s+[^.]{0,60}?(?:vs|versus)\s+(?:sham|pbo|placebo|control|vehicle)|'
+    r'(?:did\s+not|didn\u2019t|didn\'t|failed\s+to)\s+(?:reach|meet|hit|achieve)\s+(?:the\s+|its\s+|statistical\s+|significance\s+|primary\s+)?(?:primary|significance|stat-?sig|threshold|endpoint)|'
     # guidance cut (either word order) — a real fundamental setback, not just sentiment
     r'guidance\s+(?:cut|lowered|reduced|slashed|trimmed)|(?:sales|revenue)\s+guidance\s+cut|'
     # severe stock crash (>=25%) tied to shares/stock: a dip under 25% is often just sentiment
