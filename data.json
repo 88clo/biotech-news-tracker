@@ -46602,8 +46602,8 @@
                     "label": "Multiple myeloma",
                     "children": [
                       {
-                        "mkt": 900.0,
-                        "mktLabel": "$900M",
+                        "mkt": 810.0,
+                        "mktLabel": "$810M",
                         "mstatus": "quant",
                         "neg": false,
                         "pos": true,
@@ -46624,14 +46624,15 @@
                           ],
                           "histo": [],
                           "bio": [
-                            "BCMA"
+                            "BCMA",
+                            "GPRC5D"
                           ]
                         },
                         "asset": true,
                         "interesting": true,
                         "details": [
                           {
-                            "html": "Market size: 60K US R/R MM × 50% eligible × 15% treated × $200K net = $900M peak sales",
+                            "html": "Market size: 36K US myeloma/yr × 60% 2L+ × 15% treated × $250K net = $810M peak sales",
                             "children": [
                               {
                                 "html": "9M26 sales $252M vs $774M Tecvayli; Wall Street forecasts $600M vs $5B",
@@ -46644,14 +46645,14 @@
                             "children": []
                           },
                           {
+                            "html": "Pfizer BCMAxCD3 TCE Elrexfio for R/R MM after 1-4 lines: oncology chief Jeff Legos pitches simpler dosing vs J&amp;J Tecvayli as Ph3 MagnetisMM-32 showed 74% vs 48% M12 PFS vs standard combos (HR 0.41)",
+                            "children": []
+                          },
+                          {
                             "html": "80% vs 57% ORR and 43% vs 8% CRR",
                             "children": [
                               {
                                 "html": "J&amp;J Tecvayli previously showed 70% M18 PFS (MajesTEC-9)",
-                                "children": []
-                              },
-                              {
-                                "html": "Ph3 MagnetisMM-5 previously showed 64% vs 41% M36 PFS vs Darzalex + Pomalyst + dexamethasone",
                                 "children": []
                               }
                             ]
@@ -46659,11 +46660,24 @@
                           {
                             "html": "27% Gr3/4 infections vs 18%; Elrexfio + Darzalex arm closed early after infection deaths",
                             "children": []
+                          },
+                          {
+                            "html": "MagnetisMM-5 CRR 64% vs 33%",
+                            "children": [
+                              {
+                                "html": "J&amp;J Tecvayli + Talvey (BCMA + GPRC5D) showed 89% vs 30% PFS at M12 vs standard triplets (HR 0.11, MonumenTAL-6)",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "html": "After preventive immunoglobulin became mandatory, M24 PFS was 94% vs 51%",
+                            "children": []
                           }
                         ],
                         "type": "story",
-                        "title": "Pfizer BCMAxCD3 TCE Elrexfio for R/R MM after 1-4 lines: oncology chief Jeff Legos pitches simpler dosing vs J&amp;J Tecvayli as Ph3 MagnetisMM-32 showed 74% vs 48% M12 PFS vs standard combos (HR 0.41)",
-                        "label": "Pfizer BCMAxCD3 TCE Elrexfio for R/R MM after 1-4 lines: oncology chief Jeff Legos pitches simpler dosing vs J&J Tecvayli as Ph3 MagnetisMM-32 showed 74% vs 48% M12 PFS vs standard combos (HR 0.41)"
+                        "title": "Pfizer BCMAxCD3 bispecific Elrexfio for 2L+ multiple myeloma: Ph3 MagnetisMM-5 showed 64% vs 41% PFS at M36 vs Darzalex triplet (HR 0.56); 2nd Ph3 MagnetisMM-32 showed 74% vs 48% PFS at M12 vs standard triplets (HR 0.41)",
+                        "label": "Pfizer BCMAxCD3 bispecific Elrexfio for 2L+ multiple myeloma: Ph3 MagnetisMM-5 showed 64% vs 41% PFS at M36 vs Darzalex triplet (HR 0.56); 2nd Ph3 MagnetisMM-32 showed 74% vs 48% PFS at M12 vs standard triplets (HR 0.41)"
                       },
                       {
                         "mkt": 900.0,
@@ -46894,62 +46908,6 @@
                         "type": "story",
                         "title": "Gilead/Arcellx BCMA CAR-T Zenddmya (anito-cel) for 4L+ multiple myeloma: pivotal Ph2 iMMagine-1 showed 26.5 mo PFS and 76% CRR, splitting analysts on whether it matches Carvykti; FDA granted accelerated approval Dec 2026",
                         "label": "Gilead/Arcellx BCMA CAR-T Zenddmya (anito-cel) for 4L+ multiple myeloma: pivotal Ph2 iMMagine-1 showed 26.5 mo PFS and 76% CRR, splitting analysts on whether it matches Carvykti; FDA granted accelerated approval Dec 2026"
-                      },
-                      {
-                        "mkt": 810.0,
-                        "mktLabel": "$810M",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
-                        "company": "Pfizer",
-                        "modality": "T-cell engager",
-                        "target": "BCMA",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Phase 3",
-                        "stageRank": 4,
-                        "newsKind": "positive data",
-                        "efficacy": "CRR 64% vs 33%",
-                        "bar": null,
-                        "seg": {
-                          "line": [
-                            "2L+/later"
-                          ],
-                          "histo": [],
-                          "bio": [
-                            "BCMA",
-                            "GPRC5D"
-                          ]
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 36K US myeloma/yr × 60% 2L+ × 15% treated × $250K net = $810M peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Links T cells to BCMA+ myeloma cells; off the shelf and given alone",
-                            "children": []
-                          },
-                          {
-                            "html": "MagnetisMM-5 CRR 64% vs 33%",
-                            "children": [
-                              {
-                                "html": "J&amp;J Tecvayli + Talvey (BCMA + GPRC5D) showed 89% vs 30% PFS at M12 vs standard triplets (HR 0.11, MonumenTAL-6)",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "After preventive immunoglobulin became mandatory, M24 PFS was 94% vs 51%",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Pfizer BCMAxCD3 bispecific Elrexfio for 2L+ multiple myeloma: Ph3 MagnetisMM-5 showed 64% vs 41% PFS at M36 vs Darzalex triplet (HR 0.56); 2nd Ph3 MagnetisMM-32 showed 74% vs 48% PFS at M12 vs standard triplets (HR 0.41)",
-                        "label": "Pfizer BCMAxCD3 bispecific Elrexfio for 2L+ multiple myeloma: Ph3 MagnetisMM-5 showed 64% vs 41% PFS at M36 vs Darzalex triplet (HR 0.56); 2nd Ph3 MagnetisMM-32 showed 74% vs 48% PFS at M12 vs standard triplets (HR 0.41)"
                       },
                       {
                         "mkt": 720.0,
@@ -48177,7 +48135,7 @@
                         "neg": false,
                         "pos": false,
                         "company": "Frontier",
-                        "modality": "Small molecule",
+                        "modality": "Protein degrader",
                         "target": "KRAS",
                         "payload": null,
                         "cellType": null,
@@ -48198,7 +48156,7 @@
                         "interesting": true,
                         "details": [
                           {
-                            "html": "Small molecules are put into living cells to see which of ~20K proteins they bond to, exposing pockets on targets thought undruggable; AI then speeds optimization",
+                            "html": "Puts small molecules into live cancer cells to see which proteins they bond to permanently, exposing binding sites on targets w/o usual drug pockets; ~1 terabyte data/wk feeds AI",
                             "children": []
                           },
                           {
@@ -48206,13 +48164,17 @@
                             "children": []
                           },
                           {
-                            "html": "Lead in-house asset is KRAS G12C inhibitor that hits both active and inactive forms (Ph1/2)",
+                            "html": "Lead FMC-376 hits KRAS G12C in both on and off states; Ph1/2 ongoing",
+                            "children": []
+                          },
+                          {
+                            "html": "Prior partners AbbVie (protein degraders) and LG Chem (p53 Y220C activator)",
                             "children": []
                           }
                         ],
                         "type": "story",
-                        "title": "Frontier Medicines covalent drug platform for oncology: Chugai $20M upfront ($1B biobucks) for multi-target discovery license",
-                        "label": "Frontier Medicines covalent drug platform for oncology: Chugai $20M upfront ($1B biobucks) for multi-target discovery license"
+                        "title": "Frontier CovalentAI platform for covalent cancer drugs: Chugai (Roche) $20M upfront ($1B biobucks) for multi-target discovery collaboration",
+                        "label": "Frontier CovalentAI platform for covalent cancer drugs: Chugai (Roche) $20M upfront ($1B biobucks) for multi-target discovery collaboration"
                       },
                       {
                         "mkt": null,
@@ -48251,50 +48213,6 @@
                         "type": "story",
                         "title": "Hawaii cancer trial access: state&#x27;s cancer center runs ~50 trials/yr vs median 384 at US cancer centers",
                         "label": "Hawaii cancer trial access: state's cancer center runs ~50 trials/yr vs median 384 at US cancer centers"
-                      },
-                      {
-                        "mkt": null,
-                        "mktLabel": null,
-                        "mstatus": "unquant",
-                        "neg": false,
-                        "pos": false,
-                        "company": "Frontier",
-                        "modality": "Protein degrader",
-                        "target": "KRAS",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Phase 2",
-                        "stageRank": 3,
-                        "newsKind": "deal",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": [
-                            "KRAS G12C"
-                          ]
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Puts small molecules into live cancer cells to see which proteins they bond to permanently, exposing binding sites on targets w/o usual drug pockets; ~1 terabyte data/wk feeds AI",
-                            "children": []
-                          },
-                          {
-                            "html": "Lead FMC-376 hits KRAS G12C in both on and off states; Ph1/2 ongoing",
-                            "children": []
-                          },
-                          {
-                            "html": "Prior partners AbbVie (protein degraders) and LG Chem (p53 Y220C activator)",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Frontier CovalentAI platform for covalent cancer drugs: Chugai (Roche) $20M upfront ($1B biobucks) for multi-target discovery collaboration",
-                        "label": "Frontier CovalentAI platform for covalent cancer drugs: Chugai (Roche) $20M upfront ($1B biobucks) for multi-target discovery collaboration"
                       }
                     ]
                   }
@@ -48504,40 +48422,6 @@
                           {
                             "html": "Bayer&#x27;s 2nd heart siRNA pact of 2026 after Soufflé",
                             "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Ribo (China) heart-directed siRNA platform for CV disease: Bayer $36M upfront ($1.1B biobucks) for 2-program collaboration w option on 6 more",
-                        "label": "Ribo (China) heart-directed siRNA platform for CV disease: Bayer $36M upfront ($1.1B biobucks) for 2-program collaboration w option on 6 more"
-                      },
-                      {
-                        "mkt": null,
-                        "mktLabel": null,
-                        "mstatus": "unquant",
-                        "neg": false,
-                        "pos": false,
-                        "company": "Ribo",
-                        "modality": "siRNA/RNAi",
-                        "target": null,
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Platform/other",
-                        "stageRank": 0,
-                        "newsKind": "update",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "siRNA conjugate carries gene-silencing drug into heart muscle; 1st Ribo move beyond liver, where most siRNA drugs work",
-                            "children": []
                           },
                           {
                             "html": "Follows Sobi $100M upfront ($4.4B biobucks) pact 6 days earlier and Madrigal $4.4B MASH pact in Feb 2026",
@@ -48549,8 +48433,8 @@
                           }
                         ],
                         "type": "story",
-                        "title": "Ribo (China/Sweden) heart-directed siRNA platform for CV disease: Bayer $36M upfront/near-term ($1.1B biobucks) for 2 programs + option on 6 more",
-                        "label": "Ribo (China/Sweden) heart-directed siRNA platform for CV disease: Bayer $36M upfront/near-term ($1.1B biobucks) for 2 programs + option on 6 more"
+                        "title": "Ribo (China) heart-directed siRNA platform for CV disease: Bayer $36M upfront ($1.1B biobucks) for 2-program collaboration w option on 6 more",
+                        "label": "Ribo (China) heart-directed siRNA platform for CV disease: Bayer $36M upfront ($1.1B biobucks) for 2-program collaboration w option on 6 more"
                       }
                     ]
                   }
@@ -48611,48 +48495,6 @@
                     "type": "story",
                     "title": "Kodiak intravitreal IL-6xVEGF bispecific Keyzelody (KSI-101) for macular edema secondary to inflammation: Ph3 PEAK showed 57% (5 mg) and 51% (10 mg) vs 4% sham gained ≥15 letters at W24; 2nd pivotal analysis (n=600) and BLA planned 2Q27",
                     "label": "Kodiak intravitreal IL-6xVEGF bispecific Keyzelody (KSI-101) for macular edema secondary to inflammation: Ph3 PEAK showed 57% (5 mg) and 51% (10 mg) vs 4% sham gained ≥15 letters at W24; 2nd pivotal analysis (n=600) and BLA planned 2Q27"
-                  },
-                  {
-                    "mkt": 250.0,
-                    "mktLabel": "$250M",
-                    "mstatus": "quant",
-                    "neg": true,
-                    "pos": false,
-                    "company": "EyePoint",
-                    "modality": "Small molecule",
-                    "target": "VEGF",
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Phase 3",
-                    "stageRank": 4,
-                    "newsKind": "negative data",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "Market size: 1M US DME × 50% eligible × 5% treated × $10K net = $250M peak sales",
-                        "children": []
-                      },
-                      {
-                        "html": "High blood sugar damages retinal vessels &gt; VEGF makes them leak &gt; dissolving insert slowly releases VEGF receptor blocker, replacing frequent injections",
-                        "children": []
-                      },
-                      {
-                        "html": "Wet AMD Ph3 LUCIA previously showed 2.5-letter gain vs 6.1 for Regeneron Eylea at W52-56",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "EyePoint 6-mo eye insert Duravyu (vorolanib) for DME: cuts 80% staff since Oct 2026 after 2 wet AMD Ph3 failures; DME Ph3 data 4Q27",
-                    "label": "EyePoint 6-mo eye insert Duravyu (vorolanib) for DME: cuts 80% staff since Oct 2026 after 2 wet AMD Ph3 failures; DME Ph3 data 4Q27"
                   },
                   {
                     "mkt": 360.0,
@@ -48983,134 +48825,6 @@
             "children": [
               {
                 "type": "group",
-                "label": "Measles",
-                "children": [
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "na",
-                    "neg": false,
-                    "pos": false,
-                    "company": "CDC",
-                    "modality": "Vaccine",
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": false,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "US lost measles elimination status in Nov 2026 after 26 yrs; &gt;6K cases and 15 deaths in 2026",
-                        "children": []
-                      },
-                      {
-                        "html": "CDC director says regaining status in 2027 is unlikely and 2028 a &quot;stretch&quot;",
-                        "children": []
-                      },
-                      {
-                        "html": "Final plan expected by early Jan 2027",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "CDC draft plan to stop measles spread: wastewater testing, maps of low-vaccination areas, and more providers in free-vaccine program",
-                    "label": "CDC draft plan to stop measles spread: wastewater testing, maps of low-vaccination areas, and more providers in free-vaccine program"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "na",
-                    "neg": true,
-                    "pos": false,
-                    "company": "CDC",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "setback",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": false,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "9,210 cases and 22 deaths in 2026 as of 12/17/26, highest annual count in 35 yrs; status lost Nov 2026",
-                        "children": []
-                      },
-                      {
-                        "html": "Merck and GSK sell US MMR vaccines, 97% effective after 2 doses",
-                        "children": []
-                      },
-                      {
-                        "html": "Needs ≥12 mos w/o sustained spread; HHS Secretary RFK Jr. has long questioned MMR",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "CDC releases 5-part plan to regain US measles elimination status, incl wider vaccination and faster outbreak detection",
-                    "label": "CDC releases 5-part plan to regain US measles elimination status, incl wider vaccination and faster outbreak detection"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "na",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Ohio",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": false,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "Most cases since 1990 (549) vs 45 in all of 2025; 50 hospitalized",
-                        "children": []
-                      },
-                      {
-                        "html": "US: 17 measles-associated deaths among 7.8K cases in 2026",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Ohio measles: 1st death in &gt;44 yrs (unvaccinated 17 yo) as cases reach 495",
-                    "label": "Ohio measles: 1st death in >44 yrs (unvaccinated 17 yo) as cases reach 495"
-                  }
-                ]
-              },
-              {
-                "type": "group",
                 "label": "Influenza",
                 "children": [
                   {
@@ -49208,6 +48922,100 @@
               },
               {
                 "type": "group",
+                "label": "Measles",
+                "children": [
+                  {
+                    "mkt": null,
+                    "mktLabel": null,
+                    "mstatus": "na",
+                    "neg": true,
+                    "pos": false,
+                    "company": "CDC",
+                    "modality": "Vaccine",
+                    "target": null,
+                    "payload": null,
+                    "cellType": null,
+                    "limitations": null,
+                    "stage": "Platform/other",
+                    "stageRank": 0,
+                    "newsKind": "setback",
+                    "efficacy": null,
+                    "bar": null,
+                    "seg": {
+                      "line": [],
+                      "histo": [],
+                      "bio": []
+                    },
+                    "asset": false,
+                    "interesting": false,
+                    "details": [
+                      {
+                        "html": "9,210 cases and 22 deaths in 2026 as of 12/17/26, highest annual count in 35 yrs; status lost Nov 2026",
+                        "children": []
+                      },
+                      {
+                        "html": "Merck and GSK sell US MMR vaccines, 97% effective after 2 doses",
+                        "children": []
+                      },
+                      {
+                        "html": "Needs ≥12 mos w/o sustained spread; HHS Secretary RFK Jr. has long questioned MMR",
+                        "children": []
+                      },
+                      {
+                        "html": "CDC draft plan to stop measles spread: wastewater testing, maps of low-vaccination areas, and more providers in free-vaccine program",
+                        "children": []
+                      },
+                      {
+                        "html": "CDC director says regaining status in 2027 is unlikely and 2028 a &quot;stretch&quot;",
+                        "children": []
+                      }
+                    ],
+                    "type": "story",
+                    "title": "CDC releases 5-part plan to regain US measles elimination status, incl wider vaccination and faster outbreak detection",
+                    "label": "CDC releases 5-part plan to regain US measles elimination status, incl wider vaccination and faster outbreak detection"
+                  },
+                  {
+                    "mkt": null,
+                    "mktLabel": null,
+                    "mstatus": "na",
+                    "neg": false,
+                    "pos": false,
+                    "company": "Ohio",
+                    "modality": null,
+                    "target": null,
+                    "payload": null,
+                    "cellType": null,
+                    "limitations": null,
+                    "stage": "Platform/other",
+                    "stageRank": 0,
+                    "newsKind": "update",
+                    "efficacy": null,
+                    "bar": null,
+                    "seg": {
+                      "line": [],
+                      "histo": [],
+                      "bio": []
+                    },
+                    "asset": false,
+                    "interesting": false,
+                    "details": [
+                      {
+                        "html": "Most cases since 1990 (549) vs 45 in all of 2025; 50 hospitalized",
+                        "children": []
+                      },
+                      {
+                        "html": "US: 17 measles-associated deaths among 7.8K cases in 2026",
+                        "children": []
+                      }
+                    ],
+                    "type": "story",
+                    "title": "Ohio measles: 1st death in &gt;44 yrs (unvaccinated 17 yo) as cases reach 495",
+                    "label": "Ohio measles: 1st death in >44 yrs (unvaccinated 17 yo) as cases reach 495"
+                  }
+                ]
+              },
+              {
+                "type": "group",
                 "label": "HIV",
                 "children": [
                   {
@@ -49286,57 +49094,6 @@
                 "label": "Cholestatic liver disease",
                 "children": [
                   {
-                    "mkt": 910.0,
-                    "mktLabel": "$910M",
-                    "mstatus": "quant",
-                    "neg": true,
-                    "pos": false,
-                    "company": "Zydus",
-                    "modality": "Small molecule",
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Marketed",
-                    "stageRank": 7,
-                    "newsKind": "setback",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Market size: 130K US primary biliary cholangitis × 35% inadequate on ursodiol × 20% treated × $100K net = $910M peak sales",
-                        "children": []
-                      },
-                      {
-                        "html": "Immune attack destroys small bile ducts &gt; toxic bile builds up and scars liver &gt; PPAR activation cuts bile acid production and inflammation",
-                        "children": []
-                      },
-                      {
-                        "html": "Ph3 EPICS-III previously showed 57% vs 10% pbo biochemical response",
-                        "children": [
-                          {
-                            "html": "Gilead PPARd agonist Livdelzi previously showed 62% vs 20% pbo at M12 (RESPONSE)",
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "html": "Delays US launch planned for Mar 2027",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejects over 5 unresolved inspection findings at its Moraiya plant, not efficacy or safety",
-                    "label": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejects over 5 unresolved inspection findings at its Moraiya plant, not efficacy or safety"
-                  },
-                  {
                     "mkt": 1000.0,
                     "mktLabel": "$1B",
                     "mstatus": "quant",
@@ -49348,8 +49105,8 @@
                     "payload": null,
                     "cellType": null,
                     "limitations": null,
-                    "stage": "Phase 3",
-                    "stageRank": 4,
+                    "stage": "Marketed",
+                    "stageRank": 7,
                     "newsKind": "regulatory setback",
                     "efficacy": null,
                     "bar": null,
@@ -49362,8 +49119,13 @@
                     "interesting": true,
                     "details": [
                       {
-                        "html": "Market size: 130K US PBC × 40% UDCA-inadequate × 20% treated × $100K net = $1B peak sales",
-                        "children": []
+                        "html": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejected Nov 2026 over deficiencies at Moraiya plant; re-inspection may be needed",
+                        "children": [
+                          {
+                            "html": "Market size: 130K US PBC × 40% UDCA-inadequate × 20% treated × $100K net = $1B peak sales",
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "html": "Immune attack on bile ducts &gt; bile acids build up and scar liver &gt; PPAR activation cuts bile acid production and inflammation",
@@ -49385,11 +49147,15 @@
                       {
                         "html": "ALP is surrogate; effect on cirrhosis, transplant, or death not shown",
                         "children": []
+                      },
+                      {
+                        "html": "Delays US launch planned for Mar 2027",
+                        "children": []
                       }
                     ],
                     "type": "story",
-                    "title": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejected Nov 2026 over deficiencies at Moraiya plant; re-inspection may be needed",
-                    "label": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejected Nov 2026 over deficiencies at Moraiya plant; re-inspection may be needed"
+                    "title": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejects over 5 unresolved inspection findings at its Moraiya plant, not efficacy or safety",
+                    "label": "Zydus (India) oral PPARa/g agonist saroglitazar for PBC: FDA rejects over 5 unresolved inspection findings at its Moraiya plant, not efficacy or safety"
                   }
                 ]
               },
@@ -49480,7 +49246,7 @@
                         "stageRank": 4,
                         "newsKind": "deal",
                         "efficacy": null,
-                        "bar": null,
+                        "bar": "placebo",
                         "seg": {
                           "line": [],
                           "histo": [],
@@ -49497,54 +49263,11 @@
                             "html": "Damaged airway cells release TSLP and IL-33 (alarm signals) &gt; inflammation and flare-ups &gt; blocking both may help pts w low eosinophils, whom current biologics miss",
                             "children": [
                               {
-                                "html": "Amgen/AZ TSLP antibody Tezspire previously showed 0.93 vs 2.10 pbo exacerbations/yr in asthma (NAVIGATOR)",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "GSK also has long-acting TSLP antibody felcorekibart in Ph3",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Clement TSLPxIL-33 bispecific CMT-133 for COPD/asthma: GSK acquires for up to $1.4B biobucks; Ph1 ongoing",
-                        "label": "Clement TSLPxIL-33 bispecific CMT-133 for COPD/asthma: GSK acquires for up to $1.4B biobucks; Ph1 ongoing"
-                      },
-                      {
-                        "mkt": 4000.0,
-                        "mktLabel": "$4B",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": false,
-                        "company": "Clement",
-                        "modality": "Bispecific Ab",
-                        "target": "TSLP",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Phase 1",
-                        "stageRank": 2,
-                        "newsKind": "deal",
-                        "efficacy": null,
-                        "bar": "placebo",
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 16M US COPD × 10% mod/sev exacerbating despite inhalers × 10% treated × $25K net = $4B peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Smoke or virus injures airway lining &gt; cells release TSLP and IL-33 (alarm signals) &gt; inflammation and flare-ups; blocking both aims beyond eosinophilic pts",
-                            "children": [
-                              {
                                 "html": "Half-life extended for infrequent SC dosing",
+                                "children": []
+                              },
+                              {
+                                "html": "Amgen/AZ TSLP antibody Tezspire previously showed 0.93 vs 2.10 pbo exacerbations/yr in asthma (NAVIGATOR)",
                                 "children": []
                               },
                               {
@@ -49552,6 +49275,10 @@
                                 "children": []
                               }
                             ]
+                          },
+                          {
+                            "html": "GSK also has long-acting TSLP antibody felcorekibart in Ph3",
+                            "children": []
                           }
                         ],
                         "type": "story",
@@ -49718,6 +49445,10 @@
                               {
                                 "html": "9M26 sales $917M; Sanofi expects &gt;$10B combined peak for Brinsupri/Arikayce/TPIP",
                                 "children": []
+                              },
+                              {
+                                "html": "2026 Brinsupri sales guidance $1.4B",
+                                "children": []
                               }
                             ]
                           },
@@ -49727,6 +49458,10 @@
                           },
                           {
                             "html": "Ph3 ASPEN previously showed 1.02 (10 mg) and 1.04 (25 mg) vs 1.29 pbo flare-ups/yr",
+                            "children": []
+                          },
+                          {
+                            "html": "$155 on 11/4/26 &gt; $165 after board declined &gt; 7-day exclusivity &gt; $172 &gt; $175 &quot;best and final&quot; &gt; signed 11/23/26",
                             "children": []
                           },
                           {
@@ -49741,62 +49476,6 @@
                         "type": "story",
                         "title": "Insmed oral DPP-1 inhibitor Brinsupri for bronchiectasis: filing shows Sanofi won $41B deal in 43 days, raising bid from $155 to $175/share; close 1H27",
                         "label": "Insmed oral DPP-1 inhibitor Brinsupri for bronchiectasis: filing shows Sanofi won $41B deal in 43 days, raising bid from $155 to $175/share; close 1H27"
-                      },
-                      {
-                        "mkt": 3000.0,
-                        "mktLabel": "$3B",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": false,
-                        "company": "Insmed",
-                        "modality": "Small molecule",
-                        "target": null,
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Filed",
-                        "stageRank": 5,
-                        "newsKind": "in development",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 500K US bronchiectasis × 40% frequent exacerbators × 25% treated × $60K net = $3B peak sales",
-                            "children": [
-                              {
-                                "html": "2026 Brinsupri sales guidance $1.4B",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "DPP1 activates neutrophil enzymes that digest airway walls &gt; block breaks infection/inflammation cycle",
-                            "children": []
-                          },
-                          {
-                            "html": "Ph3 ASPEN previously showed 1.02 (10 mg) and 1.04 (25 mg) vs 1.29 pbo exacerbations/yr at W52",
-                            "children": []
-                          },
-                          {
-                            "html": "$155 on 11/4/26 &gt; $165 after board declined &gt; 7-day exclusivity &gt; $172 &gt; $175 &quot;best and final&quot; &gt; signed 11/23/26",
-                            "children": [
-                              {
-                                "html": "2 other parties showed interest but never bid; $1.1B breakup fee",
-                                "children": []
-                              }
-                            ]
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Insmed oral DPP1 inhibitor Brinsupri for bronchiectasis: filing shows Sanofi sealed $41B buyout 43 days after CEOs&#x27; 1st dinner, raising bid from $155 to $175/share",
-                        "label": "Insmed oral DPP1 inhibitor Brinsupri for bronchiectasis: filing shows Sanofi sealed $41B buyout 43 days after CEOs' 1st dinner, raising bid from $155 to $175/share"
                       }
                     ]
                   }
@@ -49847,6 +49526,10 @@
                               {
                                 "html": "3Q26 sales $92M vs $51M in 3Q25; also approved for Bardet-Biedl syndrome and POMC/PCSK1/LEPR deficiency",
                                 "children": []
+                              },
+                              {
+                                "html": "3Q26 sales $92M vs $51M in 3Q25; RBC models ~$3B peak",
+                                "children": []
                               }
                             ]
                           },
@@ -49861,62 +49544,15 @@
                           {
                             "html": "Oral bivamelagon (Ph3 starting) and weekly RM-718 are next-gen versions; $1.1B of price is paid only on FDA approval in Prader-Willi syndrome",
                             "children": []
+                          },
+                          {
+                            "html": "Follow-ons: oral bivamelagon Ph3 screening starts by YE26; weekly RM-718 previously showed 11.6% BMI reduction at W16 (n=7)",
+                            "children": []
                           }
                         ],
                         "type": "story",
                         "title": "Rhythm MC4R agonist Imcivree (setmelanotide) for rare MC4R-pathway obesity: AZ acquires for $10.1B upfront ($11.2B biobucks); close 1H27",
                         "label": "Rhythm MC4R agonist Imcivree (setmelanotide) for rare MC4R-pathway obesity: AZ acquires for $10.1B upfront ($11.2B biobucks); close 1H27"
-                      },
-                      {
-                        "mkt": 4500.0,
-                        "mktLabel": "$4.5B",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
-                        "company": "Novo",
-                        "modality": "Small molecule",
-                        "target": "GLP-1",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Marketed",
-                        "stageRank": 7,
-                        "newsKind": "approval",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 100M US adults w obesity × 50% eligible × 3% treated × $3K net = $4.5B peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Cagrilintide mimics amylin (fullness hormone from pancreas), adding 2nd appetite signal to GLP-1",
-                            "children": [
-                              {
-                                "html": "Semaglutide alone lost 15% and cagrilintide alone 12% in same trial",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "Previously failed to beat Lilly Zepbound H2H",
-                            "children": []
-                          },
-                          {
-                            "html": "Sold under new name, not &quot;Wegovy Plus&quot;; $299/fill self-pay after $149 intro",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Novo weekly semaglutide + amylin agonist combo Glemway (CagriSema) for obesity: FDA approved 12/17/26 based on Ph3 REDEFINE 1 showing 20% vs 3% pbo weight loss at W68; full launch early Jan 2027",
-                        "label": "Novo weekly semaglutide + amylin agonist combo Glemway (CagriSema) for obesity: FDA approved 12/17/26 based on Ph3 REDEFINE 1 showing 20% vs 3% pbo weight loss at W68; full launch early Jan 2027"
                       },
                       {
                         "mkt": 6000.0,
@@ -49949,7 +49585,12 @@
                           },
                           {
                             "html": "Semaglutide cuts appetite through GLP-1; cagrilintide mimics amylin (pancreatic hormone that signals fullness) through separate brain receptors",
-                            "children": []
+                            "children": [
+                              {
+                                "html": "Semaglutide alone lost 15% and cagrilintide alone 12% in same trial",
+                                "children": []
+                              }
+                            ]
                           },
                           {
                             "html": "23% vs 2% pbo if all pts stayed on drug; 16% vs 3% in T2D (REDEFINE 2)",
@@ -49961,7 +49602,7 @@
                             ]
                           },
                           {
-                            "html": "Self-pay price $149 for starter doses, then $299",
+                            "html": "Sold under new name, not &quot;Wegovy Plus&quot;; $299/fill self-pay after $149 intro",
                             "children": []
                           }
                         ],
@@ -50010,57 +49651,6 @@
                         "type": "story",
                         "title": "Zealand long-acting GIP agonist ZP6590 for obesity: halts Ph1 after 5 mos over new animal data",
                         "label": "Zealand long-acting GIP agonist ZP6590 for obesity: halts Ph1 after 5 mos over new animal data"
-                      },
-                      {
-                        "mkt": 1200.0,
-                        "mktLabel": "$1.2B",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": false,
-                        "company": "Rhythm",
-                        "modality": "Small molecule",
-                        "target": "MC4R",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Phase 3",
-                        "stageRank": 4,
-                        "newsKind": "deal",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": false,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 10K US acquired hypothalamic obesity × 80% diagnosed × 50% treated × $300K net = $1.2B peak sales",
-                            "children": [
-                              {
-                                "html": "3Q26 sales $92M vs $51M in 3Q25; RBC models ~$3B peak",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "Gene defects or hypothalamus injury silence MC4R (brain&#x27;s fullness switch) &gt; constant hunger and low energy burn &gt; agonist switches it back on",
-                            "children": []
-                          },
-                          {
-                            "html": "Ph3 TRANSCEND previously showed 16.5% BMI reduction vs 3.3% gain on pbo at W52",
-                            "children": []
-                          },
-                          {
-                            "html": "Follow-ons: oral bivamelagon Ph3 screening starts by YE26; weekly RM-718 previously showed 11.6% BMI reduction at W16 (n=7)",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Rhythm MC4R agonist Imcivree (setmelanotide) for rare genetic/hypothalamic obesity: AZ acquires for $10.1B upfront ($11.2B biobucks)",
-                        "label": "Rhythm MC4R agonist Imcivree (setmelanotide) for rare genetic/hypothalamic obesity: AZ acquires for $10.1B upfront ($11.2B biobucks)"
                       }
                     ]
                   },
@@ -50304,57 +49894,6 @@
                 "label": "Duchenne (DMD)",
                 "children": [
                   {
-                    "mkt": 600.0,
-                    "mktLabel": "$600M",
-                    "mstatus": "quant",
-                    "neg": true,
-                    "pos": false,
-                    "company": "Capricor",
-                    "modality": "Cell therapy",
-                    "target": "DMD",
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Phase 3",
-                    "stageRank": 4,
-                    "newsKind": "negative data",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "Market size: 12K US Duchenne × 50% eligible × 20% treated × $500K net = $600M peak sales",
-                        "children": []
-                      },
-                      {
-                        "html": "Donor heart cells release signals that calm inflammation and scarring in heart and skeletal muscle",
-                        "children": []
-                      },
-                      {
-                        "html": "FDA called Ph3 HOPE-3 (n=106) unreliable: unauthorized changes to analysis plan and broken blinding",
-                        "children": [
-                          {
-                            "html": "Company says trial met its primary endpoint; FDA says it failed prespecified endpoints",
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "html": "Meeting w FDA planned on path forward",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Capricor heart-derived cell therapy deramiocel for DMD: CEO Linda Marbán out and 45% of staff cut after 2nd FDA rejection; COO Kristi Elliott interim CEO",
-                    "label": "Capricor heart-derived cell therapy deramiocel for DMD: CEO Linda Marbán out and 45% of staff cut after 2nd FDA rejection; COO Kristi Elliott interim CEO"
-                  },
-                  {
                     "mkt": 750.0,
                     "mktLabel": "$750M",
                     "mstatus": "quant",
@@ -50389,7 +49928,15 @@
                       },
                       {
                         "html": "FDA called Ph3 HOPE-3 data unreliable over trial-integrity failures that can&#x27;t be fixed afterward",
+                        "children": []
+                      },
+                      {
+                        "html": "FDA called Ph3 HOPE-3 (n=106) unreliable: unauthorized changes to analysis plan and broken blinding",
                         "children": [
+                          {
+                            "html": "Company says trial met its primary endpoint; FDA says it failed prespecified endpoints",
+                            "children": []
+                          },
                           {
                             "html": "HOPE-3 previously showed 54% slower arm-function loss and 91% slower LVEF decline vs pbo at M12 (relative)",
                             "children": []
@@ -50539,14 +50086,14 @@
                         "neg": true,
                         "pos": false,
                         "company": "Praxis",
-                        "modality": "Small molecule",
+                        "modality": null,
                         "target": null,
                         "payload": null,
                         "cellType": null,
                         "limitations": null,
                         "stage": "Filed",
                         "stageRank": 5,
-                        "newsKind": "setback",
+                        "newsKind": "regulatory setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -50587,13 +50134,17 @@
                             "children": []
                           },
                           {
+                            "html": "FDA may accept ongoing EMERALD trial for resubmission; no safety or mfg issues raised",
+                            "children": []
+                          },
+                          {
                             "html": "Ulixacaltamide for essential tremor PDUFA 1/29/27",
                             "children": []
                           }
                         ],
                         "type": "story",
-                        "title": "Praxis oral sodium channel blocker relutrigine for SCN2A/SCN8A epileptic encephalopathy: FDA rejects, saying EMBOLD was not adequate and well-controlled trial; EMERALD data in broader epileptic encephalopathies 1Q27",
-                        "label": "Praxis oral sodium channel blocker relutrigine for SCN2A/SCN8A epileptic encephalopathy: FDA rejects, saying EMBOLD was not adequate and well-controlled trial; EMERALD data in broader epileptic encephalopathies 1Q27"
+                        "title": "Praxis oral sodium channel modulator relutrigine for SCN2A/SCN8A epilepsy: FDA rejected 12/15/26, saying EMBOLD, which was stopped early for efficacy, wasn&#x27;t adequate and well-controlled; EMERALD data early 2027",
+                        "label": "Praxis oral sodium channel modulator relutrigine for SCN2A/SCN8A epilepsy: FDA rejected 12/15/26, saying EMBOLD, which was stopped early for efficacy, wasn't adequate and well-controlled; EMERALD data early 2027"
                       },
                       {
                         "mkt": 340.0,
@@ -50647,61 +50198,6 @@
                         "type": "story",
                         "title": "Neurelis diazepam nasal spray Valtoco for seizure clusters: Harmony acquires for $585M upfront ($1.1B biobucks); close 1Q27",
                         "label": "Neurelis diazepam nasal spray Valtoco for seizure clusters: Harmony acquires for $585M upfront ($1.1B biobucks); close 1Q27"
-                      },
-                      {
-                        "mkt": 613.0,
-                        "mktLabel": "$613M",
-                        "mstatus": "quant",
-                        "neg": true,
-                        "pos": false,
-                        "company": "Praxis",
-                        "modality": null,
-                        "target": null,
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Filed",
-                        "stageRank": 5,
-                        "newsKind": "regulatory setback",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": false,
-                        "details": [
-                          {
-                            "html": "Market size: 5K US SCN2A/SCN8A DEE × 70% eligible × 50% treated × $350K net = $613M peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Mutations keep neuron sodium channels open too long &gt; neurons overfire &gt; constant seizures &gt; drug blocks excess current and spares normal signaling",
-                            "children": []
-                          },
-                          {
-                            "html": "Ph2 EMBOLD (n=51) previously showed 53% pbo-adj seizure reduction at W16",
-                            "children": [
-                              {
-                                "html": "FDA says Praxis pooled drug data from both arms over 16 wks vs one arm&#x27;s 4-wk pbo period, breaking randomization",
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "html": "FDA may accept ongoing EMERALD trial for resubmission; no safety or mfg issues raised",
-                            "children": []
-                          },
-                          {
-                            "html": "Essential tremor drug ulixacaltamide PDUFA 1/29/27",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Praxis oral sodium channel modulator relutrigine for SCN2A/SCN8A epilepsy: FDA rejected 12/15/26, saying EMBOLD, which was stopped early for efficacy, wasn&#x27;t adequate and well-controlled; EMERALD data early 2027",
-                        "label": "Praxis oral sodium channel modulator relutrigine for SCN2A/SCN8A epilepsy: FDA rejected 12/15/26, saying EMBOLD, which was stopped early for efficacy, wasn't adequate and well-controlled; EMERALD data early 2027"
                       }
                     ]
                   },
@@ -50774,52 +50270,6 @@
                     "label": "Stroke",
                     "children": [
                       {
-                        "mkt": 315.0,
-                        "mktLabel": "$315M",
-                        "mstatus": "quant",
-                        "neg": true,
-                        "pos": false,
-                        "company": "BMS/J&J",
-                        "modality": "Small molecule",
-                        "target": null,
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Approved",
-                        "stageRank": 6,
-                        "newsKind": "negative data",
-                        "efficacy": null,
-                        "bar": "placebo",
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": false,
-                        "details": [
-                          {
-                            "html": "Market size: 700K US ischemic strokes/yr × 60% non-cardioembolic × 15% treated × $5K net = $315M peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Factor XIa grows clots inside vessels but matters little for sealing wounds &gt; blocking it should prevent stroke w/o added bleeding; major bleeding was not higher",
-                            "children": []
-                          },
-                          {
-                            "html": "Bayer factor XIa inhibitor asundexian previously showed 6.2% vs 8.4% pbo ischemic stroke (HR 0.74, OCEANIC-STROKE); FDA approved Nov 2026",
-                            "children": []
-                          },
-                          {
-                            "html": "AF trial uses 100 mg BID vs 25 mg BID here; acute coronary syndrome trial already stopped",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "BMS/J&amp;J oral factor XIa inhibitor milvexian for secondary stroke prevention: Ph3 LIBREXIA-STROKE failure vs pbo on recurrent stroke, both on top of antiplatelets (effect size undisclosed); AF Ph3 data 1Q27",
-                        "label": "BMS/J&J oral factor XIa inhibitor milvexian for secondary stroke prevention: Ph3 LIBREXIA-STROKE failure vs pbo on recurrent stroke, both on top of antiplatelets (effect size undisclosed); AF Ph3 data 1Q27"
-                      },
-                      {
                         "mkt": 480.0,
                         "mktLabel": "$480M",
                         "mstatus": "quant",
@@ -50865,6 +50315,10 @@
                                 "children": []
                               }
                             ]
+                          },
+                          {
+                            "html": "AF trial uses 100 mg BID vs 25 mg BID here; acute coronary syndrome trial already stopped",
+                            "children": []
                           },
                           {
                             "html": "2nd Ph3 failure for milvexian; Eliquis (~30% of BMS revenue) loses patent protection in 2028",
@@ -51120,57 +50574,6 @@
                           },
                           {
                             "html": "71% PASI 100 and 90% PASI 90 at W52 across all maintenance groups (n=59)",
-                            "children": []
-                          },
-                          {
-                            "html": "Ph2b EVERLAST-B previously showed 86% PASI 90 at W16 on high dose",
-                            "children": [
-                              {
-                                "html": "AbbVie IL-23 antibody Skyrizi previously showed 75% vs 5% pbo PASI 90 at W16 (UltIMMa-1)",
-                                "children": []
-                              }
-                            ]
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Oruka half-life-extended IL-23 antibody ORKA-001 for mod/sev PsO: $920M stock offering (upsized from $500M) after Ph2a EVERLAST-A showed 89% of W28 clear-skin responders kept PASI 100 at W52 w no further dose; Ph3 start 1Q27",
-                        "label": "Oruka half-life-extended IL-23 antibody ORKA-001 for mod/sev PsO: $920M stock offering (upsized from $500M) after Ph2a EVERLAST-A showed 89% of W28 clear-skin responders kept PASI 100 at W52 w no further dose; Ph3 start 1Q27"
-                      },
-                      {
-                        "mkt": 2000.0,
-                        "mktLabel": "$2B",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
-                        "company": "Oruka",
-                        "modality": "Monoclonal Ab",
-                        "target": "IL-23",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Approved",
-                        "stageRank": 6,
-                        "newsKind": "approval",
-                        "efficacy": null,
-                        "bar": null,
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": true,
-                        "details": [
-                          {
-                            "html": "Market size: 8M US psoriasis × 20% mod/sev × 5% treated × $25K net = $2B peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "IL-23 keeps skin-attacking Th17 cells alive; ~100-day half-life holds drug above approved IL-23 antibody trough levels through 1 yr, allowing yearly dosing",
-                            "children": []
-                          },
-                          {
-                            "html": "All ORKA-001 pts reached 71% PASI-100 and 90% PASI-90 at W52",
                             "children": [
                               {
                                 "html": "Q6M dosing kept 79% of responders clear, no better than no dosing",
@@ -51182,15 +50585,15 @@
                             "html": "Ph2b EVERLAST-B previously showed 43% / 44% / 61% PASI-100 (low/mid/high dose) vs 0% pbo and 86% (high dose) vs 0% PASI-90 at W16",
                             "children": [
                               {
-                                "html": "AbbVie Q12W IL-23p19 antibody Skyrizi previously showed 75% vs 5% pbo PASI-90 at W16 (UltIMMa-1)",
+                                "html": "AbbVie IL-23 antibody Skyrizi previously showed 75% vs 5% pbo PASI 90 at W16 (UltIMMa-1)",
                                 "children": []
                               }
                             ]
                           }
                         ],
                         "type": "story",
-                        "title": "Oruka half-life-extended IL-23p19 antibody ORKA-001 for mod/sev PsO: Ph2a EVERLAST-A showed 89% of W28 PASI-100 responders kept clear skin at W52 w/o further dosing; Ph3 start 1Q27",
-                        "label": "Oruka half-life-extended IL-23p19 antibody ORKA-001 for mod/sev PsO: Ph2a EVERLAST-A showed 89% of W28 PASI-100 responders kept clear skin at W52 w/o further dosing; Ph3 start 1Q27"
+                        "title": "Oruka half-life-extended IL-23 antibody ORKA-001 for mod/sev PsO: $920M stock offering (upsized from $500M) after Ph2a EVERLAST-A showed 89% of W28 clear-skin responders kept PASI 100 at W52 w no further dose; Ph3 start 1Q27",
+                        "label": "Oruka half-life-extended IL-23 antibody ORKA-001 for mod/sev PsO: $920M stock offering (upsized from $500M) after Ph2a EVERLAST-A showed 89% of W28 clear-skin responders kept PASI 100 at W52 w no further dose; Ph3 start 1Q27"
                       },
                       {
                         "mkt": 225.0,
@@ -51737,7 +51140,7 @@
                         "html": "Fusion devices make neutrons that split low-enriched uranium into isotopes, replacing nuclear reactors as neutron source",
                         "children": [
                           {
-                            "html": "CEO claims 80% lower cost than existing methods",
+                            "html": "Claims 80% lower isotope cost than existing methods; targets ~$3B isotope market by 2030",
                             "children": []
                           }
                         ]
@@ -51745,49 +51148,6 @@
                       {
                         "html": "Chrysalis to supply Mo-99, parent of main isotope used in nuclear imaging scans; Lu-177 (used in Novartis Pluvicto) comes later",
                         "children": []
-                      },
-                      {
-                        "html": "US Energy Department conditionally committed $263M loan",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Shine fusion-made medical isotopes: $310M Series F + credit (Fidelity/Deerfield/Baillie Gifford) to finish Chrysalis plant",
-                    "label": "Shine fusion-made medical isotopes: $310M Series F + credit (Fidelity/Deerfield/Baillie Gifford) to finish Chrysalis plant"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "unquant",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Shine",
-                    "modality": "Radiopharma",
-                    "target": null,
-                    "payload": "Radioisotope (Lu-177/Ac-225)",
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "financing",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Fusion devices generate neutrons that make isotopes w/o nuclear reactor; Mo-99 supplies most diagnostic nuclear scans, and Lu-177 (used in radioligand therapy) comes later",
-                        "children": [
-                          {
-                            "html": "Claims 80% lower isotope cost than existing methods; targets ~$3B isotope market by 2030",
-                            "children": []
-                          }
-                        ]
                       },
                       {
                         "html": "&gt;100 customers today; $263M conditional DOE loan also funds plant",
@@ -51855,9 +51215,9 @@
                     "label": "Pfizer expects patent expirations to cut sales by $5B in 2027 and another $7.5B in 2028 (Pfizer says 2028 is trough year)"
                   },
                   {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "unquant",
+                    "mkt": 3000.0,
+                    "mktLabel": "$3B",
+                    "mstatus": "quant",
                     "neg": false,
                     "pos": true,
                     "company": "Takeda",
@@ -51880,8 +51240,29 @@
                     "interesting": true,
                     "details": [
                       {
-                        "html": "Orzeyful (oral orexin-2 receptor agonist) for narcolepsy type 1: approved in US/Japan/China in Jul-Aug 2026; replaces missing wake signal that causes disease",
+                        "html": "Takeda CEO Julie Kim targets leadership in neuroscience/oncology/immunology by 2032, w ≥6 launches to offset Entyvio biosimilars",
                         "children": []
+                      },
+                      {
+                        "html": "Revenue flat to low-single-digit growth for several years, then mid-to-high single digits; ≥6 launches by 2032",
+                        "children": []
+                      },
+                      {
+                        "html": "Revenue flat at first, then mid-to-high single digits w &gt;30% core operating margin",
+                        "children": []
+                      },
+                      {
+                        "html": "Orzeyful (oral orexin-2 receptor agonist) for narcolepsy type 1: approved in US/Japan/China in Jul-Aug 2026; replaces missing wake signal that causes disease",
+                        "children": [
+                          {
+                            "html": "Market size: 100K US narcolepsy type 1 × 60% eligible × 50% treated × $100K net = $3B peak sales",
+                            "children": []
+                          },
+                          {
+                            "html": "Pts lose brain cells that make orexin (wakefulness signal) &gt; sudden sleep and muscle collapse &gt; pill replaces signal",
+                            "children": []
+                          }
+                        ]
                       },
                       {
                         "html": "Zasocitinib (oral TYK2 inhibitor) for PsO: FDA decision 1Q27; Ph3 previously showed 35% PASI 100 at W16, beating BMS Sotyktu H2H",
@@ -51889,10 +51270,6 @@
                       },
                       {
                         "html": "Mimrylo (hepcidin mimetic) for polycythemia vera: approved in 2026; limits iron supply to bone marrow, curbing RBC overproduction",
-                        "children": []
-                      },
-                      {
-                        "html": "Revenue flat to low-single-digit growth for several years, then mid-to-high single digits; ≥6 launches by 2032",
                         "children": []
                       }
                     ],
@@ -51977,6 +51354,15 @@
                     "interesting": true,
                     "details": [
                       {
+                        "html": "Leqembi (amyloid antibody for early AD) sales forecast ~$900M in fiscal 2026 vs $555M prior yr",
+                        "children": [
+                          {
+                            "html": "$1.7B targeted for fiscal 2027, cut ~50% from original goal on slow US uptake",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
                         "html": "Eisai/Biogen amyloid antibody Leqembi expected to reach $900M sales in FY2026 and &gt;$1B in 2027",
                         "children": [
                           {
@@ -51987,8 +51373,8 @@
                       }
                     ],
                     "type": "story",
-                    "title": "Eisai CEO Haruo Naito steps down 4/1/27 after 23 yrs, succeeded by son Keisuke Naito (COO)",
-                    "label": "Eisai CEO Haruo Naito steps down 4/1/27 after 23 yrs, succeeded by son Keisuke Naito (COO)"
+                    "title": "Eisai COO Keisuke Naito to succeed father Haruo Naito as CEO on 4/1/27 after 23-yr tenure",
+                    "label": "Eisai COO Keisuke Naito to succeed father Haruo Naito as CEO on 4/1/27 after 23-yr tenure"
                   },
                   {
                     "mkt": null,
@@ -52027,100 +51413,6 @@
                     "type": "story",
                     "title": "Bausch + Lomb R&amp;D head and CMO Yehia Hashad departs in restructuring; role won&#x27;t be refilled, and R&amp;D moves into business units",
                     "label": "Bausch + Lomb R&D head and CMO Yehia Hashad departs in restructuring; role won't be refilled, and R&D moves into business units"
-                  },
-                  {
-                    "mkt": 3000.0,
-                    "mktLabel": "$3B",
-                    "mstatus": "quant",
-                    "neg": false,
-                    "pos": true,
-                    "company": "Takeda",
-                    "modality": "Small molecule",
-                    "target": "TYK2",
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Marketed",
-                    "stageRank": 7,
-                    "newsKind": "approval",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Revenue flat at first, then mid-to-high single digits w &gt;30% core operating margin",
-                        "children": []
-                      },
-                      {
-                        "html": "Orexin agonist Orzeyful for narcolepsy type 1",
-                        "children": [
-                          {
-                            "html": "Market size: 100K US narcolepsy type 1 × 60% eligible × 50% treated × $100K net = $3B peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "Pts lose brain cells that make orexin (wakefulness signal) &gt; sudden sleep and muscle collapse &gt; pill replaces signal",
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "html": "Oral TYK2 inhibitor zasocitinib for psoriasis: ≥$3B company peak sales; FDA decision 1Q27",
-                        "children": []
-                      },
-                      {
-                        "html": "Hepcidin mimetic Mimrylo for polycythemia vera: $3B company peak sales; approved Aug 2026",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Takeda CEO Julie Kim targets leadership in neuroscience/oncology/immunology by 2032, w ≥6 launches to offset Entyvio biosimilars",
-                    "label": "Takeda CEO Julie Kim targets leadership in neuroscience/oncology/immunology by 2032, w ≥6 launches to offset Entyvio biosimilars"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "unquant",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Eisai",
-                    "modality": "Monoclonal Ab",
-                    "target": "amyloid",
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Leqembi (amyloid antibody for early AD) sales forecast ~$900M in fiscal 2026 vs $555M prior yr",
-                        "children": [
-                          {
-                            "html": "$1.7B targeted for fiscal 2027, cut ~50% from original goal on slow US uptake",
-                            "children": []
-                          }
-                        ]
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Eisai COO Keisuke Naito to succeed father Haruo Naito as CEO on 4/1/27 after 23-yr tenure",
-                    "label": "Eisai COO Keisuke Naito to succeed father Haruo Naito as CEO on 4/1/27 after 23-yr tenure"
                   },
                   {
                     "mkt": null,
@@ -52458,6 +51750,26 @@
                       {
                         "html": "Keeping only current users through YE27 would cost &gt;$4B; coverage after that is uncertain",
                         "children": []
+                      },
+                      {
+                        "html": "Medicare obesity-drug coverage ends YE27 w no replacement",
+                        "children": []
+                      },
+                      {
+                        "html": "Law bars Medicare from paying for weight-loss drugs; current pilot for Wegovy/Zepbound/Foundayo circumvents this temporarily",
+                        "children": []
+                      },
+                      {
+                        "html": "Part D already covers AIDS wasting drugs despite similar ban on weight-gain drugs",
+                        "children": []
+                      },
+                      {
+                        "html": "Insurers refused to join planned longer program",
+                        "children": []
+                      },
+                      {
+                        "html": "Biden-era version of this fix was estimated at $25B for Medicare and $15B for Medicaid over 10 yrs",
+                        "children": []
                       }
                     ],
                     "type": "story",
@@ -52493,11 +51805,11 @@
                         "html": "Negative for brand drugmakers, mainly biologics",
                         "children": [
                           {
-                            "html": "Every FDA-licensed biosimilar interchangeable w brand, delayed only where rival&#x27;s 1st-interchangeable exclusivity still runs",
+                            "html": "Drops some comparative biosimilar trials and simplifies interchangeability w brand; saves government $603M over 2027-36",
                             "children": []
                           },
                           {
-                            "html": "Eases efficacy-study requirements for new biosimilars",
+                            "html": "Every FDA-licensed biosimilar interchangeable w brand, delayed only where rival&#x27;s 1st-interchangeable exclusivity still runs",
                             "children": []
                           },
                           {
@@ -52507,59 +51819,25 @@
                         ]
                       },
                       {
+                        "html": "Medicaid PBMs move from spread pricing to itemized admin fees; saves $2.3B over 2027-36",
+                        "children": []
+                      },
+                      {
                         "html": "PBMs lose Medicaid spread pricing and face more disclosure; plan sponsors gain fee-audit rights",
+                        "children": []
+                      },
+                      {
+                        "html": "Hospital price-disclosure rules start 2028; expanded health-plan rules 2029",
+                        "children": []
+                      },
+                      {
+                        "html": "Senate also confirmed radiologist Nicole Saphier as surgeon general (50-47) and Chris Klomp as HHS deputy secretary",
                         "children": []
                       }
                     ],
                     "type": "story",
                     "title": "Congress clears $12.5B health package that speeds biosimilar/generic competition and curbs PBMs (House 358-6, Senate voice vote 12/20/26); awaits Trump signature",
                     "label": "Congress clears $12.5B health package that speeds biosimilar/generic competition and curbs PBMs (House 358-6, Senate voice vote 12/20/26); awaits Trump signature"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "unquant",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Medicare",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Law bars Medicare from paying for weight-loss drugs; current pilot for Wegovy/Zepbound/Foundayo circumvents this temporarily",
-                        "children": []
-                      },
-                      {
-                        "html": "Part D already covers AIDS wasting drugs despite similar ban on weight-gain drugs",
-                        "children": []
-                      },
-                      {
-                        "html": "Insurers refused to join planned longer program",
-                        "children": []
-                      },
-                      {
-                        "html": "Biden-era version of this fix was estimated at $25B for Medicare and $15B for Medicaid over 10 yrs",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Medicare obesity-drug coverage ends YE27 w no replacement",
-                    "label": "Medicare obesity-drug coverage ends YE27 w no replacement"
                   },
                   {
                     "mkt": null,
@@ -52697,99 +51975,6 @@
                     "type": "story",
                     "title": "INSULIN Act (S. 4189): Sen. Rand Paul blocks 12/18/26 attempt to pass $35/mo insulin cap for privately insured pts",
                     "label": "INSULIN Act (S. 4189): Sen. Rand Paul blocks 12/18/26 attempt to pass $35/mo insulin cap for privately insured pts"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "na",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Health",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": false,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "Negative for brand biologics: fewer comparative trials needed for biosimilars and easier interchangeable status",
-                        "children": []
-                      },
-                      {
-                        "html": "PBMs lose Medicaid spread pricing; hospital price disclosure starts 2028",
-                        "children": []
-                      },
-                      {
-                        "html": "Senate also confirmed radiologist Nicole Saphier as surgeon general (50-47) and Chris Klomp as HHS deputy secretary",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Health Care Extenders and Improvement Act: Senate clears House-passed package by voice vote 12/20/26, sending biosimilar competition and PBM rules to Trump",
-                    "label": "Health Care Extenders and Improvement Act: Senate clears House-passed package by voice vote 12/20/26, sending biosimilar competition and PBM rules to Trump"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "unquant",
-                    "neg": false,
-                    "pos": false,
-                    "company": "Congress",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Filed",
-                    "stageRank": 5,
-                    "newsKind": "regulatory filing",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "details": [
-                      {
-                        "html": "Negative for brand drugmakers, mainly biologics",
-                        "children": [
-                          {
-                            "html": "Drops some comparative biosimilar trials and simplifies interchangeability w brand; saves government $603M over 2027-36",
-                            "children": []
-                          },
-                          {
-                            "html": "FDA can reject citizen petitions filed mainly to delay a rival",
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "html": "Medicaid PBMs move from spread pricing to itemized admin fees; saves $2.3B over 2027-36",
-                        "children": []
-                      },
-                      {
-                        "html": "Hospital price-disclosure rules start 2028; expanded health-plan rules 2029",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Congress clears year-end health package that speeds biosimilar/generic competition and bans PBM spread pricing in Medicaid: Senate voice vote 12/20/26 after 358-6 House vote; awaited Trump signature as of 12/21/26",
-                    "label": "Congress clears year-end health package that speeds biosimilar/generic competition and bans PBM spread pricing in Medicaid: Senate voice vote 12/20/26 after 358-6 House vote; awaited Trump signature as of 12/21/26"
                   }
                 ]
               },
@@ -52912,7 +52097,15 @@
                         "children": []
                       },
                       {
+                        "html": "Kalshi began listing drug contracts in Jul 2026; Polymarket followed",
+                        "children": []
+                      },
+                      {
                         "html": "Sponsors cite insider trading, patient harm, and lost trust in research; Kalshi says ban would hurt pts",
+                        "children": []
+                      },
+                      {
+                        "html": "Sponsors fear conflicts of interest and pts quitting trials when odds signal failure",
                         "children": []
                       },
                       {
@@ -53013,44 +52206,6 @@
                     "type": "story",
                     "title": "FDA proposed rule cutting clinical-trial paperwork: 1st major rewrite in ~40 yrs; 9 sponsors named for faster IND pilot",
                     "label": "FDA proposed rule cutting clinical-trial paperwork: 1st major rewrite in ~40 yrs; 9 sponsors named for faster IND pilot"
-                  },
-                  {
-                    "mkt": null,
-                    "mktLabel": null,
-                    "mstatus": "na",
-                    "neg": false,
-                    "pos": false,
-                    "company": "No",
-                    "modality": null,
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Platform/other",
-                    "stageRank": 0,
-                    "newsKind": "update",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": false,
-                    "interesting": false,
-                    "details": [
-                      {
-                        "html": "Kalshi began listing drug contracts in Jul 2026; Polymarket followed",
-                        "children": []
-                      },
-                      {
-                        "html": "Sponsors fear conflicts of interest and pts quitting trials when odds signal failure",
-                        "children": []
-                      }
-                    ],
-                    "type": "story",
-                    "title": "No Betting on Patients Act: bipartisan House/Senate bills would ban prediction-market bets on clinical trials and FDA decisions",
-                    "label": "No Betting on Patients Act: bipartisan House/Senate bills would ban prediction-market bets on clinical trials and FDA decisions"
                   }
                 ]
               }
