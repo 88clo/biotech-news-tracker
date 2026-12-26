@@ -132,6 +132,8 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
 .weekcol{width:var(--col-w);flex:0 0 var(--col-w);transition:opacity .3s,filter .3s}
 .weekcol.peek{opacity:.5;filter:saturate(.7)}
+.col-stub{min-height:50vh}
+.lazycol .col-stub{background:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(0,0,0,.02) 38px,rgba(0,0,0,.02) 72px);border-radius:8px;opacity:.5}
 .weekcol.peek .col-body{pointer-events:none}
 .weekcol.peek .col-head{cursor:pointer}
 .col-body{transition:transform .4s cubic-bezier(.22,.61,.36,1)}
@@ -371,15 +373,35 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .vcb-differentiated{color:#5B3BA6;background:#EEE9FA;border-color:#D6C9F2}
 .vcb-opportunity{color:#9A5B00;background:#FBEFD6;border-color:#F0D9A8}
 .m-meta .vcb{margin-left:0}
+/* make lens-tagged stories pop while scrolling: a colored accent stripe + faint wash */
+.story.vc-compelling,.story.vc-differentiated,.story.vc-opportunity{
+  border-left:3px solid transparent;border-radius:0 5px 5px 0;margin-left:-3px;padding-left:6px}
+.story.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.09),transparent 62%)}
+.story.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(91,59,166,.09),transparent 62%)}
+.story.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(154,91,0,.10),transparent 62%)}
+.m-card.vc-compelling,.m-card.vc-differentiated,.m-card.vc-opportunity{border-left-width:4px;border-left-style:solid}
+.m-card.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.07),transparent 55%)}
+.m-card.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(91,59,166,.07),transparent 55%)}
+.m-card.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(154,91,0,.08),transparent 55%)}
+/* the badge itself gets a touch more weight so the eye catches it */
+.vcb{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .vc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:7px 18px;
   border-bottom:1px solid var(--line-soft,#eceef1);background:color-mix(in srgb,var(--paper,#faf9f6) 94%,transparent);
   font-family:var(--mono);font-size:10.5px}
 .vc-legend-lbl{font-weight:700;color:var(--ink,#2a2a2a);letter-spacing:.3px;text-transform:uppercase;font-size:9.5px}
 .vc-legend .vcb{margin-left:0;cursor:default}
 .vc-legend-d{color:var(--ink-faint,#8a8f98);margin-right:5px}
-.vc-fbtn{cursor:pointer;transition:opacity .12s,box-shadow .12s;font-family:var(--mono)}
-.vc-legend.filtering .vc-fbtn:not(.on){opacity:.35}
-.vc-fbtn.on{box-shadow:0 0 0 2px currentColor inset}
+.vc-fbtn{cursor:pointer;font-family:var(--mono);
+  transition:transform .08s cubic-bezier(.34,1.56,.64,1),box-shadow .14s,opacity .14s,background .14s,color .14s;
+  will-change:transform}
+.vc-fbtn:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.vc-fbtn:active{transform:translateY(0) scale(.9);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.vc-legend.filtering .vc-fbtn:not(.on){opacity:.3;filter:saturate(.6)}
+.vc-fbtn.on{transform:translateY(-1px);animation:vcPop .22s cubic-bezier(.34,1.56,.64,1)}
+.vc-fbtn.vcb-compelling.on{background:#1B7A43;color:#fff;border-color:#1B7A43;box-shadow:0 2px 8px rgba(27,122,67,.4)}
+.vc-fbtn.vcb-differentiated.on{background:#6A48C0;color:#fff;border-color:#6A48C0;box-shadow:0 2px 8px rgba(106,72,192,.4)}
+.vc-fbtn.vcb-opportunity.on{background:#C07A1A;color:#fff;border-color:#C07A1A;box-shadow:0 2px 8px rgba(192,122,26,.4)}
+@keyframes vcPop{0%{transform:translateY(-1px) scale(.9)}55%{transform:translateY(-1px) scale(1.08)}100%{transform:translateY(-1px) scale(1)}}
 .vc-clear{cursor:pointer;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.2px;
   color:var(--ink-soft,#5b6270);background:var(--panel,#fff);border:1px solid var(--line,#dfe2e8);
   border-radius:999px;padding:1px 8px;margin-left:2px}
@@ -1042,7 +1064,7 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       if(!passesFilter(node)) return;
       const has=node.details&&node.details.length;
       const sk=keyStory(wid,cat,path+'#'+idx);
-      const s=el('div','story'+(has?' hasdetail':'')+(isOpen('story',sk)?' open':''));
+      const s=el('div','story'+(has?' hasdetail':'')+(isOpen('story',sk)?' open':'')+(node.vcType?' vc-'+node.vcType:''));
       if(node._uid) s.dataset.uid=node._uid;
       const head=el('button','story-head');
       head.appendChild(el('span',null, has?TWCHEV:'<span class="tw" style="opacity:0"></span>'));
@@ -1075,20 +1097,20 @@ function detailList(details){
   return ul;
 }
 
-function renderColumn(week){
-  const col=el('div','weekcol');
+function buildColHead(week){
   const head=el('div','col-head');
   const isLast = WEEKS.indexOf(week)===WEEKS.length-1;
   head.innerHTML='<span class="wlabel"></span>'+(isLast?'<span class="live">latest</span>':'')+'<span class="wcount mono"></span>';
   head.querySelector('.wlabel').textContent=week.meta.label;
   const areas=areaSort(state.cat, week.categories[state.cat]||[]);
   head.querySelector('.wcount').textContent=areas.reduce((a,x)=>a+countShown(x.children),0)+' stories';
-  head.addEventListener('click',()=>{ // clicking a peek focuses it
-    navTo(WEEKS.indexOf(week));
-  });
-  col.appendChild(head);
+  head.addEventListener('click',()=>navTo(WEEKS.indexOf(week)));  // clicking a peek focuses it
+  return head;
+}
+function buildColBody(week){
   const bodyWrap=el('div','col-body');
-  if(!areas.length){ bodyWrap.appendChild(el('div','empty','No '+CAT_LABEL[state.cat].toLowerCase()+' items this week.')); }
+  const areas=areaSort(state.cat, week.categories[state.cat]||[]);
+  if(!areas.length){ bodyWrap.appendChild(el('div','empty','No '+CAT_LABEL[state.cat].toLowerCase()+' items this week.')); return bodyWrap; }
   areas.forEach(area=>{
     const ak=keyArea(state.cat,area.area);
     const wrap=el('div','area'+(isOpen('area',ak)?' open':''));
@@ -1105,9 +1127,37 @@ function renderColumn(week){
     if(anyFilter() && !ab.querySelector('.story')) return;   // hide empty areas when filtering
     bodyWrap.appendChild(wrap);
   });
-  col.appendChild(bodyWrap);
+  return bodyWrap;
+}
+function renderColumn(week){
+  const col=el('div','weekcol');
+  col._week=week;
+  col.appendChild(buildColHead(week));
+  col.appendChild(buildColBody(week));
   return col;
 }
+// Lazy columns: a header (cheap) + a stub body, hydrated on demand. This keeps the
+// initial render ~constant regardless of how many weeks exist, since the carousel
+// positions columns by index*width math and never measures their contents.
+const COL_WINDOW=2;   // how many columns on each side of focus to build up front
+function colPlaceholder(week){
+  const col=el('div','weekcol lazycol');
+  col._week=week; col._lazy=true;
+  col.appendChild(buildColHead(week));
+  const body=el('div','col-body'); body.appendChild(el('div','col-stub'));
+  col.appendChild(body);
+  return col;
+}
+function hydrateColumn(col){
+  if(!col || !col._lazy) return;
+  col.replaceChild(buildColBody(col._week), col.querySelector('.col-body'));
+  col._lazy=false; col.classList.remove('lazycol');
+}
+function hydrateNear(){
+  const cols=[...document.querySelectorAll('#track .weekcol')];
+  cols.forEach((c,i)=>{ if(c._lazy && Math.abs(i-state.focus)<=COL_WINDOW) hydrateColumn(c); });
+}
+function hydrateAll(){ document.querySelectorAll('#track .weekcol').forEach(hydrateColumn); }
 
 /* ---------- persistent overview / index column (always past the latest week) ---------- */
 // A compact, cross-week synthesis line for one indication: the frontier leader,
@@ -1843,7 +1893,13 @@ function renderCarousel(){
   const track=document.getElementById('track');
   track.className='track'; track.style.transform='';   // reset from signals grid
   track.innerHTML='';
-  WEEKS.forEach(w=>track.appendChild(renderColumn(w)));
+  // Build only the columns near the focus up front; the rest start as lightweight
+  // placeholders and hydrate when navigated to (or all at once when a pin is active,
+  // since following one indication needs every week built).
+  WEEKS.forEach((w,i)=>{
+    const near = state.pin || Math.abs(i-state.focus)<=COL_WINDOW;
+    track.appendChild(near ? renderColumn(w) : colPlaceholder(w));
+  });
   track.appendChild(renderOverview());  // persistent index past the latest week (all views)
   renderTimeline();   // refresh tab tallies (they reflect the ≥$750M filter)
   updateTglButtons();
@@ -1881,6 +1937,7 @@ function updateTglButtons(){
 /* ---------- follow one indication across weeks ---------- */
 function setPin(area,disease){
   state.pin={area,disease};
+  hydrateAll();   // following an indication across weeks needs every column built
   highlightPinned(); showPinNote();
   requestAnimationFrame(()=>alignPinned(true));
 }
@@ -1947,7 +2004,7 @@ function navTo(i){
   if(state.cat==='signals')return;      // signals view has no week carousel
   const nCols=document.getElementById('track').children.length;  // weeks + overview (disease view)
   if(i<0||i>=nCols||i===state.focus)return;
-  state.focus=i; layout(); syncTimelineFocus();
+  state.focus=i; hydrateNear(); layout(); syncTimelineFocus();
   // No re-align here: alignPinned already shifted every week (not just the
   // visible ones) onto the same row, so switching weeks needs no vertical move.
 }
@@ -3007,7 +3064,7 @@ function coNegTitle(node){
 // headlines; details live in the source notes / desktop deep-dive).
 function mStoryCard(r, rank, hi){
   const n=r.node;
-  const card=el('div','m-card'+(n.neg?' neg':''));
+  const card=el('div','m-card'+(n.neg?' neg':'')+(n.vcType?' vc-'+n.vcType:''));
   if(n._uid) card.dataset.uid=n._uid;
   const head=el('div','m-card-head');
   if(rank!=null) head.appendChild(el('span','m-rank',String(rank)));
