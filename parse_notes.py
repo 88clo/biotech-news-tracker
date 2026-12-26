@@ -1336,7 +1336,9 @@ _COMMERCIAL_HL_RX = re.compile(r'(?i:'
 # A diagnostic / test / assay story -- not a drug, so it gets no VC drug tag.
 _DIAGNOSTIC_RX = re.compile(r'(?i:'
     r'companion\s+dx|\bCDx\b|\bassay\b|diagnostic\s+test|liquid\s+biopsy|\bcfDNA\b|'
-    r'methylation\s+blood\s+test|screening\s+blood\s+test|\bMCED\b|\bDNA\s+test\b'
+    r'methylation\s+blood\s+test|screening\s+blood\s+test|\bMCED\b|\b(?:DNA|RNA|blood)\s+test\b|'
+    r'\b(?:non-?coding\s+)?RNA\s+(?:blood\s+)?test|biomarker\s+(?:discovery|test|panel)|'
+    r'detection\s+test|screening\s+assay|\bIVD\b'
     r')')
 
 # Differentiation: a distinctive mechanism/format/route, even without clear data.

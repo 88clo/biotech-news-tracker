@@ -371,6 +371,13 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .vcb-differentiated{color:#5B3BA6;background:#EEE9FA;border-color:#D6C9F2}
 .vcb-opportunity{color:#9A5B00;background:#FBEFD6;border-color:#F0D9A8}
 .m-meta .vcb{margin-left:0}
+.vc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:7px 18px;
+  border-bottom:1px solid var(--line-soft,#eceef1);background:color-mix(in srgb,var(--paper,#faf9f6) 94%,transparent);
+  font-family:var(--mono);font-size:10.5px}
+.vc-legend-lbl{font-weight:700;color:var(--ink,#2a2a2a);letter-spacing:.3px;text-transform:uppercase;font-size:9.5px}
+.vc-legend .vcb{margin-left:0;cursor:default}
+.vc-legend-d{color:var(--ink-faint,#8a8f98);margin-right:5px}
+@media (max-width:760px){.vc-legend{padding:7px 14px;font-size:9.5px;gap:4px 7px}}
 /* estimated (model) figures: same shape, hollow + dashed so they read as estimates */
 .mktcap.est{background:transparent;border-style:dashed;box-shadow:none;cursor:help}
 .mktcap.est.big{color:#0f7d43;border-color:#12924e}
@@ -779,6 +786,12 @@ body.has-panel .footer{padding-right:var(--panel-w)}
     <button class="ctrl-btn tgl" id="tglInd" data-level="grp">Indications</button>
     <button class="ctrl-btn tgl" id="tglDetails" data-level="story">Details</button>
   </div>
+</div>
+<div class="vc-legend" id="vcLegend">
+  <span class="vc-legend-lbl">Investor lens</span>
+  <span class="vcb vcb-compelling">&#9733; Compelling</span><span class="vc-legend-d">clearly strong, de-risked data</span>
+  <span class="vcb vcb-differentiated">&#9670; Differentiated</span><span class="vc-legend-d">novel / distinctive approach</span>
+  <span class="vcb vcb-opportunity">&#9678; Build-better</span><span class="vc-legend-d">blockbuster market, mediocre drug</span>
 </div>
 
 <main>
