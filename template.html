@@ -364,6 +364,13 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
   box-shadow:0 1px 1px rgba(16,90,50,.18)}
 .mktcap.small{color:#5b6270;background:#eceef1;border-color:#dfe2e8;box-shadow:none;font-weight:600}
 .mktcap.nosize{color:#8a5a12;background:#f8edd6;border-color:#ecd9b0;box-shadow:none;font-weight:600}
+.vcb{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-family:var(--mono);
+  font-size:9.5px;font-weight:700;letter-spacing:.2px;padding:1px 6px;border-radius:999px;
+  white-space:nowrap;vertical-align:1px;border:1px solid transparent;cursor:help}
+.vcb-compelling{color:#1B7A43;background:#E6F4EA;border-color:#B7E0C4}
+.vcb-differentiated{color:#5B3BA6;background:#EEE9FA;border-color:#D6C9F2}
+.vcb-opportunity{color:#9A5B00;background:#FBEFD6;border-color:#F0D9A8}
+.m-meta .vcb{margin-left:0}
 /* estimated (model) figures: same shape, hollow + dashed so they read as estimates */
 .mktcap.est{background:transparent;border-style:dashed;box-shadow:none;cursor:help}
 .mktcap.est.big{color:#0f7d43;border-color:#12924e}
@@ -879,7 +886,7 @@ const OVERVIEW_TREE=overviewTree('disease');   // back-compat alias (disease)
 
 const BIG_MKT=750; // $millions; a drug at/above this peak-sales figure is "interesting"
 const LEVEL_DEFAULT={area:true, sub:true, grp:true, story:false}; // areas/subgroups/indications open, details closed
-const state={cat:'disease', focus:Math.min(1,WEEKS.length-1), search:'',
+const state={cat:'disease', focus:Math.max(0,WEEKS.length-1), search:'',
   levelOpen:Object.assign({},LEVEL_DEFAULT), flip:new Set(), pin:null, panel:null, bigOnly:false};
 function passesFilter(n){ return !state.bigOnly || (n.mkt!=null && n.mkt>=BIG_MKT); }
 function isOpen(level,key){ return state.levelOpen[level] !== state.flip.has(key); }
@@ -919,6 +926,19 @@ function appendMkt(el_, node){
   } else if(node.mstatus==='unquant'){
     const c=el('span','mktcap nosize','◇ no size'); el_.appendChild(c);
   }
+}
+// VC "learn from the news" badges: the three story types a VC scanning for
+// financing opportunities cares about.
+const VC_BADGE={
+  compelling:{t:'Compelling', g:'\u2605'},        // ★ clearly strong, de-risked data
+  differentiated:{t:'Differentiated', g:'\u25C6'},// ◆ a novel / distinctive approach
+  opportunity:{t:'Build-better', g:'\u25CE'}       // ◎ blockbuster market, mediocre drug
+};
+function appendVcBadge(el_, node){
+  const v=node.vcType; if(!v||!VC_BADGE[v])return;
+  const b=el('span','vcb vcb-'+v, VC_BADGE[v].g+' '+VC_BADGE[v].t);
+  if(node.vcWhy) b.title=node.vcWhy;
+  el_.appendChild(b);
 }
 const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 const TWCHEV='<svg class="tw" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1002,6 +1022,7 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       const t=el('div','story-title'+(node.neg?' neg':''));
       t.innerHTML=coNegTitle(node);
       appendMkt(t, node);
+      appendVcBadge(t, node);
       body.appendChild(t);
       head.appendChild(body);
       head.addEventListener('click',()=>{ if(has)flipLevel('story',sk,s);
@@ -2956,6 +2977,7 @@ function mStoryCard(r, rank, hi){
   meta.appendChild(el('span','m-crumb',escapeHtml(mIndKey(r))));
   if(n.stage) meta.appendChild(el('span','m-stage',escapeHtml(n.stage)));
   const k=MKIND[n.newsKind]; if(k) meta.appendChild(el('span','m-kind '+k[1],k[0]));
+  appendVcBadge(meta, n);
   body.appendChild(meta);
   head.appendChild(body);
   card.appendChild(head);

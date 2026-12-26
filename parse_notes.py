@@ -1302,6 +1302,96 @@ def extract_bar(blob):
         return 'placebo'
     return None
 
+# ---- VC "learn from the news" classification --------------------------------
+# Three story types a VC scanning for financing opportunities cares about:
+#  compelling    - clearly strong, de-risked data (what winning looks like)
+#  differentiated- a novel / distinctive approach, even if the data isn't clear yet
+#  opportunity   - a big-market drug with a mediocre profile => room to build better
+VC_BLOCKBUSTER_MUSD = 1000   # "blockbuster-sized" market for the build-better signal
+
+# Standout efficacy: the signals of a genuinely strong readout (not just "positive").
+_STANDOUT_EFFICACY_RX = re.compile(r'(?i:'
+    r'practice-?changing|unprecedented|best-?in-?class|'
+    r'superior(?:ity)?\s+(?:to|vs|over|than)|'
+    r'beat\s+(?:standard|SoC|active|the\s+comparator|\w+(?:mab|nib|tinib|ciclib|parib|lisib|tide|gene|cel|vec))\b|'
+    r'met\s+all\s+(?:primary|co-?primary|key|the)|'
+    r'doubl\w+\s+(?:the\s+)?(?:PFS|OS|ORR|response|survival|remission)|'
+    r'\bHR\s*(?:of\s*)?0\.[0-4]\d?\b|'                               # hazard ratio <=0.49 => large effect
+    r'(?:ORR|CR|CRR|response\s+rate|remission)\s*(?:of\s*)?(?:[7-9]\d|100)\s?%|'   # >=70%
+    r'complete\s+response\s+(?:rate\s+)?(?:of\s+)?(?:[4-9]\d|100)\s?%|'
+    r'(?:deep|durable)\s+(?:and\s+durable\s+)?respons|'
+    r'\d{2,}\s?%\s+(?:reduction|lower|slowing)\s+(?:in\s+)?(?:risk|death|mortality|progression|events?)'
+    r')')
+
+# Commercial / financing headline: a story about money, not clinical merit. These
+# must not be tagged "compelling" even if a detail bullet mentions efficacy.
+_COMMERCIAL_HL_RX = re.compile(r'(?i:'
+    r'\bIPO\b|Series\s+[A-E]\b|raises?\s+\$|\$\d[\d.]*[MB]?\s+(?:raise|round|financing|Series|IPO)|'
+    r'sells?\s+royalty|royalty\s+(?:sale|deal|monetiz)|sales?\s+of\s+\$|net\s+sales|'
+    r'beat\s+(?:consensus|cons\b|the\s+Street|Street\b|estimates?)|guidance|'
+    r'licen[sc]ed?\s+for\s+\$|\bupfront\b|biobucks|acquir|\bM&A\b|priced?\s+(?:its|at)\b|option\s+to\s+acquire|'
+    r'begins?\s+sal|launch(?:es|ed|ing)?\b|commercial\s+launch|telehealth|stock\s+offering'
+    r')')
+
+# A diagnostic / test / assay story -- not a drug, so it gets no VC drug tag.
+_DIAGNOSTIC_RX = re.compile(r'(?i:'
+    r'companion\s+dx|\bCDx\b|\bassay\b|diagnostic\s+test|liquid\s+biopsy|\bcfDNA\b|'
+    r'methylation\s+blood\s+test|screening\s+blood\s+test|\bMCED\b|\bDNA\s+test\b'
+    r')')
+
+# Differentiation: a distinctive mechanism/format/route, even without clear data.
+_DIFFERENTIATED_RX = re.compile(r'(?i:'
+    r'first-?in-?class|first-?in-?human|new\s+class\b|'
+    r'novel\s+(?:mechanism|target|class|modality|approach|pathway|scaffold|route)|'
+    r'only\s+(?:oral|once-|approved|known|non-|intrathecal|subcutaneous)|'
+    r'oral\s+(?:GLP-?1|peptide|PCSK9|amylin|insulin|antibody|version|small-?molecule)|'
+    r'(?:trispecific|multispecific|tetravalent|tetraspecific)\b|'
+    r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|'
+    r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
+    r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?targeted\s+(?:siRNA|delivery)|'
+    r'differentiat\w+|distinct\s+mechanism|unlike\s+(?:current|existing|approved|other|the)'
+    r')')
+
+_VC_LIM_LABEL = {'safety':'safety', 'convenience':'convenience', 'durability':'durability',
+                 'incomplete':'modest efficacy', 'tolerability':'tolerability',
+                 'narrow':'narrow label', 'resistance':'resistance'}
+
+# A dying/retreating program or company: not a financing opportunity to highlight.
+_DEAD_RX = re.compile(r'(?i:'
+    r'discontinu|terminat|\bhalts?\b|\bhalted\b|shut\s*down|shutdown|wind(?:ing)?[- ]down|'
+    r'chapter\s*11|bankrupt|cut[s]?\s+~?\d+%?\s*(?:of\s+)?(?:staff|workforce|headcount)|'
+    r'lay(?:s|ing)?\s*off|lays?\s+off|dropped\s+(?:the\s+)?(?:program|entirely|asset)|'
+    r'return(?:s|ed)?\s+(?:the\s+)?rights|deprioriti'
+    r')')
+
+def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
+    """Return (vcType, vcWhy) or (None, '').
+    hl = headline text only; blob = headline + details. 'compelling' and
+    'differentiated' are judged on the headline (the news itself), so a financing
+    or sales story isn't tagged for efficacy buried in a mechanism bullet. Dying
+    programs and non-drug (corporate) stories get no tag."""
+    lims = lims or []
+    if _DEAD_RX.search(blob) or _DIAGNOSTIC_RX.search(hl):
+        return None, ''
+    commercial = bool(_COMMERCIAL_HL_RX.search(hl))
+    std = bool(_STANDOUT_EFFICACY_RX.search(hl))
+    # compelling: a clinical win -- beat an active comparator, a standout headline,
+    # or a positive readout with a concrete extracted efficacy benchmark.
+    if is_drug and (not neg) and not commercial and (std or (bar == 'active') or (pos and eff)):
+        if bar == 'active':
+            why = 'Beat an active comparator'
+        elif std:
+            why = 'Standout efficacy readout'
+        else:
+            why = 'Positive data with a concrete efficacy readout'
+        return 'compelling', why
+    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
+        flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
+        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
+    if is_drug and _DIFFERENTIATED_RX.search(hl):
+        return 'differentiated', 'Differentiated approach'
+    return None, ''
+
 # Nature of the news (for the "concepts rising vs failing" summaries).
 def news_kind(blob, neg, pos, stage_rank):
     b = blob
@@ -1708,19 +1798,25 @@ def parse_week(path, meta):
         # that simply has no peak-sales number yet.
         interesting = (mk is not None and mk >= INTERESTING_MUSD) or \
                       (mk is None and asset)
+        lims = extract_limitations(blob)
+        bar = extract_bar(blob)
+        eff = extract_efficacy(blob)
+        _is_drug = asset or bool(modality) or bool(extract_target(blob))
+        vc_type, vc_why = classify_vc(node['full_text'], blob, neg, mk, bar, lims, positive, _is_drug, eff)
         return {
             'mkt': mk, 'mktLabel': mklabel, 'mstatus': mstatus,
             'neg': neg, 'pos': positive,
             'company': extract_company(node['full_text']),
             'modality': modality, 'target': extract_target(blob),
             'payload': extract_payload(blob), 'cellType': extract_cell_type(blob),
-            'limitations': extract_limitations(blob),
+            'limitations': lims,
             'stage': stage, 'stageRank': stage_rank,
             'newsKind': news_kind(blob, neg, positive, stage_rank),
-            'efficacy': extract_efficacy(blob),
-            'bar': extract_bar(blob),
+            'efficacy': eff,
+            'bar': bar,
             'seg': extract_segments(blob),
             'asset': asset, 'interesting': interesting,
+            'vcType': vc_type, 'vcWhy': vc_why,
             'details': _market_first([to_detail(k) for k in node['kids']]),
         }
 
