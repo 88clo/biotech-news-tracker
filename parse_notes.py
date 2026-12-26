@@ -1160,6 +1160,7 @@ _LIMITATION = [
     ('resistance',   r'(?i:acquired resistance|resistance mutation|\bresistan|relaps\w+|refractory|progress\w+ on|treatment escape|bypass)'),
     ('durability',   r'(?i:durabilit|short-?lived|loss of response|response wanes?|not durable|rebound|lack of durability)'),
     ('incomplete',   r'(?i:incomplete (?:response|engagement|target)|partial (?:response|engagement)|ceiling|leaves? .{0,20}on the table|suboptimal|under-?dosing|insufficient (?:engagement|inhibition)|shallow response)'),
+    ('selectivity',  r'(?i:off-?target|lack\w*\s+selectivity|non-?selective|poor\s+selectivity|limited\s+selectivity|selectivity\s+(?:issue|problem|window|liability)|narrow\s+therapeutic\s+(?:window|index)|on-?target[,/ ]+off-?tumou?r|pan-[A-Za-z]{2,}\s+inhibit)'),
     ('convenience',  r'(?i:\bIV\b|intravenous|weekly dosing|frequent dosing|infusion burden|injection burden|every (?:two|three|2|3) weeks)'),
     ('manufacturing',r'(?i:manufactur|vein-?to-?vein|supply constrain|cost of goods|\bCOGS\b|scalab)'),
     ('narrow',       r'(?i:narrow label|only in|limited to|subset of patients|biomarker-?restricted|fails in|no benefit in)'),
@@ -1354,9 +1355,12 @@ _DIFFERENTIATED_RX = re.compile(r'(?i:'
     r'differentiat\w+|distinct\s+mechanism|unlike\s+(?:current|existing|approved|other|the)'
     r')')
 
-_VC_LIM_LABEL = {'safety':'safety', 'convenience':'convenience', 'durability':'durability',
-                 'incomplete':'modest efficacy', 'tolerability':'tolerability',
+_VC_LIM_LABEL = {'safety':'safety', 'selectivity':'selectivity', 'convenience':'convenience',
+                 'durability':'durability', 'incomplete':'modest efficacy', 'tolerability':'tolerability',
                  'narrow':'narrow label', 'resistance':'resistance'}
+# Flaws a better molecule can engineer out -- the "build a cleaner version" opening.
+# (Efficacy ceilings / narrow labels / manufacturing are excluded: not a clean fast-follow.)
+_SOLVABLE_FLAWS = ('safety', 'selectivity', 'tolerability', 'convenience', 'durability', 'resistance')
 
 # A dying/retreating program or company: not a financing opportunity to highlight.
 _DEAD_RX = re.compile(r'(?i:'
@@ -1377,9 +1381,24 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
         return None, ''
     commercial = bool(_COMMERCIAL_HL_RX.search(hl))
     std = bool(_STANDOUT_EFFICACY_RX.search(hl))
-    # compelling: a clinical win -- beat an active comparator, a standout headline,
-    # or a positive readout with a concrete extracted efficacy benchmark.
-    if is_drug and (not neg) and not commercial and (std or (bar == 'active') or (pos and eff)):
+    # a clinical win: beat an active comparator, a standout headline, or a positive
+    # readout with a concrete extracted efficacy benchmark.
+    breakthrough = is_drug and (not neg) and not commercial and (std or (bar == 'active') or (pos and eff))
+    solvable = [l for l in lims if l in _SOLVABLE_FLAWS]
+    # Build-better = a clear opening to build a better drug. Two ways in:
+    #  (a) a blockbuster-sized market where the incumbent/leader has any gap, or
+    #  (b) breakthrough efficacy with ONE solvable flaw (safety/selectivity/
+    #      tolerability/convenience/durability/resistance) -- validated mechanism,
+    #      so a cleaner molecule wins.
+    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
+        flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
+        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
+    if breakthrough and solvable:
+        flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
+        return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
+                               ' issue \u2014 room to build a cleaner drug')
+    # compelling: breakthrough efficacy and no solvable flaw to build around.
+    if breakthrough:
         if bar == 'active':
             why = 'Beat an active comparator'
         elif std:
@@ -1387,9 +1406,6 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
         else:
             why = 'Positive data with a concrete efficacy readout'
         return 'compelling', why
-    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
-        flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
-        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
     if is_drug and _DIFFERENTIATED_RX.search(hl):
         return 'differentiated', 'Differentiated approach'
     return None, ''

@@ -377,7 +377,16 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .vc-legend-lbl{font-weight:700;color:var(--ink,#2a2a2a);letter-spacing:.3px;text-transform:uppercase;font-size:9.5px}
 .vc-legend .vcb{margin-left:0;cursor:default}
 .vc-legend-d{color:var(--ink-faint,#8a8f98);margin-right:5px}
-@media (max-width:760px){.vc-legend{padding:7px 14px;font-size:9.5px;gap:4px 7px}}
+.vc-fbtn{cursor:pointer;transition:opacity .12s,box-shadow .12s;font-family:var(--mono)}
+.vc-legend.filtering .vc-fbtn:not(.on){opacity:.35}
+.vc-fbtn.on{box-shadow:0 0 0 2px currentColor inset}
+.vc-clear{cursor:pointer;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.2px;
+  color:var(--ink-soft,#5b6270);background:var(--panel,#fff);border:1px solid var(--line,#dfe2e8);
+  border-radius:999px;padding:1px 8px;margin-left:2px}
+.vc-clear:hover{background:var(--line-soft,#f0f0f0)}
+.vc-legend-hint{color:var(--ink-faint,#9aa0a8);font-size:9px;font-style:italic;margin-left:auto}
+.vc-legend.filtering .vc-legend-hint{display:none}
+@media (max-width:760px){.vc-legend{padding:7px 14px;font-size:9.5px;gap:4px 7px}.vc-legend-hint{display:none}}
 /* estimated (model) figures: same shape, hollow + dashed so they read as estimates */
 .mktcap.est{background:transparent;border-style:dashed;box-shadow:none;cursor:help}
 .mktcap.est.big{color:#0f7d43;border-color:#12924e}
@@ -789,9 +798,11 @@ body.has-panel .footer{padding-right:var(--panel-w)}
 </div>
 <div class="vc-legend" id="vcLegend">
   <span class="vc-legend-lbl">Investor lens</span>
-  <span class="vcb vcb-compelling">&#9733; Compelling</span><span class="vc-legend-d">clearly strong, de-risked data</span>
-  <span class="vcb vcb-differentiated">&#9670; Differentiated</span><span class="vc-legend-d">novel / distinctive approach</span>
-  <span class="vcb vcb-opportunity">&#9678; Build-better</span><span class="vc-legend-d">blockbuster market, mediocre drug</span>
+  <button class="vcb vcb-compelling vc-fbtn" data-vc="compelling" title="Filter to Compelling">&#9733; Compelling</button><span class="vc-legend-d">strong, de-risked data</span>
+  <button class="vcb vcb-differentiated vc-fbtn" data-vc="differentiated" title="Filter to Differentiated">&#9670; Differentiated</button><span class="vc-legend-d">novel / distinctive approach</span>
+  <button class="vcb vcb-opportunity vc-fbtn" data-vc="opportunity" title="Filter to Build-better">&#9678; Build-better</button><span class="vc-legend-d">blockbuster or breakthrough with a fixable gap</span>
+  <button class="vc-clear" id="vcClear" hidden>Clear &#10005;</button>
+  <span class="vc-legend-hint" id="vcHint">tap a badge to filter</span>
 </div>
 
 <main>
@@ -900,8 +911,12 @@ const OVERVIEW_TREE=overviewTree('disease');   // back-compat alias (disease)
 const BIG_MKT=750; // $millions; a drug at/above this peak-sales figure is "interesting"
 const LEVEL_DEFAULT={area:true, sub:true, grp:true, story:false}; // areas/subgroups/indications open, details closed
 const state={cat:'disease', focus:Math.max(0,WEEKS.length-1), search:'',
-  levelOpen:Object.assign({},LEVEL_DEFAULT), flip:new Set(), pin:null, panel:null, bigOnly:false};
-function passesFilter(n){ return !state.bigOnly || (n.mkt!=null && n.mkt>=BIG_MKT); }
+  levelOpen:Object.assign({},LEVEL_DEFAULT), flip:new Set(), pin:null, panel:null, bigOnly:false, vcFilter:new Set()};
+function passesFilter(n){
+  return (!state.bigOnly || (n.mkt!=null && n.mkt>=BIG_MKT))
+      && (state.vcFilter.size===0 || state.vcFilter.has(n.vcType));
+}
+function anyFilter(){ return state.bigOnly || state.vcFilter.size>0; }
 function isOpen(level,key){ return state.levelOpen[level] !== state.flip.has(key); }
 function levelPrefix(level){ return (level==='area'?'a':level==='sub'?'b':level==='grp'?'g':'s')+'|'; }
 
@@ -1000,7 +1015,7 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       const kids=cat==='disease'?sortDiseaseGroups(areaName,node.children):node.children;
       sb.appendChild(renderNodes(kids,cat,wid,path,areaName,curDisease));
       sgEl.appendChild(sb);
-      if(state.bigOnly && !sb.querySelector('.story')) return;
+      if(anyFilter() && !sb.querySelector('.story')) return;
       frag.appendChild(sgEl);
       return;
     }
@@ -1021,7 +1036,7 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       body.appendChild(renderNodes(node.children,cat,wid,path,areaName,node.label));
       g.appendChild(body);
       // with the ≥$750M filter on, hide indications that have no qualifying story
-      if(state.bigOnly && !body.querySelector('.story')) return;
+      if(anyFilter() && !body.querySelector('.story')) return;
       frag.appendChild(g);
     }else{
       if(!passesFilter(node)) return;
@@ -1087,7 +1102,7 @@ function renderColumn(week){
     const kids=state.cat==='disease'?sortDiseaseGroups(area.area,area.children):area.children;
     ab.appendChild(renderNodes(kids,state.cat,week.meta.id,area.area,area.area,null));
     wrap.appendChild(ab);
-    if(state.bigOnly && !ab.querySelector('.story')) return;   // hide empty areas when filtering
+    if(anyFilter() && !ab.querySelector('.story')) return;   // hide empty areas when filtering
     bodyWrap.appendChild(wrap);
   });
   col.appendChild(bodyWrap);
@@ -1400,10 +1415,11 @@ function detMigration(rows){
 // OPPORTUNITY (beachhead): a clinically VALIDATED target with a fixable flaw —
 // the de-risked place a developer builds a better drug. Each limitation maps to
 // the engineering opening it implies.
-const LIM_LABEL={safety:'safety',tolerability:'tolerability',resistance:'resistance',durability:'durability',incomplete:'incomplete target engagement',convenience:'dosing burden',manufacturing:'manufacturing',narrow:'a narrow label'};
+const LIM_LABEL={safety:'safety',selectivity:'selectivity',tolerability:'tolerability',resistance:'resistance',durability:'durability',incomplete:'incomplete target engagement',convenience:'dosing burden',manufacturing:'manufacturing',narrow:'a narrow label'};
 const LIM_FIX={
   resistance:'a resistance-proof design — a next-generation inhibitor, a degrader that removes the protein rather than blocking it, or an alternate node in the pathway',
   safety:'a cleaner molecule — more selective, a different modality, or a wider therapeutic index that engineers the toxicity out',
+  selectivity:'a more selective molecule — isoform- or target-selective design that keeps the efficacy while removing the off-target liability',
   tolerability:'a better-tolerated version — lower off-target burden or a modality that avoids the dose-limiting side effect',
   durability:'a more durable approach — deeper responses, maintenance dosing, or a resistance-proof design',
   incomplete:'more complete target engagement — a degrader vs inhibitor, higher potency, or a rational combination to capture the efficacy left on the table',
@@ -1411,7 +1427,7 @@ const LIM_FIX={
   manufacturing:'an off-the-shelf or in-vivo format (allogeneic, simpler COGS) that removes the manufacturing bottleneck',
   narrow:'a design that reaches beyond the current label — resistance mutations, CNS disease, or earlier lines',
 };
-const LIM_PRIORITY=['resistance','safety','incomplete','durability','tolerability','manufacturing','convenience','narrow'];
+const LIM_PRIORITY=['resistance','safety','selectivity','incomplete','durability','tolerability','manufacturing','convenience','narrow'];
 function targetOpportunity(key, sub){
   const wins=sub.filter(r=>assetWin(r.node)&&!r.node.neg).length;
   const approvals=sub.filter(r=>(r.node.stageRank||0)>=6||r.node.newsKind==='approval').length;
@@ -2046,7 +2062,7 @@ function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 function renderSearch(q){
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
   if(!INDEX)INDEX=flatten();
-  const hits=INDEX.filter(r=>terms.every(t=>r.text.includes(t)) && passesFilter(r));
+  const hits=INDEX.filter(r=>terms.every(t=>r.text.includes(t)) && passesFilter(r.node));
   document.getElementById('stage').style.display='none';
   document.getElementById('controls').style.display='none';
   document.body.classList.remove('has-panel');   // panel hidden while searching (state kept)
@@ -2684,6 +2700,24 @@ document.getElementById('fltBig').addEventListener('click',()=>{
   document.getElementById('fltBig').classList.toggle('on',state.bigOnly);
   if(state.search) renderSearch(state.search); else renderCarousel();
 });
+// Investor-lens filter: click legend badges to show only those story types.
+function applyVcFilter(){
+  const leg=document.getElementById('vcLegend'); if(!leg)return;
+  leg.classList.toggle('filtering', state.vcFilter.size>0);
+  leg.querySelectorAll('.vc-fbtn').forEach(b=>b.classList.toggle('on', state.vcFilter.has(b.dataset.vc)));
+  const clr=document.getElementById('vcClear'); if(clr) clr.hidden = state.vcFilter.size===0;
+  if(state.search) renderSearch(state.search);
+  else if(isMobile()) renderMobile();
+  else renderCarousel();
+}
+document.querySelectorAll('#vcLegend .vc-fbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const v=b.dataset.vc;
+    if(state.vcFilter.has(v)) state.vcFilter.delete(v); else state.vcFilter.add(v);
+    applyVcFilter();
+  });
+});
+(function(){const c=document.getElementById('vcClear'); if(c) c.addEventListener('click',()=>{ state.vcFilter.clear(); applyVcFilter(); });})();
 document.getElementById('pinClear').addEventListener('click',clearPin);
 window.addEventListener('keydown',e=>{
   if(document.activeElement===document.getElementById('search'))return;
@@ -3019,7 +3053,7 @@ function renderMobile(){
 function buildWeekPanel(week, cls){
   const p=el('div','m-weekpanel'+(cls?' '+cls:''));
   if(!week) return p;
-  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
+  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node) && passesFilter(r.node));
   const hd=el('div','m-weekhead');
   hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">top 10 of '+rows.length+'</span>';
   p.appendChild(hd);
@@ -3034,7 +3068,7 @@ function buildWeekPanel(week, cls){
 function buildAllPanel(week, cls){
   const p=el('div','m-weekpanel'+(cls?' '+cls:''));
   if(!week) return p;
-  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node));
+  const rows=mDiseaseRows().filter(r=>r.week===week && isSubstantive(r.node) && passesFilter(r.node));
   const hd=el('div','m-weekhead');
   hd.innerHTML='<span class="wh-title">'+escapeHtml(week.meta.label)+'</span><span class="wh-sub">all '+rows.length+' stories</span>';
   p.appendChild(hd);
@@ -3258,6 +3292,7 @@ function joinList(a){ a=a.filter(Boolean); if(a.length<=1)return a[0]||''; if(a.
 const LIM_FIX_SHORT={
   resistance:'a resistance-proof design (a degrader or allosteric chemistry), not another inhibitor',
   safety:'a cleaner, more selective molecule',
+  selectivity:'an isoform- or target-selective molecule',
   tolerability:'a better-tolerated or titratable version',
   durability:'deeper, more durable responses',
   incomplete:'fuller target engagement \u2014 a degrader or a rational combination',
@@ -3387,7 +3422,7 @@ function mobileIndTimeline(body){
   [...byW.values()].sort((a,b)=>b.week.meta.sort-a.week.meta.sort).forEach(g=>{
     const gp=el('div','m-wkgroup');
     gp.appendChild(el('div','m-wkgroup-label',escapeHtml(g.week.meta.label)));
-    g.rows.map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null,{ranges:targetRanges(x.r),cls:'m-hi-tgt'})));
+    g.rows.filter(r=>passesFilter(r.node)).map(r=>({r,s:scoreBig(r.node)})).sort((a,b)=>b.s-a.s).forEach(x=>gp.appendChild(mStoryCard(x.r,null,{ranges:targetRanges(x.r),cls:'m-hi-tgt'})));
     body.appendChild(gp);
   });
 }
