@@ -1504,6 +1504,9 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'not\s+stat-?sig(?:nificant)?(?:ally)?\s+(?:vs|versus|against|on|for)\s+(?:the\s+)?(?:pbo|placebo|sham|vehicle|control|primary)|'
     # p-value miss stated inline: "(not stat-sig, p=0.40)"
     r'not\s+(?:statistically\s+significant|stat-?sig(?:nificant)?)[,\s]+p\s*[=<>]|'
+    # program dropped / stopped for futility (a futility stop is a failure)
+    r'drop(?:ped|s)?\s+(?:\w+\s+)?entirely|drop(?:ped|s)?\s+(?:the\s+)?(?:program|asset|candidate|development|drug|trial)\b|'
+    r'(?:stopp?ed|halted|discontinu\w+|dropped|terminated|fail\w*)\s+(?:\w+\s+){0,5}?(?:for|after|on|due\s+to)\s+(?:\w+\s+){0,3}?futility|(?:met|hit|crossed)\s+(?:the\s+)?futility|futility\s+(?:stop|boundary\s+(?:crossed|met))|'
     # "did not reach/meet ... vs sham/placebo" or "... (statistical) significance/threshold/endpoint"
     r'(?:did\s+not|didn\u2019t|didn\'t|failed\s+to)\s+(?:reach|meet|hit|achieve)\s+[^.]{0,60}?(?:vs|versus)\s+(?:sham|pbo|placebo|control|vehicle)|'
     r'(?:did\s+not|didn\u2019t|didn\'t|failed\s+to)\s+(?:reach|meet|hit|achieve)\s+(?:the\s+|its\s+|statistical\s+|significance\s+|primary\s+)?(?:primary|significance|stat-?sig|threshold|endpoint)|'
@@ -1844,7 +1847,18 @@ def parse_week(path, meta):
                 # bullets that follow become its details (para_anchor mode).
                 raw_nodes.append((0, make_node(raw)))
                 para_anchor = True
-            # else: stray paragraph before any area -> ignore
+            else:
+                # A story headline before any area header -- happens in notes with
+                # no TA scaffold (a raw headline list), and again right after a
+                # bucket marker resets the area. Open an implicit area for the
+                # current category so the headline anchors its own details, instead
+                # of being dropped (which would leak its detail bullets as bogus
+                # top-level stories / areas). Disease stories get re-sorted into
+                # real TAs by regroup_disease from each story's own text.
+                cur_area = get_area(cur_cat, _default_area(cur_cat))
+                cur_area['_base'] = -1
+                raw_nodes.append((0, make_node(raw)))
+                para_anchor = True
             i += 1; continue
 
         # kind == 'bullet'
