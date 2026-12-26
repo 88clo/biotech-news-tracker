@@ -2202,6 +2202,7 @@ def main():
     ap.add_argument('--json', help='write normalized data JSON here')
     ap.add_argument('--html-template', help='HTML template containing /*__DATA__*/')
     ap.add_argument('--html-out', help='write final self-contained dashboard here')
+    ap.add_argument('--split', action='store_true', help='inline only recent weeks; write the rest to data/archive.json (for hosting)')
     args = ap.parse_args()
 
     # Accept folders and wildcards, not just explicit file paths. This lets the
@@ -2240,11 +2241,40 @@ def main():
         print('wrote', args.json)
     if args.html_template and args.html_out:
         tpl = open(args.html_template).read()
-        payload = json.dumps(data, ensure_ascii=False)
-        out = tpl.replace('/*__DATA__*/', 'window.BIOTECH_DATA = ' + payload + ';')
-        with open(args.html_out, 'w') as f:
-            f.write(out)
-        print('wrote', args.html_out)
+        if args.split:
+            # Split build (for hosting): inline only the most recent weeks so first paint
+            # is instant and ~constant regardless of archive size; the rest load from
+            # data/archive.json in the background. Keeps the shell small and cacheable.
+            INLINE_WEEKS = 4
+            weeks_sorted = sorted(data['weeks'], key=lambda w: w['meta'].get('sort', 0))
+            recent_ids = {w['meta'].get('id') for w in weeks_sorted[-INLINE_WEEKS:]}
+            archive = {}
+            shell_weeks = []
+            for w in data['weeks']:
+                wid = w['meta'].get('id')
+                if wid in recent_ids:
+                    shell_weeks.append(w)
+                else:
+                    archive[wid] = w['categories']
+                    shell_weeks.append({'meta': w['meta'], 'categories': None})
+            shell = {'generated': data.get('generated'), 'insights': data.get('insights', {}),
+                     'weeks': shell_weeks}
+            payload = json.dumps(shell, ensure_ascii=False)
+            out = tpl.replace('/*__DATA__*/', 'window.BIOTECH_DATA = ' + payload + ';')
+            with open(args.html_out, 'w') as f:
+                f.write(out)
+            data_dir = os.path.join(os.path.dirname(os.path.abspath(args.html_out)), 'data')
+            os.makedirs(data_dir, exist_ok=True)
+            with open(os.path.join(data_dir, 'archive.json'), 'w') as f:
+                json.dump(archive, f, ensure_ascii=False, separators=(',', ':'))
+            print('wrote', args.html_out, '+ data/archive.json (%d weeks inlined, %d archived)'
+                  % (len(recent_ids), len(archive)))
+        else:
+            payload = json.dumps(data, ensure_ascii=False)
+            out = tpl.replace('/*__DATA__*/', 'window.BIOTECH_DATA = ' + payload + ';')
+            with open(args.html_out, 'w') as f:
+                f.write(out)
+            print('wrote', args.html_out)
     if not args.json and not args.html_out:
         print(json.dumps(data, indent=2, ensure_ascii=False))
 

@@ -853,6 +853,23 @@ body.has-panel .footer{padding-right:var(--panel-w)}
 "use strict";
 const DATA = (window.BIOTECH_DATA||{weeks:[]});
 const WEEKS = DATA.weeks.slice().sort((a,b)=>a.meta.sort-b.meta.sort);
+// Archive loading: in a split (hosted) build, older weeks ship with categories=null and
+// load from data/archive.json in the background. In the self-contained file every week is
+// inlined, so archiveReady starts true and no fetch happens.
+const HAS_LAZY_WEEKS = WEEKS.some(w=>!w.categories);
+let archiveReady = !HAS_LAZY_WEEKS;
+let _archivePromise = null;
+function loadArchive(){
+  if(archiveReady) return Promise.resolve();
+  if(_archivePromise) return _archivePromise;
+  _archivePromise = fetch('data/archive.json').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(arc=>{
+      WEEKS.forEach(w=>{ if(!w.categories && arc[w.meta.id]) w.categories=arc[w.meta.id]; });
+      archiveReady = true; INDEX=null; flatten();   // rebuild the cross-week index with every week
+    })
+    .catch(e=>{ console.warn('archive load failed (older weeks unavailable offline):', e); });
+  return _archivePromise;
+}
 const CAT_LABEL={disease:'Diseases',modality:'Modalities',theme:'Themes',signals:'Signals'};
 const CAT_VAR={disease:'--disease',modality:'--modality',theme:'--theme'};
 const CAT_BG={disease:'--disease-bg',modality:'--modality-bg',theme:'--theme-bg'};
@@ -883,7 +900,7 @@ const DISEASE_RANK=(function(){
   const m={};
   function eachGroup(nodes,fn){ (nodes||[]).forEach(n=>{
     if(n.type==='group')fn(n); else if(n.type==='subgroup')eachGroup(n.children,fn); }); }
-  WEEKS.forEach(w=>(w.categories.disease||[]).forEach(a=>{
+  WEEKS.forEach(w=>((w.categories||{}).disease||[]).forEach(a=>{
     const mm=m[a.area]||(m[a.area]={});
     eachGroup(a.children,g=>{ mm[g.label]=(mm[g.label]||0)+countStories(g.children); });
   }));
@@ -917,7 +934,7 @@ const _OV_CACHE={};
 function overviewTree(cat){
   if(cat in _OV_CACHE) return _OV_CACHE[cat];
   const areas={};
-  WEEKS.forEach(w=>(w.categories[cat]||[]).forEach(a=>{
+  WEEKS.forEach(w=>((w.categories||{})[cat]||[]).forEach(a=>{
     const A=areas[a.area]||(areas[a.area]={subs:{}, order:{}, hasSub:false, total:0, aorder:a.order});
     function addG(sg,g){ const S=A.subs[sg]||(A.subs[sg]={}); S[g.label]=(S[g.label]||0)+countStories(g.children); A.total+=countStories(g.children); }
     (a.children||[]).forEach(node=>{
@@ -1102,13 +1119,14 @@ function buildColHead(week){
   const isLast = WEEKS.indexOf(week)===WEEKS.length-1;
   head.innerHTML='<span class="wlabel"></span>'+(isLast?'<span class="live">latest</span>':'')+'<span class="wcount mono"></span>';
   head.querySelector('.wlabel').textContent=week.meta.label;
-  const areas=areaSort(state.cat, week.categories[state.cat]||[]);
-  head.querySelector('.wcount').textContent=areas.reduce((a,x)=>a+countShown(x.children),0)+' stories';
+  const areas=week.categories?areaSort(state.cat, week.categories[state.cat]||[]):null;
+  head.querySelector('.wcount').textContent=areas?(areas.reduce((a,x)=>a+countShown(x.children),0)+' stories'):'\u2026';
   head.addEventListener('click',()=>navTo(WEEKS.indexOf(week)));  // clicking a peek focuses it
   return head;
 }
 function buildColBody(week){
   const bodyWrap=el('div','col-body');
+  if(!week.categories){ bodyWrap.appendChild(el('div','col-stub')); return bodyWrap; }  // archived week not loaded yet
   const areas=areaSort(state.cat, week.categories[state.cat]||[]);
   if(!areas.length){ bodyWrap.appendChild(el('div','empty','No '+CAT_LABEL[state.cat].toLowerCase()+' items this week.')); return bodyWrap; }
   areas.forEach(area=>{
@@ -1618,7 +1636,7 @@ function buildTheses(rows, area){
 // Cross-TA meta-themes: a DRIVER dimension rising across two or more areas (cell
 // types / payloads only counted from the TAs where they actually drive development)
 function crossThemes(){
-  const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
+  const areas=[...new Set(WEEKS.flatMap(w=>((w.categories||{}).disease||[]).map(a=>a.area)))];
   const dmap={modality:n=>n.modality, payload:n=>n.payload, cellType:n=>n.cellType};
   const nounOf={modality:'modality', payload:'payload', cellType:'cell type'};
   const theme={};
@@ -1677,6 +1695,13 @@ function renderSignals(){
   document.getElementById('stage').classList.add('signals-stage');
   document.getElementById('navPrev').style.display='none';
   document.getElementById('navNext').style.display='none';
+  if(!archiveReady){   // Signals synthesizes across every week -- load the archive first
+    const tk=document.getElementById('track');
+    tk.className='track signals'; tk.style.transform='none';
+    tk.innerHTML='<div class="empty">Loading the full archive\u2026</div>';
+    loadArchive().then(()=>{ if(state.cat==='signals') renderSignals(); });
+    return;
+  }
   document.body.classList.remove('has-panel');   // signals is an inline document, no side panel
   const track=document.getElementById('track');
   track.className='track signals'; track.style.transform='none'; track.innerHTML='';
@@ -1687,7 +1712,7 @@ function renderSignals(){
   renderFieldMap(track);   // one compact, collapsible cross-cutting summary
 
   // a page of therapeutic areas, each filled with its own theses (opportunities first)
-  const areas=[...new Set(WEEKS.flatMap(w=>(w.categories.disease||[]).map(a=>a.area)))];
+  const areas=[...new Set(WEEKS.flatMap(w=>((w.categories||{}).disease||[]).map(a=>a.area)))];
   const sized=areas.map(a=>({a,n:sigRowsForTA(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
   sized.forEach(({a,n})=>{
     const th=buildTheses(sigRowsForTA(a), a);
@@ -2044,7 +2069,7 @@ function renderTimeline(){
   const tl=document.getElementById('timeline'); tl.innerHTML='';
   WEEKS.forEach((w,i)=>{
     const b=el('button','wk'+(i===state.focus?' focus':''));
-    const n=(w.categories[state.cat]||[]).reduce((a,x)=>a+countShown(x.children),0);
+    const n=((w.categories||{})[state.cat]||[]).reduce((a,x)=>a+countShown(x.children),0);
     b.innerHTML='<b></b><small></small>';
     b.querySelector('b').textContent=w.meta.short||w.meta.label;
     b.querySelector('small').textContent=n+' stories';
@@ -2069,8 +2094,9 @@ function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function flatten(){ // one-time flat index of every story across all weeks/cats
   const rows=[];
   WEEKS.forEach(w=>{
+    if(!w.categories) return;   // a not-yet-loaded (archived) week; included after loadArchive
     ['disease','modality','theme'].forEach(cat=>{
-      (w.categories[cat]||[]).forEach(area=>{
+      ((w.categories||{})[cat]||[]).forEach(area=>{
         walk(area.children,[area.area]);
         function walk(nodes,crumbs){
           nodes.forEach(node=>{
@@ -2118,6 +2144,7 @@ function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 
 function renderSearch(q){
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(HAS_LAZY_WEEKS && !archiveReady) loadArchive().then(()=>{ if(state.search===q) renderSearch(q); });  // search all weeks once loaded
   if(!INDEX)INDEX=flatten();
   const hits=INDEX.filter(r=>terms.every(t=>r.text.includes(t)) && passesFilter(r.node));
   document.getElementById('stage').style.display='none';
@@ -3303,7 +3330,7 @@ function taClusterMeta(ta){
       if(!cur || (cur.sg==='Other' && sg)) meta[node.label]={sg:sg||'Other', order:(order!=null?order:99)};  // a real subgroup beats a flat-week 'Other'
       (node.children||[]).forEach(c=>visit(c, sg, order)); }
   }
-  WEEKS.forEach(w=>(w.categories.disease||[]).forEach(area=>{
+  WEEKS.forEach(w=>((w.categories||{}).disease||[]).forEach(area=>{
     if(area.area===ta) (area.children||[]).forEach(n=>visit(n,null,null));
   }));
   return meta;
@@ -3547,6 +3574,16 @@ function init(){
   if(!INDEX)INDEX=flatten();   // assigns stable _uid to every story node before first render
   state._mob=isMobile();
   if(state._mob) renderMobile(); else renderCarousel();
+  // Stream the older weeks in the background, then refresh so cross-week views (overview,
+  // signals, search, older columns) include the full archive. First paint already happened.
+  if(HAS_LAZY_WEEKS) loadArchive().then(afterArchive);
+}
+function afterArchive(){
+  renderTimeline();
+  if(state._mob){ renderMobile(); return; }
+  if(state.search){ renderSearch(state.search); return; }
+  if(state.cat==='signals'){ renderSignals(); return; }
+  renderCarousel();   // rebuild now that every week has data (cheap: columns stay lazy)
 }
 init();
 })();
