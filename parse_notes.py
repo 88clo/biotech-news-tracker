@@ -1342,16 +1342,21 @@ _DIAGNOSTIC_RX = re.compile(r'(?i:'
     r'detection\s+test|screening\s+assay|\bIVD\b'
     r')')
 
-# Differentiation: a distinctive mechanism/format/route, even without clear data.
+# Differentiation: a distinctive mechanism / format / route / target, even without clear
+# data. Judged on the whole story (headline + details), since the novel mechanism is often
+# in a bullet while the headline is a licensing or financing line.
 _DIFFERENTIATED_RX = re.compile(r'(?i:'
-    r'first-?in-?class|first-?in-?human|new\s+class\b|'
-    r'novel\s+(?:mechanism|target|class|modality|approach|pathway|scaffold|route)|'
+    r'first-?in-?class|first-?in-?human|\bbest-?in-?class\b|new\s+class\b|'
+    r'novel\s+(?:mechanism|target|class|modality|approach|pathway|scaffold|route|delivery|chemistry)|'
     r'only\s+(?:oral|once-|approved|known|non-|intrathecal|subcutaneous)|'
     r'oral\s+(?:GLP-?1|peptide|PCSK9|amylin|insulin|antibody|version|small-?molecule)|'
-    r'(?:trispecific|multispecific|tetravalent|tetraspecific)\b|'
-    r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|'
+    r'(?:trispecific|multispecific|tetravalent|tetraspecific|bifunctional)\b|'
+    r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|allosteric|covalent\s+(?:inhibitor|binder)|'
     r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
-    r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?targeted\s+(?:siRNA|delivery)|'
+    r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?(?:targeted|penetrating)\b|endosomal\s+escape|\bEEV\b|'
+    # novel / uncommon targets & mechanisms worth a VC's attention
+    r'eIF2B|\bALDH2\b|pan-?(?:RAS|KRAS|TRK|HER|FGFR|AKT)|cathepsin|\bUCN2\b|\bRIPK1?\b|\bHPK1\b|\bTEAD\b|'
+    r'\bWRN\b|\bPRMT5\b|\bUSP\d+\b|glucosylceramide|STING\s+agonist|\bcGAS\b|'
     r'differentiat\w+|distinct\s+mechanism|unlike\s+(?:current|existing|approved|other|the)'
     r')')
 
@@ -1406,8 +1411,8 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
         else:
             why = 'Positive data with a concrete efficacy readout'
         return 'compelling', why
-    if is_drug and _DIFFERENTIATED_RX.search(hl):
-        return 'differentiated', 'Differentiated approach'
+    if is_drug and _DIFFERENTIATED_RX.search(blob):
+        return 'differentiated', 'Novel / differentiated approach'
     return None, ''
 
 # Nature of the news (for the "concepts rising vs failing" summaries).
@@ -1523,7 +1528,8 @@ NEGATIVE_RX = re.compile(
     r'did\s?n[o\u2019\']?t\s+meet|does not meet|not meet(?:ing)?\s+(?:the\s+)?(?:primary|endpoint)|'
     r'negative\s+(?:opinion|topline|result|data|read)|'
     r'(?:FDA|EMA|CHMP|regulators?)\s+reject|reject(?:s|ed)\s+(?:the\s+)?(?:application|filing|BLA|NDA|approval)|'
-    r'withdraw(?:s|n|al|ing)?|delist|'
+    r'withdraw(?:s|n|ing)?\s+(?:from|its|the|rights|support|back)|market\s+withdrawal|'
+    r'(?:BLA|NDA|MAA|sNDA|application|approval|filing|indication|product|auth/?orization)\s+(?:is\s+|was\s+|voluntarily\s+)?withdrawn|delist|'
     r'lay(?:s|ing)?\s?off|laid off|layoffs?|cuts?\s+(?:~?[\d,.]+%?\s+(?:of\s+)?)?(?:staff|workforce|headcount|jobs?)|[\d,.]+[KM]?\s+job\s+cuts|job\s+cuts|'
     r'under\s+scrutiny|\bexodus\b|team\s+exits|talent\s+(?:exits|exodus|loss)|'
     r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|'
@@ -1599,6 +1605,7 @@ _HARD_NEGATIVE_RX = re.compile(r'(?i:'
     r'clinical hold|voluntary\s+(?:clinical\s+)?(?:hold|pause)|placed?\s+on\s+(?:a\s+)?(?:clinical\s+)?hold|on\s+(?:a\s+)?voluntary\s+hold|\bhalt(?:s|ed|ing)?\b|warning letter|boxed warning|black box|'
     r'discontinu(?:e|es|ed|ing)\b(?!\s*\d{4})|terminat(?:e|es|ed|ion)|deprioriti[sz]|shelv(?:e|ed|ing)|scrap(?:s|ped)?|abandon(?:s|ed)?|'
     r'withdraw(?:s|n|ing|al)?\s+(?:its\s+|the\s+)?(?:application|filing|drug|label|approval|indication|product|bla|nda|maa|from (?:the )?market)|withdrew|'
+    r'(?:accelerated\s+)?(?:approval|BLA|NDA|MAA|sNDA|application|indication)\s+(?:is\s+|was\s+|voluntarily\s+)?(?:withdrawn|revoked|rescinded|pulled)|'
     r'voluntary recall|product recall|recall of|'
     r'lay(?:s|ing)?\s?off|laid off|layoffs?|cuts?\s+(?:~?[\d,.]+%?\s+(?:of\s+)?)?(?:staff|workforce|headcount|jobs?)|[\d,.]+[KM]?\s+job\s+cuts|job\s+cuts|'
     r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|going concern|'
@@ -1739,10 +1746,59 @@ def read_lines(path):
 # --------------------------------------------------------------------------
 # Build one week's tree
 # --------------------------------------------------------------------------
+def _norm_sig(s):
+    """Normalized signature of a headline, to match a pandoc line to its docx paragraph."""
+    s = re.sub(r'<[^>]+>', '', s or '')
+    s = _html.unescape(s)
+    return re.sub(r'[^0-9a-z]+', ' ', s.lower()).strip()
+
+def docx_red_info(path):
+    """Read run-level red font (FF0000) straight from the .docx. The source notes mark
+    negative content in red; that's a more reliable negative signal than any heuristic.
+    Returns {'has_red': bool, 'by_text': {sig -> {'frac': red fraction of the paragraph}}}."""
+    import zipfile
+    from xml.etree import ElementTree as ET
+    W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    try:
+        z = zipfile.ZipFile(path)
+        root = ET.fromstring(z.read('word/document.xml').decode('utf-8', 'ignore'))
+    except Exception:
+        return {'has_red': False, 'by_text': {}}
+    by_text = {}; any_red = False
+    for p_ in root.iter(W + 'p'):
+        txt = ''; tot = 0; red = 0
+        for r in p_.iter(W + 'r'):
+            rt = ''.join(t.text or '' for t in r.iter(W + 't'))
+            if not rt:
+                continue
+            txt += rt
+            if not rt.strip():
+                continue
+            rpr = r.find(W + 'rPr'); col = None
+            if rpr is not None:
+                c = rpr.find(W + 'color')
+                if c is not None:
+                    col = c.get(W + 'val')
+            tot += len(rt)
+            if col and col.upper() == 'FF0000':
+                red += len(rt)
+        if txt.strip() and tot:
+            if red > 0:
+                any_red = True
+            sig = _norm_sig(txt)
+            if sig and sig not in by_text:
+                by_text[sig] = {'frac': red / tot}
+    return {'has_red': any_red, 'by_text': by_text}
+
 def parse_week(path, meta):
     lines = read_lines(path)
     categories = {'disease': [], 'modality': [], 'theme': []}
     cat_area_index = {}   # (category, area_name) -> area dict
+    _red = docx_red_info(path)
+    _has_red = _red['has_red']; _red_by_text = _red['by_text']
+    def _headline_red_frac(headline_text):
+        info = _red_by_text.get(_norm_sig(headline_text))
+        return info['frac'] if info else 0.0
 
     cur_cat = 'disease'          # default before any marker
     cur_area = None
@@ -1800,7 +1856,11 @@ def parse_week(path, meta):
         dtext = raw_detail_text(node)
         blob = node['full_text'] + ' ' + dtext
         mk, mklabel = market_size(blob)         # market size can live in a sub-bullet
-        neg = is_negative(node['full_text'])    # sentiment: headline only
+        # Sentiment: the source notes mark negatives in red font (from Dec 2026 W2 on).
+        # Trust that where it exists -- a headline that is >=30% red is a negative story --
+        # and keep the heuristic as the backstop (and the only signal for earlier, un-colored
+        # weeks). This only ADDS negatives the heuristic missed; it never clears one.
+        neg = is_negative(node['full_text']) or (_has_red and _headline_red_frac(node['full_text']) >= 0.30)
         stage, stage_rank = extract_stage(blob)
         modality = extract_modality(blob)
         asset = is_asset_story(blob, modality, stage_rank)

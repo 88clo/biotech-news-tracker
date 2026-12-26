@@ -112,8 +112,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "China Ph3 OptiTROP-Lung05 previously showed 65% PFS/OS reduction on top of Keytruda",
@@ -2116,7 +2116,7 @@
                         "asset": false,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "IQVIA scripts ran 3.7K in W2 vs Wegovy 18.4K despite Lilly revenue +48% to $23B on injectable GLP-1 strength",
@@ -2693,7 +2693,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "China NMPA has not publicly sanctioned HuidaGene",
@@ -3260,8 +3260,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 70K × 50% eligible × 40% treated × $150K net = $2.1B peak sales",
@@ -5553,7 +5553,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 17K × 70% genetically eligible × 50% treated × $1.5M net (one-time AAV) = $8.8B peak sales",
@@ -10724,8 +10724,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 40M on GLP-1/obesity tx × 20% eligible × 10% treated × $6K net = $4.8B peak sales",
@@ -12728,8 +12728,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Ph3 planning IFNGS-high-enriched design",
@@ -12948,7 +12948,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 608K × 40% eligible × 15% treated × $150K net = $5.5B peak sales",
@@ -13271,8 +13271,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 100M × 20% eligible × 10% treated × $6K net = $1.2B peak sales",
@@ -13673,8 +13673,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Takeda&#x27;s oral OX2R agonist Orzeyful for NT1: FDA approved 8/5/26 as first orexin agonist based on 13-25 min longer wakefulness in dark-room MWT vs pbo",
@@ -14142,8 +14142,8 @@
                         "mkt": 225.0,
                         "mktLabel": "$225M",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Hansoh",
                         "modality": null,
                         "target": "EGFR",
@@ -14152,7 +14152,7 @@
                         "limitations": null,
                         "stage": "Approved",
                         "stageRank": 6,
-                        "newsKind": "positive data",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -14432,7 +14432,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Revolution pan-RAS(ON) molecular glue daraxonrasib approved for 2L PDAC on Ph3 RASolute 302 showing 13 mo OS vs 7 mos chemo; Revolution zoldonrasib (G12D inhibitor) in Ph3",
@@ -14998,8 +14998,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "StarX: CD161-targeted LNP delivering mRNA &gt; activates cGAS-STING &gt; apoptosis of diseased Th17 cells",
@@ -15558,7 +15558,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 100M US adults w obesity × 4% treated × $2K net = $8B peak sales",
@@ -18007,7 +18007,7 @@
                     "asset": false,
                     "interesting": false,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Alleges ex-scientist Zi Jun &quot;Emma&quot; Wang accessed electronic lab notebooks off-hours and co-founded YolTech while at Beam",
@@ -18491,8 +18491,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Binds inactive HER2 kinase conformation, supporting pan-mutant inhibition and HER2-over-EGFR selectivity",
@@ -20027,7 +20027,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Bispecific small molecules bind circulating IgG and hepatic ASGPR &gt; liver uptake and lysosomal degradation remove IgG1/2/4 while sparing IgG3 &gt; directly clears extracellular proteins",
@@ -20136,7 +20136,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Nuclease-dead Cas-based editor restores methylation at D4Z4 &gt; suppresses toxic DUX4 expression in skeletal muscle &gt; reduces muscle-cell injury",
@@ -20847,8 +20847,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 1.5M US diagnosed vitiligo × 85% nonsegmental × 10% treated × $25K net = $3.2B peak sales",
@@ -22246,7 +22246,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 33M US food allergy; 3M US adults w Graves",
@@ -22295,7 +22295,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Screening cell lines for &gt;100 clinically relevant targets; libraries focused on multiple E3 ligases",
@@ -22507,7 +22507,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [],
                     "type": "story",
                     "title": "Catalent complex biologics platform: joins Ori Biotech&#x27;s Preferred Partner Network for IRO access and launches 10-mo gene-to-drug-substance program for multispecific antibodies vs 8-mo traditional mAb offering",
@@ -23490,7 +23490,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Upfront includes $65M cash + $25M equity purchased at 30% premium",
@@ -24562,7 +24562,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [],
                         "type": "story",
                         "title": "Generate AI-engineered multispecific proteins for obesity/metabolic disease: Zealand licenses 2 initial discovery programs for $30M upfront ($1.2B biobucks) + option to add 3rd program",
@@ -26540,7 +26540,7 @@
                     "mkt": 930.0,
                     "mktLabel": "$930M",
                     "mstatus": "quant",
-                    "neg": true,
+                    "neg": false,
                     "pos": false,
                     "company": "Lilly",
                     "modality": "Monoclonal Ab",
@@ -26550,7 +26550,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "regulatory setback",
+                    "newsKind": "in development",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -28345,7 +28345,7 @@
                         "asset": true,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 25M infants/yr in high-burden countries × 40% vaccinated × $10 net = $100M peak sales",
@@ -29347,7 +29347,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "SELFTAC degraders split into two small molecules in body &gt; cross BBB &gt; self-assemble into bifunctional degrader that tags pathological tau for proteasomal destruction while sparing healthy tau",
@@ -32421,7 +32421,7 @@
                         "mkt": null,
                         "mktLabel": null,
                         "mstatus": "na",
-                        "neg": true,
+                        "neg": false,
                         "pos": false,
                         "company": "PAHO",
                         "modality": null,
@@ -32431,7 +32431,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "regulatory setback",
+                        "newsKind": "update",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -33772,7 +33772,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Targeted LNPs deliver RNA to generate CAR-expressing immune cells inside patient",
@@ -34216,7 +34216,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": true,
+                    "neg": false,
                     "pos": false,
                     "company": "White",
                     "modality": null,
@@ -34226,7 +34226,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "regulatory setback",
+                    "newsKind": "update",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -34775,7 +34775,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "TRIM21 E3 ligase activates on protein clustering &gt; degrades toxic aggregates and oligomers while sparing normal monomers",
@@ -36081,8 +36081,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 200K US SLE × 60% mod/sev × 20% treated × $40K net = $960M peak sales",
@@ -37117,7 +37117,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 26M US AD × 30% mod/sev × 5% treated × $20K net = $7.8B peak sales",
@@ -37174,7 +37174,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 26M US AD × 30% mod/sev × 5% treated × $20K net = $7.8B peak sales",
@@ -38673,7 +38673,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 160K US MM × 30% triple-class exposed × 10% treated × $400K net = $1.9B peak sales",
@@ -39809,7 +39809,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Ph2b ACCESS previously showed &gt;11% pbo-adj weight loss at W36 on top dose; ACCESS II up to 16% at higher doses",
@@ -39970,7 +39970,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 38M US T2D × 30% GLP-1-eligible × 5% oral share × $4K net = $2.3B peak sales",
@@ -40419,8 +40419,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 16M US adults w AD × 40% mod/sev × 1.5% treated × $40K net = $3.8B peak sales",
@@ -40668,7 +40668,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Computationally designed antibodies whose arms each bind either of 2 targets, letting binding shift w disease state",
@@ -42370,7 +42370,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 100K US sickle cell × 15% sev × 5% treated × $2M net = $1.5B peak sales",
@@ -42439,8 +42439,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 3K US mesothelioma/yr × 50% 2L+ × 50% treated × $200K net = $150M peak sales",
@@ -42670,8 +42670,8 @@
                         "mkt": 749.0,
                         "mktLabel": "$749M",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Sanofi",
                         "modality": "Monoclonal Ab",
                         "target": "CD38",
@@ -42680,7 +42680,7 @@
                         "limitations": null,
                         "stage": "Phase 3",
                         "stageRank": 4,
-                        "newsKind": "positive data",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -43036,7 +43036,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 80K US NHL/yr × 40% R/R BCL6-driven × 20% treated × $200K net = $1.3B peak sales",
@@ -43369,8 +43369,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 25K US IDHm glioma × 40% progressed × 30% treated × $200K net = $600M peak sales",
@@ -43501,8 +43501,8 @@
                         "mkt": 1000.0,
                         "mktLabel": "$1B",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Cogent",
                         "modality": "Small molecule",
                         "target": "KIT",
@@ -43511,7 +43511,7 @@
                         "limitations": null,
                         "stage": "Filed",
                         "stageRank": 5,
-                        "newsKind": "approval",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": "placebo",
                         "seg": {
@@ -43564,8 +43564,8 @@
                         "mkt": 750.0,
                         "mktLabel": "$750M",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Merck",
                         "modality": "Small molecule",
                         "target": null,
@@ -43574,7 +43574,7 @@
                         "limitations": null,
                         "stage": "Approved",
                         "stageRank": 6,
-                        "newsKind": "approval",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -44356,7 +44356,7 @@
                     "mkt": 2300.0,
                     "mktLabel": "$2.3B",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Inventiva",
                     "modality": "Small molecule",
@@ -44366,7 +44366,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "in development",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": "placebo",
                     "seg": {
@@ -44405,7 +44405,7 @@
                     "mkt": 2100.0,
                     "mktLabel": "$2.1B",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Inventiva",
                     "modality": "Small molecule",
@@ -44415,7 +44415,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "in development",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -44930,7 +44930,7 @@
                         "mkt": 2300.0,
                         "mktLabel": "$2.3B",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "Dexcom/Abbott",
                         "modality": null,
@@ -44940,7 +44940,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "update",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -46037,7 +46037,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "unquant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Arife",
                     "modality": "mRNA",
@@ -46047,7 +46047,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "financing",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -46231,7 +46231,7 @@
                     "mkt": 19500.0,
                     "mktLabel": "$19.5B",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Sanofi",
                     "modality": "Monoclonal Ab",
@@ -46241,7 +46241,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -46320,7 +46320,7 @@
                     "mkt": 19500.0,
                     "mktLabel": "$19.5B",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Sanofi",
                     "modality": "Monoclonal Ab",
@@ -46330,7 +46330,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -46524,7 +46524,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Biotech",
                     "modality": null,
@@ -46536,7 +46536,7 @@
                     ],
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -46638,7 +46638,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Incoming",
                     "modality": null,
@@ -46648,7 +46648,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -47065,7 +47065,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Treasury",
                     "modality": null,
@@ -47075,7 +47075,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "deal",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -48132,7 +48132,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 100K US SCD × 20% sev × 5% treated × $2M net = $2B peak sales",
@@ -48545,7 +48545,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Cereblon tags proteins for disposal &gt; CELMoDs make it tag IKZF1/3, which myeloma cells need to survive &gt; cells die; binds tighter than Revlimid/Pomalyst",
@@ -49072,7 +49072,7 @@
                         "asset": true,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 28K US DLBCL/yr × 35% R/R × 20% treated × $350K net = $686M peak sales",
@@ -49131,7 +49131,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 70K US B-cell NHL/yr × 25% R/R × 15% treated × $350K net = $919M peak sales",
@@ -49280,7 +49280,7 @@
                         "mkt": null,
                         "mktLabel": null,
                         "mstatus": "na",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "CAR-T/bispecific",
                         "modality": "CAR-T",
@@ -49290,7 +49290,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "update",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -49462,7 +49462,7 @@
                         "mkt": 330.0,
                         "mktLabel": "$330M",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "Evaxion",
                         "modality": "Vaccine",
@@ -49472,7 +49472,7 @@
                         "limitations": null,
                         "stage": "Filed",
                         "stageRank": 5,
-                        "newsKind": "in development",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -49733,8 +49733,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 600K US metastatic solid tumors/yr × 10% MTAP-deleted × 10% treated × $150K net = $900M peak sales",
@@ -49959,8 +49959,8 @@
                         "mkt": 750.0,
                         "mktLabel": "$750M",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Merck",
                         "modality": "Small molecule",
                         "target": null,
@@ -49969,7 +49969,7 @@
                         "limitations": null,
                         "stage": "Approved",
                         "stageRank": 6,
-                        "newsKind": "approval",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -50042,8 +50042,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Puts small molecules into live cancer cells to see which proteins they bond to permanently, exposing binding sites on targets w/o usual drug pockets; ~1 terabyte data/wk feeds AI",
@@ -50070,7 +50070,7 @@
                         "mkt": null,
                         "mktLabel": null,
                         "mstatus": "na",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "Hawaii",
                         "modality": null,
@@ -50080,7 +50080,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "update",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -50128,8 +50128,8 @@
                         "mkt": 1800.0,
                         "mktLabel": "$1.8B",
                         "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
+                        "neg": true,
+                        "pos": false,
                         "company": "Tenaya",
                         "modality": "Gene therapy",
                         "target": null,
@@ -50140,7 +50140,7 @@
                         ],
                         "stage": "Approved",
                         "stageRank": 6,
-                        "newsKind": "approval",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -50400,7 +50400,7 @@
                     "mkt": 360.0,
                     "mktLabel": "$360M",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "EyePoint",
                     "modality": "Small molecule",
@@ -50410,7 +50410,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "in development",
+                    "newsKind": "negative data",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -50485,7 +50485,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 1M US geographic atrophy × 60% eligible × 10% treated × $15K net = $900M peak sales",
@@ -50792,7 +50792,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "H5N1",
                     "modality": null,
@@ -50802,7 +50802,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -50894,7 +50894,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Ohio",
                     "modality": null,
@@ -50904,7 +50904,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -51754,7 +51754,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 75M US high LDL × 20% eligible × 3% treated × $3K net = $1.4B peak sales",
@@ -51970,7 +51970,7 @@
                     "mkt": 1100.0,
                     "mktLabel": "$1.1B",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Sarepta/Arrowhead",
                     "modality": "siRNA/RNAi",
@@ -51980,7 +51980,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "in development",
+                    "newsKind": "negative data",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -52969,7 +52969,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "CHD3 mutation causes Snijders Blok-Campeau syndrome (nonfatal neurodevelopmental disorder) &gt; viral vector given into spinal fluid carried base editor to fix one DNA letter in brain cells",
@@ -53017,8 +53017,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Covers development and commercial use under 2018 pact; Editas holds human-therapeutic rights to Broad/Harvard Cas9 estate",
@@ -53164,7 +53164,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Pfizer",
                     "modality": null,
@@ -53174,7 +53174,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -53293,8 +53293,8 @@
                     },
                     "asset": false,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Paid $18B on deals in 9M26 against 2026 revenue guidance of $92B",
@@ -53376,7 +53376,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Bausch + Lomb",
                     "modality": null,
@@ -53386,7 +53386,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "restructuring",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -53538,7 +53538,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "unquant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Merck",
                     "modality": "Monoclonal Ab",
@@ -53548,7 +53548,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "financing",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -54028,8 +54028,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Covers AI strategy, real-world evidence, IND pilots, and Australia-style system where trials start on notice to regulator",
@@ -54052,7 +54052,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Incoming",
                     "modality": null,
@@ -54062,7 +54062,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -54097,7 +54097,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "No",
                     "modality": null,
@@ -54107,7 +54107,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "negative data",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -54149,7 +54149,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Senate",
                     "modality": null,
@@ -54159,7 +54159,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -54599,7 +54599,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "AI",
                     "modality": null,
@@ -54609,7 +54609,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -54778,7 +54778,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "AI",
                     "modality": null,
@@ -54788,7 +54788,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -55260,8 +55260,8 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "unquant",
-                    "neg": false,
-                    "pos": true,
+                    "neg": true,
+                    "pos": false,
                     "company": "Endpoints",
                     "modality": "ASO/antisense",
                     "target": "IL-6",
@@ -55270,7 +55270,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "positive data",
+                    "newsKind": "negative data",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -55677,8 +55677,8 @@
                     },
                     "asset": true,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 25K US osteogenesis imperfecta × 50% eligible × 20% treated × $100K net = $250M peak sales",
@@ -55981,7 +55981,7 @@
                         "mkt": 473.0,
                         "mktLabel": "$473M",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "MacroGenics",
                         "modality": "Bispecific Ab",
@@ -55993,7 +55993,7 @@
                         ],
                         "stage": "Phase 1",
                         "stageRank": 2,
-                        "newsKind": "in development",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -56352,8 +56352,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "PRMT5 inhibitor PH020 for MTAP-deleted tumors: Ph1, global rights held by Bayer",
@@ -56523,7 +56523,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Pathway switches on only when molecule binds all its targets on same cell",
@@ -56811,7 +56811,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Roche/Novartis",
                     "modality": null,
@@ -56821,7 +56821,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "deal",
+                    "newsKind": "regulatory setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -57158,7 +57158,7 @@
                         "mkt": null,
                         "mktLabel": null,
                         "mstatus": "unquant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "GSK",
                         "modality": "Vaccine",
@@ -57341,7 +57341,7 @@
                     "mkt": 576.0,
                     "mktLabel": "$576M",
                     "mstatus": "quant",
-                    "neg": true,
+                    "neg": false,
                     "pos": false,
                     "company": "Protara",
                     "modality": null,
@@ -57353,7 +57353,7 @@
                     ],
                     "stage": "Phase 2",
                     "stageRank": 3,
-                    "newsKind": "regulatory setback",
+                    "newsKind": "in development",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -57423,8 +57423,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 30K US PH-ILD × 60% eligible × 20% treated × $150K net = $540M peak sales",
@@ -57659,7 +57659,7 @@
                         "asset": false,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Differentiated approach",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "PCPs rate familiarity 8.8 vs 7.7 of 10; Foundayo does better w metabolic specialists",
@@ -57931,8 +57931,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Market size: 40K US DM1 × 60% eligible × 20% treated × $300K net = $1.4B peak sales",
@@ -58093,7 +58093,7 @@
                         "mkt": null,
                         "mktLabel": null,
                         "mstatus": "na",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "Alzheimer",
                         "modality": null,
@@ -58103,7 +58103,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "update",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -58302,8 +58302,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel / differentiated approach",
                         "details": [
                           {
                             "html": "Market size: 130K US Charcot-Marie-Tooth × 30% eligible × 10% treated × $150K net = $585M peak sales",
@@ -58771,8 +58771,8 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "unquant",
-                    "neg": false,
-                    "pos": true,
+                    "neg": true,
+                    "pos": false,
                     "company": "Japan",
                     "modality": "Cell therapy",
                     "target": null,
@@ -58781,7 +58781,7 @@
                     "limitations": null,
                     "stage": "Approved",
                     "stageRank": 6,
-                    "newsKind": "approval",
+                    "newsKind": "negative data",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -58853,7 +58853,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "Screens for receptor that internalizes cargo into chosen cell type, then builds antibody or other binder to deliver siRNA",
@@ -58876,7 +58876,7 @@
                     "mkt": 900.0,
                     "mktLabel": "$900M",
                     "mstatus": "quant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Silence",
                     "modality": "siRNA/RNAi",
@@ -58886,7 +58886,7 @@
                     "limitations": null,
                     "stage": "Phase 3",
                     "stageRank": 4,
-                    "newsKind": "in development",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -59117,7 +59117,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "FDA",
                     "modality": null,
@@ -59127,7 +59127,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -59153,7 +59153,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "FDA",
                     "modality": null,
@@ -59163,7 +59163,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -59252,7 +59252,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": null,
                     "modality": null,
@@ -59264,7 +59264,7 @@
                     ],
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -59526,7 +59526,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "unquant",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": null,
                     "modality": "mRNA",
@@ -59536,7 +59536,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
@@ -59597,7 +59597,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Differentiated approach",
+                    "vcWhy": "Novel / differentiated approach",
                     "details": [
                       {
                         "html": "&gt;1.2T molecules each carry DNA barcode &gt; pool is mixed w protein in 1 tube &gt; binders are kept and read by sequencing",
@@ -59637,7 +59637,7 @@
                     "mkt": null,
                     "mktLabel": null,
                     "mstatus": "na",
-                    "neg": false,
+                    "neg": true,
                     "pos": false,
                     "company": "Bipartisan",
                     "modality": null,
@@ -59647,7 +59647,7 @@
                     "limitations": null,
                     "stage": "Platform/other",
                     "stageRank": 0,
-                    "newsKind": "update",
+                    "newsKind": "setback",
                     "efficacy": null,
                     "bar": null,
                     "seg": {
