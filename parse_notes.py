@@ -1324,6 +1324,11 @@ _STANDOUT_EFFICACY_RX = re.compile(r'(?i:'
     r'\d{2,}\s?%\s+(?:reduction|lower|slowing)\s+(?:in\s+)?(?:risk|death|mortality|progression|events?)'
     r')')
 
+# A strong efficacy p-value stated in prose (often in a detail bullet, e.g. "slowed
+# bone growth, p=0.002"). Kept strict (p <~0.02) so it signals a real, de-risked result
+# rather than the generic "significant improvement" that appears in almost every readout.
+_SIG_PVAL_RX = re.compile(r'(?i)\bp\s*[=<]\s*0\.0[01]\d*\b')
+
 # Commercial / financing headline: a story about money, not clinical merit. These
 # must not be tagged "compelling" even if a detail bullet mentions efficacy.
 _COMMERCIAL_HL_RX = re.compile(r'(?i:'
@@ -1332,6 +1337,15 @@ _COMMERCIAL_HL_RX = re.compile(r'(?i:'
     r'beat\s+(?:consensus|cons\b|the\s+Street|Street\b|estimates?)|guidance|'
     r'licen[sc]ed?\s+for\s+\$|\bupfront\b|biobucks|acquir|\bM&A\b|priced?\s+(?:its|at)\b|option\s+to\s+acquire|'
     r'begins?\s+sal|launch(?:es|ed|ing)?\b|commercial\s+launch|telehealth|stock\s+offering'
+    r')')
+
+# PURE commercial outcome (sales / IPO / launch / royalty / guidance) -- blocks
+# "compelling" because the news is money, not the drug. A licensing or M&A deal is NOT
+# here: those are deal headlines on assets a VC would still find compelling (e.g. Medivir).
+_PURE_COMMERCIAL_HL_RX = re.compile(r'(?i:'
+    r'\bIPO\b|Series\s+[A-E]\b|raises?\s+\$|stock\s+offering|sells?\s+royalty|royalty\s+(?:sale|deal|monetiz)|'
+    r'sales?\s+of\s+\$|net\s+sales|beat\s+(?:consensus|cons\b|the\s+Street|Street\b|estimates?)|guidance|'
+    r'begins?\s+sal|\blaunch(?:es|ed|ing)?\b|commercial\s+launch|telehealth|priced?\s+(?:its|at)\b'
     r')')
 
 # A diagnostic / test / assay story -- not a drug, so it gets no VC drug tag.
@@ -1354,6 +1368,7 @@ _DIFFERENTIATED_RX = re.compile(r'(?i:'
     r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|allosteric|covalent\s+(?:inhibitor|binder)|'
     r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
     r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?(?:targeted|penetrating)\b|endosomal\s+escape|\bEEV\b|'
+    r'inhaled\s+(?:ASO|antisense|siRNA|oligonucleotide|mRNA|gene)|'
     # novel / uncommon targets & mechanisms worth a VC's attention
     r'eIF2B|\bALDH2\b|pan-?(?:RAS|KRAS|TRK|HER|FGFR|AKT)|cathepsin|\bUCN2\b|\bRIPK1?\b|\bHPK1\b|\bTEAD\b|'
     r'\bWRN\b|\bPRMT5\b|\bUSP\d+\b|glucosylceramide|STING\s+agonist|\bcGAS\b|'
@@ -1384,35 +1399,38 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
     lims = lims or []
     if _DEAD_RX.search(blob) or _DIAGNOSTIC_RX.search(hl):
         return None, ''
-    commercial = bool(_COMMERCIAL_HL_RX.search(hl))
-    std = bool(_STANDOUT_EFFICACY_RX.search(hl))
-    # a clinical win: beat an active comparator, a standout headline, or a positive
-    # readout with a concrete extracted efficacy benchmark.
-    breakthrough = is_drug and (not neg) and not commercial and (std or (bar == 'active') or (pos and eff))
+    # Efficacy evidence, read from the WHOLE story (headline + details): a beaten active
+    # comparator, a standout readout, a stat-sig result/low p-value, or a concrete
+    # extracted benchmark. Detail bullets count (e.g. cathepsin K's p=0.002 bone data).
+    std = bool(_STANDOUT_EFFICACY_RX.search(blob))
+    sig = bool(_SIG_PVAL_RX.search(blob))
+    # strong signal gates "compelling"; any_efficacy (incl. a plain extracted benchmark)
+    # gates the build-better-through-setback path, where sentiment is negative by nature.
+    strong_efficacy = (bar == 'active') or std or sig or (pos and bool(eff))
+    any_efficacy = (bar == 'active') or std or sig or bool(eff)
     solvable = [l for l in lims if l in _SOLVABLE_FLAWS]
-    # Build-better = a clear opening to build a better drug. Two ways in:
-    #  (a) a blockbuster-sized market where the incumbent/leader has any gap, or
-    #  (b) breakthrough efficacy with ONE solvable flaw (safety/selectivity/
-    #      tolerability/convenience/durability/resistance) -- validated mechanism,
-    #      so a cleaner molecule wins.
-    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
-        flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
-        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
-    if breakthrough and solvable:
-        flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
-        return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
-                               ' issue \u2014 room to build a cleaner drug')
-    # compelling: breakthrough efficacy and no solvable flaw to build around.
-    if breakthrough:
-        if bar == 'active':
-            why = 'Beat an active comparator'
-        elif std:
-            why = 'Standout efficacy readout'
-        else:
-            why = 'Positive data with a concrete efficacy readout'
+    # Priority (hardest to underwrite goes last): compelling > differentiated > build-better.
+    #   compelling     - strong, de-risked efficacy you can back directly.
+    #   differentiated - a novel mechanism; interesting but inherently higher risk.
+    #   build-better   - you'd have to build a new drug to capture it; hardest of all.
+    if is_drug and (not neg) and strong_efficacy and not _PURE_COMMERCIAL_HL_RX.search(hl):
+        why = ('Beat an active comparator' if bar == 'active' else
+               'Standout efficacy readout' if std else
+               'Statistically significant efficacy' if sig else
+               'Positive data with a concrete efficacy readout')
         return 'compelling', why
     if is_drug and _DIFFERENTIATED_RX.search(blob):
         return 'differentiated', 'Novel / differentiated approach'
+    # build-better: (a) a blockbuster-sized market whose incumbent has a gap, or
+    # (b) a pioneer that showed breakthrough efficacy but stumbled on a SOLVABLE flaw --
+    # a setback is fine, that stumble IS the opening (e.g. a cleaner B7-H4 ADC).
+    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
+        flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
+        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
+    if any_efficacy and solvable:
+        flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
+        return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
+                               ' issue \u2014 room to build a cleaner drug')
     return None, ''
 
 # Nature of the news (for the "concepts rising vs failing" summaries).
