@@ -1359,19 +1359,22 @@ _DIAGNOSTIC_RX = re.compile(r'(?i:'
 # Differentiation: a distinctive mechanism / format / route / target, even without clear
 # data. Judged on the whole story (headline + details), since the novel mechanism is often
 # in a bullet while the headline is a licensing or financing line.
-_DIFFERENTIATED_RX = re.compile(r'(?i:'
+# Split into SPECIFIC (names the novelty, so the badge can say "Novel: molecular glue") and
+# GENERIC (first-in-class / novel X / differentiated / unlike ...). Specific wins the label.
+_DIFF_SPECIFIC_RX = re.compile(r'(?i:'
+    r'(?:trispecific|multispecific|tetravalent|tetraspecific|bifunctional)|'
+    r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|allosteric|covalent\s+(?:inhibitor|binder)|'
+    r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
+    r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?(?:targeted|penetrating)|endosomal\s+escape|\bEEV\b|'
+    r'inhaled\s+(?:ASO|antisense|siRNA|oligonucleotide|mRNA|gene)|'
+    r'oral\s+(?:GLP-?1|peptide|PCSK9|amylin|insulin|antibody|small-?molecule)|'
+    r'eIF2B|\bALDH2\b|pan-?(?:RAS|KRAS|TRK|HER|FGFR|AKT)|cathepsin|\bUCN2\b|\bRIPK1?\b|\bHPK1\b|\bTEAD\b|'
+    r'\bWRN\b|\bPRMT5\b|\bUSP\d+\b|glucosylceramide|STING\s+agonist|\bcGAS\b'
+    r')')
+_DIFF_GENERIC_RX = re.compile(r'(?i:'
     r'first-?in-?class|first-?in-?human|\bbest-?in-?class\b|new\s+class\b|'
     r'novel\s+(?:mechanism|target|class|modality|approach|pathway|scaffold|route|delivery|chemistry)|'
     r'only\s+(?:oral|once-|approved|known|non-|intrathecal|subcutaneous)|'
-    r'oral\s+(?:GLP-?1|peptide|PCSK9|amylin|insulin|antibody|version|small-?molecule)|'
-    r'(?:trispecific|multispecific|tetravalent|tetraspecific|bifunctional)\b|'
-    r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|allosteric|covalent\s+(?:inhibitor|binder)|'
-    r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
-    r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?(?:targeted|penetrating)\b|endosomal\s+escape|\bEEV\b|'
-    r'inhaled\s+(?:ASO|antisense|siRNA|oligonucleotide|mRNA|gene)|'
-    # novel / uncommon targets & mechanisms worth a VC's attention
-    r'eIF2B|\bALDH2\b|pan-?(?:RAS|KRAS|TRK|HER|FGFR|AKT)|cathepsin|\bUCN2\b|\bRIPK1?\b|\bHPK1\b|\bTEAD\b|'
-    r'\bWRN\b|\bPRMT5\b|\bUSP\d+\b|glucosylceramide|STING\s+agonist|\bcGAS\b|'
     r'differentiat\w+|distinct\s+mechanism|unlike\s+(?:current|existing|approved|other|the)'
     r')')
 
@@ -1419,8 +1422,12 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
                'Statistically significant efficacy' if sig else
                'Positive data with a concrete efficacy readout')
         return 'compelling', why
-    if is_drug and _DIFFERENTIATED_RX.search(blob):
-        return 'differentiated', 'Novel / differentiated approach'
+    if is_drug:
+        ms = _DIFF_SPECIFIC_RX.search(blob)
+        if ms:
+            return 'differentiated', 'Novel: ' + ms.group(0).strip()
+        if _DIFF_GENERIC_RX.search(blob):
+            return 'differentiated', 'Novel / differentiated approach'
     # build-better: (a) a blockbuster-sized market whose incumbent has a gap, or
     # (b) a pioneer that showed breakthrough efficacy but stumbled on a SOLVABLE flaw --
     # a setback is fine, that stumble IS the opening (e.g. a cleaner B7-H4 ADC).

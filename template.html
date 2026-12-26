@@ -373,18 +373,26 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .vcb-differentiated{color:#5B3BA6;background:#EEE9FA;border-color:#D6C9F2}
 .vcb-opportunity{color:#9A5B00;background:#FBEFD6;border-color:#F0D9A8}
 .m-meta .vcb{margin-left:0}
-/* make lens-tagged stories pop while scrolling: a colored accent stripe + faint wash */
+/* make lens-tagged stories pop while scrolling: a thick colored accent + wash + lift */
 .story.vc-compelling,.story.vc-differentiated,.story.vc-opportunity{
-  border-left:3px solid transparent;border-radius:0 5px 5px 0;margin-left:-3px;padding-left:6px}
-.story.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.09),transparent 62%)}
-.story.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(91,59,166,.09),transparent 62%)}
-.story.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(154,91,0,.10),transparent 62%)}
-.m-card.vc-compelling,.m-card.vc-differentiated,.m-card.vc-opportunity{border-left-width:4px;border-left-style:solid}
-.m-card.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.07),transparent 55%)}
-.m-card.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(91,59,166,.07),transparent 55%)}
-.m-card.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(154,91,0,.08),transparent 55%)}
+  border-left:4px solid transparent;border-radius:0 6px 6px 0;margin:3px 0 3px -4px;padding:4px 6px 4px 9px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.story.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.15),rgba(27,122,67,.03) 70%)}
+.story.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(106,72,192,.15),rgba(106,72,192,.03) 70%)}
+.story.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(192,122,26,.16),rgba(192,122,26,.03) 70%)}
+.m-card.vc-compelling,.m-card.vc-differentiated,.m-card.vc-opportunity{border-left-width:5px;border-left-style:solid}
+.m-card.vc-compelling{border-left-color:#1B7A43;background:linear-gradient(90deg,rgba(27,122,67,.11),transparent 60%)}
+.m-card.vc-differentiated{border-left-color:#6A48C0;background:linear-gradient(90deg,rgba(106,72,192,.11),transparent 60%)}
+.m-card.vc-opportunity{border-left-color:#C07A1A;background:linear-gradient(90deg,rgba(192,122,26,.12),transparent 60%)}
 /* the badge itself gets a touch more weight so the eye catches it */
 .vcb{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+/* one-line "why it's tagged" summary (incl. how to build better) */
+.vc-why{font-family:var(--mono);font-size:10.5px;line-height:1.4;margin-top:3px;font-weight:600;opacity:.92}
+.m-card-body .vc-why{font-size:11.5px;margin-top:5px}
+.vc-why-compelling{color:#1B7A43}
+.vc-why-differentiated{color:#6A48C0}
+.vc-why-opportunity{color:#9A5B00}
+.vc-why::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;opacity:.7}
 .vc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:7px 18px;
   border-bottom:1px solid var(--line-soft,#eceef1);background:color-mix(in srgb,var(--paper,#faf9f6) 94%,transparent);
   font-family:var(--mono);font-size:10.5px}
@@ -1010,6 +1018,26 @@ function appendVcBadge(el_, node){
   if(node.vcWhy) b.title=node.vcWhy;
   el_.appendChild(b);
 }
+// A one-line "why it's tagged" summary. For build-better it names the gap AND how to build
+// around it (the fix for the dominant solvable flaw).
+function vcSummary(node){
+  const v=node.vcType; if(!v) return '';
+  if(v==='opportunity'){
+    const lims=node.limitations||[];
+    const flaw=LIM_PRIORITY.find(l=>lims.indexOf(l)>=0) || lims[0];
+    if(flaw){
+      const gap=LIM_LABEL[flaw]||flaw, fix=LIM_FIX_SHORT[flaw]||LIM_FIX[flaw]||'';
+      return fix ? ('Gap: '+gap+' \u2192 build '+fix) : ('Gap: '+gap+' \u2014 room to build better');
+    }
+    return node.vcWhy||'Room to build a better drug';
+  }
+  return node.vcWhy||'';
+}
+function appendVcWhy(el_, node){
+  if(!node.vcType) return;
+  const s=vcSummary(node); if(!s) return;
+  el_.appendChild(el('div','vc-why vc-why-'+node.vcType, escapeHtml(s)));
+}
 const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 const TWCHEV='<svg class="tw" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -1094,6 +1122,7 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       appendMkt(t, node);
       appendVcBadge(t, node);
       body.appendChild(t);
+      appendVcWhy(body, node);
       head.appendChild(body);
       head.addEventListener('click',()=>{ if(has)flipLevel('story',sk,s);
         if(curDisease){ if(curDisease!=='Misc.') openPanel(areaName,curDisease); else setPin(areaName,curDisease); } });
@@ -3114,6 +3143,7 @@ function mStoryCard(r, rank, hi){
   const k=MKIND[n.newsKind]; if(k) meta.appendChild(el('span','m-kind '+k[1],k[0]));
   appendVcBadge(meta, n);
   body.appendChild(meta);
+  appendVcWhy(body, n);
   head.appendChild(body);
   card.appendChild(head);
   return card;

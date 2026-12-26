@@ -1,0 +1,65 @@
+# Biotech News Tracker — roadmap & future-proofing notes
+
+Running notes on scaling, performance, and ideas. Update as things ship.
+
+## Done
+
+- **Lazy column rendering** — the desktop carousel builds only the focused week ±2 up
+  front; other weeks are lightweight header placeholders that hydrate on navigation
+  (all columns build when an indication is pinned). Positioning is index×width math, so
+  placeholders don't disturb layout. Initial DOM dropped ~22.8k → ~8.3k nodes at 15 weeks.
+- **Data splitting (inline recent + background archive)** — the hosted build (`--split`)
+  inlines only the 4 most recent weeks, so first paint is instant and ~constant regardless
+  of archive size. Older weeks ship in `data/archive.json` and stream in the background
+  right after first paint. Cross-week views (overview, Signals, search) wait for the
+  archive; older columns hydrate on navigation. Shell ~740KB today and it stops growing
+  with weeks (only a tiny per-week meta entry is added).
+- **Graceful archive failure** — if `data/archive.json` can't be fetched, recent weeks keep
+  working and Signals/Search show a one-line message instead of retrying forever.
+- **Self-contained build kept** — `biotech_tracker.html` is still fully inlined (works
+  offline, nothing to fetch) for download/sharing. CI builds both via `.github/workflows/build.yml`.
+- **Cross-week aggregations guarded** against not-yet-loaded weeks.
+
+## Performance reference points (15 weeks)
+
+- Self-contained HTML: ~1.6 MB. Split shell: ~740 KB + `archive.json` ~840 KB.
+- First paint: ~0.3–0.5 s. Initial DOM after lazy render: ~8.3k nodes.
+- The two scaling axes: **DOM build** (fixed by lazy columns) and **download/parse** (fixed
+  for first paint by data splitting; total archive still grows but loads in the background).
+
+## Ideas not yet done (roughly in priority order)
+
+1. **Parser resilience** — make a single malformed/empty weekly `.docx` skip itself instead
+   of risking the whole build. Matters more as uploads accumulate. Low risk, high value.
+2. **Per-week archive files** — split `archive.json` into one file per week
+   (`data/week-<id>.json`). Lets the browser cache unchanged weeks across deploys, so each
+   new week only downloads *that* week. Natural once the archive is large (~50+ weeks).
+3. **Only fetch weeks the user actually opens** — true constant *total* download, but
+   conflicts with cross-week features (overview, Signals, search) which need all weeks.
+   Would require precomputing cross-week aggregates server-side (in the parser) and shipping
+   them in a small manifest so those views don't need every week's full story data.
+4. **Build-time size check** — warn in CI if the shell HTML creeps past a threshold (e.g.
+   > 1 MB), so inlining doesn't silently regress.
+5. **Precomputed per-week counts in `meta`** — so placeholder column headers can show story
+   counts before their data loads (currently they show "…" until hydrated).
+6. **Virtualize very long columns / detail lists** — only matters if a single week ever has
+   hundreds of stories.
+7. **Service worker for offline + instant repeat loads** — previously removed because it
+   caused load failures; revisit only with a carefully tested cache-then-revalidate setup.
+8. **Date-range / "load older" control** — let the user bound how far back to load, as a
+   product-level lever on top of the technical lazy loading.
+
+## Investor-lens taste (for reference when recalibrating)
+
+- Priority when a story fits more than one: **compelling > differentiated > build-better**
+  (easiest → hardest to underwrite).
+- **Compelling** = strong, de-risked efficacy (beat active comparator, standout readout,
+  stat-sig p-value — read from the whole story incl. detail bullets).
+- **Differentiated** = a novel mechanism/route/format, even if data is unclear.
+- **Build-better** = you'd have to build a new drug to capture it: a blockbuster market with
+  an incumbent gap, OR a pioneer that showed breakthrough efficacy but stumbled on a
+  *solvable* flaw (safety/selectivity/tolerability/convenience/durability/resistance) — a
+  setback is fine, the stumble is the opening.
+- Excluded from all tags: dead/retreating programs, pure financing/sales headlines,
+  diagnostics. The red font in the source `.docx` is the authoritative negative signal
+  (from Dec 2026 W2 on), OR'd with the heuristic detector.
