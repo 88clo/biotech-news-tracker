@@ -51,8 +51,21 @@ Running notes on scaling, performance, and ideas. Update as things ship.
 
 ## Investor-lens taste (for reference when recalibrating)
 
+- **The lens is for a VENTURE investor.** "compelling" and "differentiated" require a
+  venture-stage asset: NOT big pharma / large-cap (`_BIG_PHARMA_RX`, checked on the lead
+  company, not a partner named in the headline) and NOT already approved/marketed. Big-pharma
+  and approved assets can still be **build-better targets** (the incumbent to beat).
 - Priority when a story fits more than one: **compelling > differentiated > build-better**
   (easiest → hardest to underwrite).
+- A failed/neg program is never "differentiated" (but can be build-better if it showed real
+  efficacy and stumbled on a solvable flaw).
+- Build-better now also fires on **unmet need** ("no approved therapy" → open white space).
+- Differentiation names the novelty ("Novel: molecular glue"); crowded modalities are pruned
+  (ex-vivo base/prime-edited cell therapy, me-too intravitreal complement) — revisit the
+  `_DIFF_SPECIFIC_RX` list as fields mature.
+- Known gaps the auto-rules miss: rare-disease assets whose efficacy is a knockdown %, not a
+  curated endpoint (e.g. FSHD/DM1 siRNAs the user would call build-better), and tox/tolerability
+  flaws stated only in prose. These need either more signals or a manual curated override.
 - **Compelling** = strong, de-risked efficacy (beat active comparator, standout readout,
   stat-sig p-value — read from the whole story incl. detail bullets).
 - **Differentiated** = a novel mechanism/route/format, even if data is unclear.

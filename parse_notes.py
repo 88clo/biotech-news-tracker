@@ -1348,6 +1348,18 @@ _PURE_COMMERCIAL_HL_RX = re.compile(r'(?i:'
     r'begins?\s+sal|\blaunch(?:es|ed|ing)?\b|commercial\s+launch|telehealth|priced?\s+(?:its|at)\b'
     r')')
 
+# Big pharma / large commercial players. Their assets aren't venture-stage opportunities,
+# so they can't be "compelling" or "differentiated" for a venture investor (they can still
+# be build-better *targets* -- the incumbent a new company would set out to beat).
+_BIG_PHARMA_RX = re.compile(r'(?i:'
+    r'\bPfizer\b|\bMerck\b|\bRoche\b|Genentech|Novartis|AstraZeneca|\bAZ\b|Johnson|\bJ&J\b|Janssen|'
+    r'Bristol|\bBMS\b|AbbVie|Sanofi|\bGSK\b|GlaxoSmithKline|\bAmgen\b|\bGilead\b|Eli\s+Lilly|\bLilly\b|'
+    r'Novo\s+Nordisk|\bNovo\b|\bTakeda\b|\bBayer\b|Boehringer|Astellas|Daiichi|\bOtsuka\b|\bTeva\b|'
+    r'\bBiogen\b|Regeneron|\bVertex\b|\bModerna\b|BioNTech|BeiGene|Alnylam|argenx|\bIonis\b|\bSarepta\b|'
+    r'\bIncyte\b|\bJazz\b|Neurocrine|Revolution\s+Medicines|\bRevolution\b|United\s+Therapeutics|'
+    r'Exact\s+Sciences|\bNatera\b|Halozyme|EMD\s+Serono'
+    r')')
+
 # A diagnostic / test / assay story -- not a drug, so it gets no VC drug tag.
 _DIAGNOSTIC_RX = re.compile(r'(?i:'
     r'companion\s+dx|\bCDx\b|\bassay\b|diagnostic\s+test|liquid\s+biopsy|\bcfDNA\b|'
@@ -1364,9 +1376,11 @@ _DIAGNOSTIC_RX = re.compile(r'(?i:'
 _DIFF_SPECIFIC_RX = re.compile(r'(?i:'
     r'(?:trispecific|multispecific|tetravalent|tetraspecific|bifunctional)|'
     r'(?:protein\s+)?degrader|molecular\s+glue|\bPROTAC\b|\bRIPTAC\b|allosteric|covalent\s+(?:inhibitor|binder)|'
-    r'in\s*vivo\s+(?:CAR|gene[- ]edit)|base[- ]edit|prime[- ]edit|epigenetic\s+(?:edit|silenc|reprogram|program)|'
+    r'in\s*vivo\s+(?:CAR|gene[- ]edit|base[- ]edit)|epigenetic\s+(?:silenc|reprogram|program)|'  # ex-vivo base/prime-edited cell therapy is now crowded; keep only in-vivo editing
     r'conditionally\s+active|\bmasked\b|logic-?gated|cell-?(?:targeted|penetrating)|endosomal\s+escape|\bEEV\b|'
     r'inhaled\s+(?:ASO|antisense|siRNA|oligonucleotide|mRNA|gene)|'
+    r'(?:heart|cardiac|muscle|CNS|brain|kidney|lung)-(?:directed|targeted)\s*(?:siRNA|ASO|oligo|delivery)?|extrahepatic\s+(?:siRNA|delivery)|integrin-targeted|'
+    r'AI-(?:designed|generated|discovered)|generative(?:ly)?\s+(?:designed|AI)|de\s*novo\s+(?:designed|protein|antibody|binder)|computationally\s+designed|'
     r'oral\s+(?:GLP-?1|peptide|PCSK9|amylin|insulin|antibody|small-?molecule)|'
     r'eIF2B|\bALDH2\b|pan-?(?:RAS|KRAS|TRK|HER|FGFR|AKT)|cathepsin|\bUCN2\b|\bRIPK1?\b|\bHPK1\b|\bTEAD\b|'
     r'\bWRN\b|\bPRMT5\b|\bUSP\d+\b|glucosylceramide|STING\s+agonist|\bcGAS\b'
@@ -1385,20 +1399,26 @@ _VC_LIM_LABEL = {'safety':'safety', 'selectivity':'selectivity', 'convenience':'
 # (Efficacy ceilings / narrow labels / manufacturing are excluded: not a clean fast-follow.)
 _SOLVABLE_FLAWS = ('safety', 'selectivity', 'tolerability', 'convenience', 'durability', 'resistance')
 
+# A disease with no approved therapy -- white space worth building into (a venture signal).
+_UNMET_RX = re.compile(r'(?i)no\s+(?:FDA-?)?(?:currently\s+)?approved\s+(?:therap|treatment|drug|option|medicine)')
+
 # A dying/retreating program or company: not a financing opportunity to highlight.
+# Note: matches program discontinuation (verbs), NOT "discontinuation symptoms/syndrome"
+# (a tolerability flaw), so a drug with a withdrawal-tox liability isn't miscounted as dead.
 _DEAD_RX = re.compile(r'(?i:'
-    r'discontinu|terminat|\bhalts?\b|\bhalted\b|shut\s*down|shutdown|wind(?:ing)?[- ]down|'
+    r'\bdiscontinu(?:e|ed|es|ing)\b|terminat|\bhalts?\b|\bhalted\b|shut\s*down|shutdown|wind(?:ing)?[- ]down|'
     r'chapter\s*11|bankrupt|cut[s]?\s+~?\d+%?\s*(?:of\s+)?(?:staff|workforce|headcount)|'
     r'lay(?:s|ing)?\s*off|lays?\s+off|dropped\s+(?:the\s+)?(?:program|entirely|asset)|'
     r'return(?:s|ed)?\s+(?:the\s+)?rights|deprioriti'
     r')')
 
-def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
+def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', stage=''):
     """Return (vcType, vcWhy) or (None, '').
-    hl = headline text only; blob = headline + details. 'compelling' and
-    'differentiated' are judged on the headline (the news itself), so a financing
-    or sales story isn't tagged for efficacy buried in a mechanism bullet. Dying
-    programs and non-drug (corporate) stories get no tag."""
+    The lens is for a VENTURE investor, so 'compelling' and 'differentiated' require a
+    venture-stage asset: not big pharma / large-cap, and not already approved or marketed
+    (that opportunity has passed). 'build-better' stays open to any incumbent -- a big-pharma
+    or approved blockbuster is exactly the target a new company would set out to beat.
+    Dying programs and non-drug (corporate) stories get no tag."""
     lims = lims or []
     if _DEAD_RX.search(blob) or _DIAGNOSTIC_RX.search(hl):
         return None, ''
@@ -1407,22 +1427,23 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
     # extracted benchmark. Detail bullets count (e.g. cathepsin K's p=0.002 bone data).
     std = bool(_STANDOUT_EFFICACY_RX.search(blob))
     sig = bool(_SIG_PVAL_RX.search(blob))
-    # strong signal gates "compelling"; any_efficacy (incl. a plain extracted benchmark)
-    # gates the build-better-through-setback path, where sentiment is negative by nature.
     strong_efficacy = (bar == 'active') or std or sig or (pos and bool(eff))
     any_efficacy = (bar == 'active') or std or sig or bool(eff)
     solvable = [l for l in lims if l in _SOLVABLE_FLAWS]
+    big = bool(_BIG_PHARMA_RX.search(company or ''))   # the lead company, not a big-pharma partner named in the headline
+    approved = bool(re.search(r'(?i)\b(approved|marketed)\b', stage or ''))
+    venture = is_drug and not big and not approved   # a VC-investable, independent, pre-approval asset
     # Priority (hardest to underwrite goes last): compelling > differentiated > build-better.
-    #   compelling     - strong, de-risked efficacy you can back directly.
-    #   differentiated - a novel mechanism; interesting but inherently higher risk.
-    #   build-better   - you'd have to build a new drug to capture it; hardest of all.
-    if is_drug and (not neg) and strong_efficacy and not _PURE_COMMERCIAL_HL_RX.search(hl):
+    #   compelling     - strong, de-risked efficacy you can back directly (venture-stage).
+    #   differentiated - a novel mechanism; interesting but higher risk (venture-stage).
+    #   build-better   - you'd have to build a new drug to capture it; incumbent can be anyone.
+    if venture and (not neg) and strong_efficacy and not _PURE_COMMERCIAL_HL_RX.search(hl):
         why = ('Beat an active comparator' if bar == 'active' else
                'Standout efficacy readout' if std else
                'Statistically significant efficacy' if sig else
                'Positive data with a concrete efficacy readout')
         return 'compelling', why
-    if is_drug:
+    if venture and (not neg):   # a failed program isn't a differentiated venture bet
         ms = _DIFF_SPECIFIC_RX.search(blob)
         if ms:
             return 'differentiated', 'Novel: ' + ms.group(0).strip()
@@ -1438,6 +1459,9 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff):
         flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
         return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
                                ' issue \u2014 room to build a cleaner drug')
+    # (c) a disease with no approved therapy -- open white space to build the first drug in.
+    if is_drug and not neg and _UNMET_RX.search(blob):
+        return 'opportunity', 'No approved therapy \u2014 open white space to build in'
     return None, ''
 
 # Nature of the news (for the "concepts rising vs failing" summaries).
@@ -1905,7 +1929,8 @@ def parse_week(path, meta):
         bar = extract_bar(blob)
         eff = extract_efficacy(blob)
         _is_drug = asset or bool(modality) or bool(extract_target(blob))
-        vc_type, vc_why = classify_vc(node['full_text'], blob, neg, mk, bar, lims, positive, _is_drug, eff)
+        _company = extract_company(node['full_text'])
+        vc_type, vc_why = classify_vc(node['full_text'], blob, neg, mk, bar, lims, positive, _is_drug, eff, _company, stage)
         return {
             'mkt': mk, 'mktLabel': mklabel, 'mstatus': mstatus,
             'neg': neg, 'pos': positive,
