@@ -1,0 +1,29 @@
+# Manual investor-lens overrides.
+#
+# The heuristic classifier can't make every call a venture investor would (e.g. "is this
+# BCL6 ORR good enough", "this company is public now at a high valuation", "the efficacy is
+# a knockdown %, not a curated endpoint"). This list lets us pin a specific story's lens tag
+# by hand; it wins over the heuristic.
+#
+# Each entry:
+#   match : a distinctive substring that must appear in the story headline (case-insensitive).
+#           Use a unique drug name / program code / company so it matches exactly one story.
+#   type  : "compelling" | "differentiated" | "opportunity" | None  (None suppresses any tag)
+#   why   : the one-line summary shown under the story (for build-better, say HOW to build).
+#
+# First matching entry wins. Keep match strings unique to avoid catching the wrong story.
+
+VC_OVERRIDES = [
+    # --- Dec 2026 W2 ---
+    {"match": "Enara",       "type": "differentiated", "why": "Novel: pan-tumor TCE, complete regressions in preclinical models"},
+    {"match": "Epicrispr",   "type": "differentiated", "why": "Novel: epigenetic DUX4 silencing (watch for differentiated FSHD efficacy)"},
+    {"match": "Treeline",    "type": "opportunity",    "why": "Build-better: a stronger BCL6 degrader (ORR modest; now public / high-value)"},
+    {"match": "Epkinly",     "type": "opportunity",    "why": "Build-better: strong ORR/PFS but no OS benefit yet"},
+    {"match": "claseprubart","type": "opportunity",    "why": "Build-better: MMN data looks interesting (Dianthus already ~$6B)"},
+    {"match": "bocunebart",  "type": "opportunity",    "why": "Build-better: bocunebart looks weak yet blockbuster sales expected"},
+
+    # --- Dec 2026 W3 ---
+    {"match": "SRP-1001",    "type": "opportunity",    "why": "Build-better: improve on the DUX4 siRNA's shortcomings"},
+    {"match": "SRP-1003",    "type": "opportunity",    "why": "Build-better: splicing repair lagged knockdown \u2014 room to improve"},
+    {"match": "azetukalner", "type": "opportunity",    "why": "Build-better: efficacy shown but discontinuation/tolerability to improve"},
+]

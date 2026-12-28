@@ -64,8 +64,18 @@ Running notes on scaling, performance, and ideas. Update as things ship.
   (ex-vivo base/prime-edited cell therapy, me-too intravitreal complement) — revisit the
   `_DIFF_SPECIFIC_RX` list as fields mature.
 - Known gaps the auto-rules miss: rare-disease assets whose efficacy is a knockdown %, not a
-  curated endpoint (e.g. FSHD/DM1 siRNAs the user would call build-better), and tox/tolerability
-  flaws stated only in prose. These need either more signals or a manual curated override.
+  curated endpoint (e.g. FSHD/DM1 siRNAs), tox/tolerability flaws stated only in prose, and
+  "is the data good enough / is this company too big now" judgments. These go in the manual
+  override list.
+- **Manual overrides** (`vc_overrides.py`): a list of `{match, type, why}` that pins a specific
+  story's lens tag over the heuristic (type=None suppresses). Match on a unique drug/program
+  name. Use it for the calls the heuristic can't make (high-valuation public cos, modest-but-
+  interesting data, build-better reframes of big-pharma assets). Seeded from Dec W2–W4 feedback.
+- Also non-venture now: big-pharma partner in a deal headline is ignored (we check the lead
+  company), reverse-merger / IPO / SPAC headlines (already public), and BeOne/BeiGene, Lundbeck.
+- Open follow-up: W2 has duplicated stories (Otsuka/Ionis ulefnersen, Inventiva lanifibranor)
+  from the source digest — cleanest fix is a corrected re-upload (as done for W3), since the
+  two copies are near-duplicates with slightly different wording (not exact-match dedupable).
 - **Compelling** = strong, de-risked efficacy (beat active comparator, standout readout,
   stat-sig p-value — read from the whole story incl. detail bullets).
 - **Differentiated** = a novel mechanism/route/format, even if data is unclear.

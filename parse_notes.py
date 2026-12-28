@@ -1357,8 +1357,24 @@ _BIG_PHARMA_RX = re.compile(r'(?i:'
     r'Novo\s+Nordisk|\bNovo\b|\bTakeda\b|\bBayer\b|Boehringer|Astellas|Daiichi|\bOtsuka\b|\bTeva\b|'
     r'\bBiogen\b|Regeneron|\bVertex\b|\bModerna\b|BioNTech|BeiGene|Alnylam|argenx|\bIonis\b|\bSarepta\b|'
     r'\bIncyte\b|\bJazz\b|Neurocrine|Revolution\s+Medicines|\bRevolution\b|United\s+Therapeutics|'
-    r'Exact\s+Sciences|\bNatera\b|Halozyme|EMD\s+Serono'
+    r'Exact\s+Sciences|\bNatera\b|Halozyme|EMD\s+Serono|BeiGene|\bBeOne\b|Lundbeck'
     r')')
+
+# A public-market / going-public event -- the venture window has closed.
+_PUBLIC_EVENT_RX = re.compile(r'(?i)reverse\s+merger|\bSPAC\b|went\s+public|\bIPO\b|direct\s+listing')
+
+try:
+    from vc_overrides import VC_OVERRIDES
+except Exception:
+    VC_OVERRIDES = []
+def apply_vc_override(headline, vc_type, vc_why):
+    """Manual per-story overrides win over the heuristic. type=None suppresses any tag."""
+    tl = (headline or '').lower()
+    for ov in VC_OVERRIDES:
+        m = ov.get('match', '')
+        if m and m.lower() in tl:
+            return ov.get('type'), ov.get('why', '')
+    return vc_type, vc_why
 
 # A diagnostic / test / assay story -- not a drug, so it gets no VC drug tag.
 _DIAGNOSTIC_RX = re.compile(r'(?i:'
@@ -1432,7 +1448,8 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     solvable = [l for l in lims if l in _SOLVABLE_FLAWS]
     big = bool(_BIG_PHARMA_RX.search(company or ''))   # the lead company, not a big-pharma partner named in the headline
     approved = bool(re.search(r'(?i)\b(approved|marketed)\b', stage or ''))
-    venture = is_drug and not big and not approved   # a VC-investable, independent, pre-approval asset
+    public = bool(_PUBLIC_EVENT_RX.search(hl))          # already public (reverse merger / IPO) -> venture window closed
+    venture = is_drug and not big and not approved and not public   # a VC-investable, independent, pre-approval asset
     # Priority (hardest to underwrite goes last): compelling > differentiated > build-better.
     #   compelling     - strong, de-risked efficacy you can back directly (venture-stage).
     #   differentiated - a novel mechanism; interesting but higher risk (venture-stage).
@@ -1931,6 +1948,7 @@ def parse_week(path, meta):
         _is_drug = asset or bool(modality) or bool(extract_target(blob))
         _company = extract_company(node['full_text'])
         vc_type, vc_why = classify_vc(node['full_text'], blob, neg, mk, bar, lims, positive, _is_drug, eff, _company, stage)
+        vc_type, vc_why = apply_vc_override(node['full_text'], vc_type, vc_why)
         return {
             'mkt': mk, 'mktLabel': mklabel, 'mstatus': mstatus,
             'neg': neg, 'pos': positive,
