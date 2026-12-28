@@ -9962,8 +9962,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 42K × 60% eligible (corticosteroid-refractory) × 30% treated × $150K net = $1.1B peak sales",
@@ -10313,8 +10313,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 1.2M × 65% virologically suppressed × 15% switch to Bixlenvo × $50K net = $5.9B peak sales",
@@ -18728,8 +18728,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a next-gen version fixes the resistance",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 23K US new CLL/yr × 65% 1L-treated × 50% BTKi share × $180K net = $1.3B peak sales",
@@ -32324,8 +32324,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 966K US polymyalgia rheumatica × 40% relapsing/steroid-taper difficulty × 10% treated × $30K net = $1.2B peak sales",

@@ -67,6 +67,14 @@ VC_OVERRIDES = [
     # vs Padcev, never tested head-to-head, CP301 excludes prior Nectin-4/MMAE ADC -> no
     # post-Padcev data. China-centric; not a US venture-lens highlight.
     {"match": "bulumtatug",  "type": None,            "why": ""},
+
+    # --- Per-week review: Aug 2026 W1 ---
+    # Just-IPO'd / commercial-event fast-followers whose "better version" is already built & public.
+    {"match": "BH-30643",     "type": None,            "why": ""},  # BlossomHill 4th-gen EGFR, just IPO'd, crowded resistance niche
+    {"match": "daraxonrasib", "type": None,            "why": ""},  # Revolution large-cap; this story is an opex-guidance event
+    {"match": "LTG-001",      "type": None,            "why": ""},  # Latigo Nav1.8, just IPO'd, me-too behind approved Journavx
+    {"match": "levosimendan", "type": "opportunity",
+     "why": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst"},
 ]
 
 
