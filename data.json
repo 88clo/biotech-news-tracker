@@ -49827,8 +49827,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: mutant-CALR antibody; venture-stage play on a target big pharma is now validating",
                         "details": [
                           {
                             "html": "Market size: 150K US ET × 25% CALR-mutant × 20% treated × $100K net = $750M peak sales",
@@ -51138,8 +51138,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: long-acting TSLPxIL-33 bispecific; space validated by GSK/Clement $1.4B deal the same week",
                         "details": [
                           {
                             "html": "Market size: 16M US COPD × 10% mod/sev exacerbating despite inhalers × 10% treated × $25K net = $4B peak sales",
@@ -51354,8 +51354,8 @@
                         },
                         "asset": false,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build-better: MC4R validated ($10.1B AZ); oral/weekly owned, but variant-correctors and CV-clean biased agonists for broad obesity stay open",
                         "details": [
                           {
                             "html": "Market size: 10K US acquired hypothalamic obesity × 80% eligible × 40% treated × $300K net = $960M peak sales",
@@ -56800,8 +56800,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build-better: off-the-shelf CD19xCD3 drives autoimmune remission; Gr3 neurotox/CRS is the fixable flaw",
                         "details": [
                           {
                             "html": "Market size: 1.5M US RA × 10% refractory × 5% treated × $80K net = $600M peak sales",
@@ -57508,8 +57508,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build-better: MC4R validated ($10.1B AZ); oral/weekly owned, but variant-correctors and CV-clean biased agonists for broad obesity stay open",
                         "details": [
                           {
                             "html": "Market size: 15K US eligible genetic/hypothalamic obesity × 80% eligible × 40% treated × $300K net = $1.4B peak sales; 9M26 sales $224M (+63%)",
@@ -57701,8 +57701,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: hypoimmune (HLA-KO/CD47) islets aiming for immunosuppression-free T1D; no efficacy yet",
                         "details": [
                           {
                             "html": "Market size: 1.6M US T1D × 20% eligible × 2% treated × $300K net = $1.9B peak sales",
@@ -57834,8 +57834,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: cell-penetrating EEV oligo delivery; best-in-class 39% splicing correction, no function data yet",
                     "details": [
                       {
                         "html": "Market size: 40K US DM1 × 60% eligible × 20% treated × $300K net = $1.4B peak sales",
@@ -57908,8 +57908,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: STMN2-restoring splicing ASO (50% slowing is relative, absolutes undisclosed)",
                         "details": [
                           {
                             "html": "Market size: 33K US ALS × 90% sporadic × 25% treated × $150K net = $1.1B peak sales",

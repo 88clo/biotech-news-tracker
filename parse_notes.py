@@ -1375,7 +1375,8 @@ _PUBLIC_EVENT_RX = re.compile(r'(?i)reverse\s+merger|\bSPAC\b|went\s+public|\bIP
 # pharma) they can be a build-better target but are not themselves a venture 'compelling' or
 # 'differentiated' bet. Kept separate from _BIG_PHARMA_RX only for clarity.
 _LARGE_CAP_RX = re.compile(r'(?i:'
-    r'Genmab|\bSummit\b|\bAkeso\b|\bLegend\b|Insmed|Hansoh'
+    r'Genmab|\bSummit\b|\bAkeso\b|\bLegend\b|Insmed|Hansoh|Cytokinetics|Biohaven|Hengrui|'
+    r'Revolution\s+Med'
     r')')
 
 try:
@@ -1426,6 +1427,10 @@ _DIFF_GENERIC_RX = re.compile(r'(?i:'
 _VC_LIM_LABEL = {'safety':'safety', 'selectivity':'selectivity', 'convenience':'convenience',
                  'durability':'durability', 'incomplete':'modest efficacy', 'tolerability':'tolerability',
                  'narrow':'narrow label', 'resistance':'resistance'}
+# The most impactful improvement a fast-follower would build for each flaw (for build-better whys).
+_VC_FIX_PHRASE = {'safety':'cleaner-safety', 'tolerability':'better-tolerated', 'durability':'more durable',
+                  'convenience':'less-frequent or oral', 'modest efficacy':'more effective',
+                  'selectivity':'more selective', 'narrow label':'broader-label', 'resistance':'next-gen'}
 # Flaws a better molecule can engineer out -- the "build a cleaner version" opening.
 # (Efficacy ceilings / narrow labels / manufacturing are excluded: not a clean fast-follow.)
 _SOLVABLE_FLAWS = ('safety', 'selectivity', 'tolerability', 'convenience', 'durability', 'resistance')
@@ -1470,17 +1475,22 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     #   differentiated - a novel mechanism; interesting but higher risk (venture-stage).
     #   build-better   - you'd have to build a new drug to capture it; incumbent can be anyone.
     if venture and (not neg) and strong_efficacy and not _PURE_COMMERCIAL_HL_RX.search(hl):
-        why = ('Beat an active comparator' if bar == 'active' else
-               'Standout efficacy readout' if std else
-               'Statistically significant efficacy' if sig else
-               'Positive data with a concrete efficacy readout')
+        # Lead with the single best stat; tag how high the bar was.
+        ctx = ('beat active comparator' if bar == 'active' else
+               'stat-sig' if sig else 'standout readout' if std else 'positive readout')
+        why = (eff + ' \u2014 ' + ctx) if eff else (
+               'Beat an active comparator' if bar == 'active' else
+               'Statistically significant efficacy' if sig else 'Standout efficacy readout')
         return 'compelling', why
     if venture and (not neg):   # a failed program isn't a differentiated venture bet
+        # Lead with the novel feature, but append the efficacy signal when present -- a real
+        # readout matters far more than the mechanism label alone.
         ms = _DIFF_SPECIFIC_RX.search(blob)
         if ms:
-            return 'differentiated', 'Novel: ' + ms.group(0).strip()
+            base = 'Novel: ' + ms.group(0).strip()
+            return 'differentiated', (base + ' \u2014 ' + eff) if eff else base
         if _DIFF_GENERIC_RX.search(blob):
-            return 'differentiated', 'Novel / differentiated approach'
+            return 'differentiated', ('Novel approach \u2014 ' + eff) if eff else 'Novel / differentiated approach'
     # build-better: (a) a blockbuster-sized market whose incumbent has a gap, or
     # (b) a pioneer that showed breakthrough efficacy but stumbled on a SOLVABLE flaw --
     # a setback is fine, that stumble IS the opening (e.g. a cleaner B7-H4 ADC).
@@ -1490,14 +1500,15 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     if (mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims and revealed_gap
             and not _PURE_COMMERCIAL_HL_RX.search(hl)):
         flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
-        return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
+        fix = _VC_FIX_PHRASE.get(flaw, 'better')
+        return 'opportunity', 'Build better: a ' + fix + ' version \u2014 blockbuster market, incumbent\u2019s ' + flaw + ' gap'
     if any_efficacy and solvable and not approved:   # the pioneer's stumble is the opening
         flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
-        return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
-                               ' issue \u2014 room to build a cleaner drug')
+        fix = _VC_FIX_PHRASE.get(flaw, 'cleaner')
+        return 'opportunity', 'Build better: efficacy is there \u2014 a ' + fix + ' version fixes the ' + flaw
     # (c) a disease with no approved therapy -- open white space to build the first drug in.
     if is_drug and not neg and _UNMET_RX.search(blob):
-        return 'opportunity', 'No approved therapy \u2014 open white space to build in'
+        return 'opportunity', 'No approved therapy \u2014 first-in-disease white space'
     return None, ''
 
 # Nature of the news (for the "concepts rising vs failing" summaries).
