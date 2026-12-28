@@ -44398,57 +44398,8 @@
                       }
                     ],
                     "type": "story",
-                    "title": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed from 4Q26 after biopsy reads &quot;cannot be reliably interpreted&quot;",
-                    "label": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed from 4Q26 after biopsy reads \"cannot be reliably interpreted\""
-                  },
-                  {
-                    "mkt": 2100.0,
-                    "mktLabel": "$2.1B",
-                    "mstatus": "quant",
-                    "neg": true,
-                    "pos": false,
-                    "company": "Inventiva",
-                    "modality": "Small molecule",
-                    "target": null,
-                    "payload": null,
-                    "cellType": null,
-                    "limitations": null,
-                    "stage": "Phase 3",
-                    "stageRank": 4,
-                    "newsKind": "setback",
-                    "efficacy": null,
-                    "bar": null,
-                    "seg": {
-                      "line": [],
-                      "histo": [],
-                      "bio": []
-                    },
-                    "asset": true,
-                    "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
-                    "details": [
-                      {
-                        "html": "Market size: 15M US MASH × 35% F2/F3 × 2% treated × $20K net = $2.1B peak sales",
-                        "children": []
-                      },
-                      {
-                        "html": "Activating PPARa/d/g together lowers steatosis/inflammation/scarring",
-                        "children": []
-                      },
-                      {
-                        "html": "Ph2b NATIVE previously showed 49% vs 22% pbo MASH resolution and 48% vs 29% ≥1-stage fibrosis improvement at W24 (1,200 mg)",
-                        "children": [
-                          {
-                            "html": "Madrigal Rezdiffra previously showed 30% vs 10% and 26% vs 14% at W52 (MAESTRO-NASH, 100 mg)",
-                            "children": []
-                          }
-                        ]
-                      }
-                    ],
-                    "type": "story",
-                    "title": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed past 4Q26 as liver biopsy reads &quot;cannot be reliably interpreted&quot;; timing update 1Q27",
-                    "label": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed past 4Q26 as liver biopsy reads \"cannot be reliably interpreted\"; timing update 1Q27"
+                    "title": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed past 4Q26 after liver biopsy reads “cannot be reliably interpreted”; timing update expected 1Q27",
+                    "label": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: Ph3 NATiV3 topline delayed past 4Q26 after liver biopsy reads “cannot be reliably interpreted”; timing update expected 1Q27"
                   }
                 ]
               },
@@ -45160,56 +45111,8 @@
                           }
                         ],
                         "type": "story",
-                        "title": "Otsuka/Ionis intrathecal FUS ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 for death / permanent ventilation / rescue / withdrawal vs pbo through W72",
-                        "label": "Otsuka/Ionis intrathecal FUS ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 for death / permanent ventilation / rescue / withdrawal vs pbo through W72"
-                      },
-                      {
-                        "mkt": 44.0,
-                        "mktLabel": "$44M",
-                        "mstatus": "quant",
-                        "neg": false,
-                        "pos": true,
-                        "company": "Otsuka/Ionis",
-                        "modality": "ASO/antisense",
-                        "target": "SOD1",
-                        "payload": null,
-                        "cellType": null,
-                        "limitations": null,
-                        "stage": "Phase 3",
-                        "stageRank": 4,
-                        "newsKind": "positive data",
-                        "efficacy": null,
-                        "bar": "placebo",
-                        "seg": {
-                          "line": [],
-                          "histo": [],
-                          "bio": []
-                        },
-                        "asset": true,
-                        "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
-                        "details": [
-                          {
-                            "html": "Market size: 350 G7 FUS-ALS × 90% eligible × 70% treated × $200K net = $44M peak sales",
-                            "children": []
-                          },
-                          {
-                            "html": "FUS is RNA-binding protein that motor neurons use to process RNA &gt; mutations make it clump and trap other RNA-binding proteins &gt; motor neurons die &gt; intrathecal ASO destroys FUS RNA",
-                            "children": []
-                          },
-                          {
-                            "html": "Serum NfL 50% lower vs pbo (relative)",
-                            "children": []
-                          },
-                          {
-                            "html": "Biogen SOD1 ASO tofersen previously showed 7.0 vs 8.1-pt ALSFRS-R decline vs pbo at W28 in SOD1-ALS (not stat-sig, VALOR)",
-                            "children": []
-                          }
-                        ],
-                        "type": "story",
-                        "title": "Otsuka/Ionis FUS-targeted ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 vs pbo on death, permanent ventilation, rescue, or progression withdrawal through M17",
-                        "label": "Otsuka/Ionis FUS-targeted ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 vs pbo on death, permanent ventilation, rescue, or progression withdrawal through M17"
+                        "title": "Otsuka/Ionis intrathecal FUS-targeted ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 vs pbo on death, permanent ventilation, rescue, or progression withdrawal through W72 (~M17)",
+                        "label": "Otsuka/Ionis intrathecal FUS-targeted ASO ulefnersen for FUS-ALS: Ph3 FUSION showed HR 0.28 vs pbo on death, permanent ventilation, rescue, or progression withdrawal through W72 (~M17)"
                       }
                     ]
                   },

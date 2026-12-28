@@ -26,6 +26,14 @@ VC_OVERRIDES = [
     {"match": "SRP-1001",    "type": "opportunity",    "why": "Build-better: improve on the DUX4 siRNA's shortcomings"},
     {"match": "SRP-1003",    "type": "opportunity",    "why": "Build-better: splicing repair lagged knockdown \u2014 room to improve"},
     {"match": "azetukalner", "type": "opportunity",    "why": "Build-better: efficacy shown but discontinuation/tolerability to improve"},
+
+    # --- Suppressions (reviewed, judged not a venture-lens highlight) ---
+    # Orzeyful (oveporexton): Takeda, approved blockbuster; orexin agonism is validated
+    # but the space is crowded (Takeda's own TAK-360/495, Alkermes, Centessa) -- not this story.
+    {"match": "Orzeyful",    "type": None,             "why": ""},
+    # cemdisiran (Livsayis): Regeneron/Alnylam, approved; C5 is a crowded/validated target,
+    # not venture white space.
+    {"match": "cemdisiran",  "type": None,             "why": ""},
 ]
 
 
