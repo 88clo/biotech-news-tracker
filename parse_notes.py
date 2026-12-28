@@ -1348,6 +1348,14 @@ _PURE_COMMERCIAL_HL_RX = re.compile(r'(?i:'
     r'begins?\s+sal|\blaunch(?:es|ed|ing)?\b|commercial\s+launch|telehealth|priced?\s+(?:its|at)\b'
     r')')
 
+# Not a drug-asset story at all: a government/agency action, a payer/market-access report,
+# or market-research on prescriber preference. There is no venture asset to back here, so it
+# gets no lens tag even if it names a blockbuster drug.
+_NON_ASSET_HL_RX = re.compile(r'(?i:'
+    r'\bCMS\b|\bDEA\b|\bICER\b|\bFTC\b|Schedule\s+I\b|placed?\b.{0,30}\bSchedule\b|'
+    r'Spherix|physician\s+preference|most-?requested\s+brand|market\s+research\b'
+    r')')
+
 # Big pharma / large commercial players. Their assets aren't venture-stage opportunities,
 # so they can't be "compelling" or "differentiated" for a venture investor (they can still
 # be build-better *targets* -- the incumbent a new company would set out to beat).
@@ -1362,6 +1370,13 @@ _BIG_PHARMA_RX = re.compile(r'(?i:'
 
 # A public-market / going-public event -- the venture window has closed.
 _PUBLIC_EVENT_RX = re.compile(r'(?i)reverse\s+merger|\bSPAC\b|went\s+public|\bIPO\b|direct\s+listing')
+
+# Large-cap / commercial-stage public biotechs: past the venture entry point, so (like big
+# pharma) they can be a build-better target but are not themselves a venture 'compelling' or
+# 'differentiated' bet. Kept separate from _BIG_PHARMA_RX only for clarity.
+_LARGE_CAP_RX = re.compile(r'(?i:'
+    r'Genmab|\bSummit\b|\bAkeso\b|\bLegend\b|Insmed|Hansoh'
+    r')')
 
 try:
     from vc_overrides import VC_OVERRIDES
@@ -1381,7 +1396,7 @@ _DIAGNOSTIC_RX = re.compile(r'(?i:'
     r'companion\s+dx|\bCDx\b|\bassay\b|diagnostic\s+test|liquid\s+biopsy|\bcfDNA\b|'
     r'methylation\s+blood\s+test|screening\s+blood\s+test|\bMCED\b|\b(?:DNA|RNA|blood)\s+test\b|'
     r'\b(?:non-?coding\s+)?RNA\s+(?:blood\s+)?test|biomarker\s+(?:discovery|test|panel)|'
-    r'detection\s+test|screening\s+assay|\bIVD\b'
+    r'detection\s+test|screening\s+assay|\bIVD\b|510\(k\)|\bAI\s+software\b|imaging\s+software'
     r')')
 
 # Differentiation: a distinctive mechanism / format / route / target, even without clear
@@ -1436,7 +1451,7 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     or approved blockbuster is exactly the target a new company would set out to beat.
     Dying programs and non-drug (corporate) stories get no tag."""
     lims = lims or []
-    if _DEAD_RX.search(blob) or _DIAGNOSTIC_RX.search(hl):
+    if _DEAD_RX.search(blob) or _DIAGNOSTIC_RX.search(hl) or _NON_ASSET_HL_RX.search(hl):
         return None, ''
     # Efficacy evidence, read from the WHOLE story (headline + details): a beaten active
     # comparator, a standout readout, a stat-sig result/low p-value, or a concrete
@@ -1446,7 +1461,7 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     strong_efficacy = (bar == 'active') or std or sig or (pos and bool(eff))
     any_efficacy = (bar == 'active') or std or sig or bool(eff)
     solvable = [l for l in lims if l in _SOLVABLE_FLAWS]
-    big = bool(_BIG_PHARMA_RX.search(company or ''))   # the lead company, not a big-pharma partner named in the headline
+    big = bool(_BIG_PHARMA_RX.search(company or '')) or bool(_LARGE_CAP_RX.search(company or ''))   # lead company only (not a big-pharma partner in the headline)
     approved = bool(re.search(r'(?i)\b(approved|marketed)\b', stage or ''))
     public = bool(_PUBLIC_EVENT_RX.search(hl))          # already public (reverse merger / IPO) -> venture window closed
     venture = is_drug and not big and not approved and not public   # a VC-investable, independent, pre-approval asset
@@ -1469,10 +1484,14 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     # build-better: (a) a blockbuster-sized market whose incumbent has a gap, or
     # (b) a pioneer that showed breakthrough efficacy but stumbled on a SOLVABLE flaw --
     # a setback is fine, that stumble IS the opening (e.g. a cleaner B7-H4 ADC).
-    if mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims:
+    # The news has to reveal the gap: a setback, or data that is present but not a clean win.
+    # A routine strong approval of a blockbuster is a competitor, not a build-better opening.
+    revealed_gap = neg or (bool(lims) and not strong_efficacy)
+    if (mk is not None and mk >= VC_BLOCKBUSTER_MUSD and lims and revealed_gap
+            and not _PURE_COMMERCIAL_HL_RX.search(hl)):
         flaw = next((_VC_LIM_LABEL[l] for l in lims if l in _VC_LIM_LABEL), lims[0])
         return 'opportunity', 'Blockbuster market with a ' + flaw + ' gap \u2014 room to build better'
-    if any_efficacy and solvable:
+    if any_efficacy and solvable and not approved:   # the pioneer's stumble is the opening
         flaw = _VC_LIM_LABEL.get(solvable[0], solvable[0])
         return 'opportunity', ('Breakthrough efficacy with a fixable ' + flaw +
                                ' issue \u2014 room to build a cleaner drug')

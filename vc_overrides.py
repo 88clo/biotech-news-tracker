@@ -27,6 +27,19 @@ VC_OVERRIDES = [
     {"match": "SRP-1003",    "type": "opportunity",    "why": "Build-better: splicing repair lagged knockdown \u2014 room to improve"},
     {"match": "azetukalner", "type": "opportunity",    "why": "Build-better: efficacy shown but discontinuation/tolerability to improve"},
 
+    # --- Dec W3/W4 review + cross-week consistency ---
+    # ivonescimab beat Keytruda, but Summit/Akeso are large-cap public -- same logic as
+    # Dianthus: rich data past venture entry -> build-better, not compelling.
+    {"match": "ivonescimab", "type": "opportunity",
+     "why": "Validated PD-1\u00d7VEGF but Summit/Akeso past venture entry \u2014 build a better/next-gen one"},
+    # Label fixes (mechanism was mislabeled by the generic matcher):
+    {"match": "CovalentAI",  "type": "differentiated", "why": "Novel: covalent KRAS G12C (on + off state)"},
+    {"match": "Puhe",        "type": "differentiated", "why": "Novel: pan-RAS(ON) molecular glue (+ STAT6 degrader)"},
+    # Reviewed data calls (Dec W3/W4):
+    {"match": "IM-1021",     "type": "differentiated", "why": "Novel: ROR1 ADC, modern TOP1 payload (16% CRR caps the ceiling)"},
+    {"match": "TN-201",      "type": "differentiated", "why": "Novel: one-time AAV correction of MYBPC3 HCM \u2014 white space vs symptom drugs"},
+    {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CyTac targeted cell depletion (CCR2); 38% CMML ORR promising, not definitive"},
+
     # --- Suppressions (reviewed, judged not a venture-lens highlight) ---
     # Orzeyful (oveporexton): Takeda, approved blockbuster; orexin agonism is validated
     # but the space is crowded (Takeda's own TAK-360/495, Alkermes, Centessa) -- not this story.
@@ -34,6 +47,11 @@ VC_OVERRIDES = [
     # cemdisiran (Livsayis): Regeneron/Alnylam, approved; C5 is a crowded/validated target,
     # not venture white space.
     {"match": "cemdisiran",  "type": None,             "why": ""},
+    # risto-cel: Beam, ~$3-4B public (past venture entry); base-edited SCD hard to
+    # differentiate from Vertex/CRISPR Casgevy.
+    {"match": "risto-cel",   "type": None,             "why": ""},
+    # remibrutinib (Rhapsido): Novartis, approved/late-stage big-pharma BTK -- not venture.
+    {"match": "remibrutinib", "type": None,            "why": ""},
 ]
 
 
