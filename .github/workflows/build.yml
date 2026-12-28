@@ -1,7 +1,7 @@
 name: Rebuild tracker
 on:
   push:
-    paths: ['notes/**', 'template.html', 'parse_notes.py', '.github/workflows/build.yml']
+    paths: ['notes/**', 'template.html', 'parse_notes.py', 'vc_overrides.py', 'insights.py', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
   contents: write

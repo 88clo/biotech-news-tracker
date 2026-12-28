@@ -29457,8 +29457,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 80K US NT1 pts × 40% treated × $150K net = $4.8B peak sales",
@@ -32263,8 +32263,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 85K US MG × 80% generalized × 85% AChR-positive × 10% asset-treated × $250K annual net = $1.4B peak sales",
