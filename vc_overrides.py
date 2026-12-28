@@ -39,6 +39,13 @@ VC_OVERRIDES = [
     {"match": "IM-1021",     "type": "differentiated", "why": "Novel: ROR1 ADC, cleaner TOP1 payload than loncastuximab's PBD (16% CRR caps it)"},
     {"match": "TN-201",      "type": "differentiated", "why": "Novel: one-time AAV correction of MYBPC3 HCM \u2014 white space vs symptom drugs"},
     {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CCR2 CyTac monocyte depletor; 38% monotherapy ORR in post-HMA CMML (aza-combos run higher, not same-regimen); atypical CRS a flag"},
+    {"match": "CLN-978",     "type": "opportunity",    "why": "Build-better: off-the-shelf CD19xCD3 drives autoimmune remission; Gr3 neurotox/CRS is the fixable flaw"},
+    {"match": "QRL-201",     "type": "differentiated", "why": "Novel: STMN2-restoring splicing ASO (50% slowing is relative, absolutes undisclosed)"},
+    {"match": "SC451",       "type": "differentiated", "why": "Novel: hypoimmune (HLA-KO/CD47) islets aiming for immunosuppression-free T1D; no efficacy yet"},
+    {"match": "VX-670",      "type": "differentiated", "why": "Novel: cell-penetrating EEV oligo delivery; best-in-class 39% splicing correction, no function data yet"},
+    {"match": "DMR-001",     "type": "differentiated", "why": "Novel: mutant-CALR antibody; venture-stage play on a target big pharma is now validating"},
+    {"match": "AB-6725",     "type": "differentiated", "why": "Novel: long-acting TSLPxIL-33 bispecific; space validated by GSK/Clement $1.4B deal the same week"},
+    {"match": "Imcivree",    "type": "opportunity",    "why": "Build-better: MC4R validated ($10.1B AZ); oral/weekly owned, but variant-correctors and CV-clean biased agonists for broad obesity stay open"},
 
     # --- Suppressions (reviewed, judged not a venture-lens highlight) ---
     # Orzeyful (oveporexton): Takeda, approved blockbuster; orexin agonism is validated

@@ -56322,7 +56322,7 @@
                         "asset": true,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: CCR2 CyTac monocyte depletor; 38% ORR in post-HMA-failure CMML (hard setting), tempered by atypical CRS",
+                        "vcWhy": "Novel: CCR2 CyTac monocyte depletor; 38% monotherapy ORR in post-HMA CMML (aza-combos run higher, not same-regimen); atypical CRS a flag",
                         "details": [
                           {
                             "html": "CCR2 sits mostly inside cell membrane, leaving antibody little to grip &gt; small molecule fits pocket within it; linker snaps it onto antibody in IV bag within secs, adding long half-life and cell killing",

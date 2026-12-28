@@ -82,6 +82,18 @@ Running notes on scaling, performance, and ideas. Update as things ship.
 - An **atypical safety signal for the modality** is a red flag worth weighting (e.g. CRS from a
   targeted cytotoxic like Solu's CCR2 depletor — CRS is expected from T-cell engagers, not ADCs/
   cytotoxics — so it signals an on-target cytokine liability that caps "compelling").
+- **Enumerate the distinct axes of build-better** before deciding the wedge is closed: mechanism,
+  population, safety/market expansion, formulation. An incumbent owning the obvious axis doesn't
+  foreclose orthogonal ones. E.g. Rhythm/AZ own oral+weekly MC4R within rare-genetic obesity, but
+  variant-correctors (reach misfolded-MC4R patients agonists can't — cf. Congruence) and CV-clean
+  biased agonists (open *common* obesity — cf. Superluminal) are untouched. A big-pharma
+  validation/M&A event is worth an opportunity tag when a specific, nameable, UNOWNED axis remains.
+- **Can't tag novelty you can't name.** A black-box "novel target" + a biobucks headline (Corellia)
+  is a validation rumor, not a differentiated bet — "differentiated" needs a nameable mechanism.
+- **Relative % without absolutes is a yellow flag** (QurAlis "50% slower decline"; worse in ALS),
+  and a biomarker lead is undercut when a peer failed despite it (Entrada 39% splicing vs Avidity,
+  which failed its trial at 16%). A top crossover leading a round (RA in Sana) is a soft signal,
+  not a thesis — weight the mechanism.
 - **Manual overrides** (`vc_overrides.py`): a list of `{match, type, why}` that pins a specific
   story's lens tag over the heuristic (type=None suppresses). Match on a unique drug/program
   name. Use it for the calls the heuristic can't make (high-valuation public cos, modest-but-
