@@ -73,8 +73,17 @@ VC_OVERRIDES = [
     {"match": "BH-30643",     "type": None,            "why": ""},  # BlossomHill 4th-gen EGFR, just IPO'd, crowded resistance niche
     {"match": "daraxonrasib", "type": None,            "why": ""},  # Revolution large-cap; this story is an opex-guidance event
     {"match": "LTG-001",      "type": None,            "why": ""},  # Latigo Nav1.8, just IPO'd, me-too behind approved Journavx
-    {"match": "levosimendan", "type": "opportunity",
-     "why": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst"},
+    {"match": "levosimendan", "type": None,            "why": ""},  # Tenax: Ph3 LEVEL failed 6MWD (Aug W2) -> suppress both weeks
+
+    # --- Per-week review: Aug 2026 W2 ---
+    {"match": "divesiran",   "type": "compelling",    "why": "88% hematocrit-control response in phlebotomy-dependent PV (TMPRSS6->hepcidin iron restriction)"},
+    {"match": "DT120",       "type": "compelling",    "why": "6-pt pbo-adj HAM-A (43% vs 16% response) Ph3 GAD; novel single-session psychedelic"},
+    {"match": "ABCL635",     "type": "opportunity",    "why": "Build better: antibody NK3R (monthly SC, no liver-tox signal) fixes fezolinetant's liver-tox warning + daily dosing"},
+    {"match": "IDP-001",     "type": "differentiated", "why": "Proximity/dual-antigen conditional bispecific ADC -- tumor-selectivity for a wider therapeutic index (pre-data)"},
+    {"match": "Vykat",       "type": "opportunity",    "why": "Build better: Vykat missed its DESTINY primary (weak controlled efficacy) + 7-death post-marketing signal -- a safer, truly-efficacious PWS drug wins"},
+    {"match": "SION-719",    "type": "opportunity",    "why": "Build better: NBD1 is the genetically-validated, highest-value CF target (~$5B); SION-719 too weak (1 vs 10mM) -- a more potent stabilizer is the prize"},
+    {"match": "Hemab",       "type": "differentiated", "why": "First-ever SC prophylaxis for Glanzmann (sutacimig): >50% Ph2 bleed reduction, Ph3-bound -- white space"},
+    {"match": "engasertib",  "type": "differentiated", "why": "First targeted therapy for HHT (only off-label Avastin today) -- normalizes AKT-driven vascular malformations"},
 ]
 
 

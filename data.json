@@ -53,8 +53,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a next-gen version fixes the resistance",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 35K × 90% eligible × 70% treated × $150K = $3.3B",
@@ -268,8 +268,8 @@
                         },
                         "asset": false,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 68K × 85% metastatic at diagnosis or recurrence × 60% 2L × $180K = $4.4B",
@@ -977,7 +977,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: a less-frequent or oral version — blockbuster market, incumbent’s convenience gap",
+                        "vcWhy": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst",
                         "details": [
                           {
                             "html": "Market size: 3.4M HFpEF × 50% PH comorbid × 20% treated × $50K = $17B",
@@ -2988,8 +2988,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": "opportunity",
-                    "vcWhy": "Build better: efficacy is there — a better-tolerated version fixes the tolerability",
+                    "vcType": null,
+                    "vcWhy": "",
                     "details": [
                       {
                         "html": "Market size: 80M US pts prescribed acute pain tx annually × 40% eligible × 20% treated × $190 = $1.2B",
@@ -4467,8 +4467,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst",
                         "details": [
                           {
                             "html": "Market size: 1.5M HFpEF × 20% PH × 50% treated × $30K net = $4.5B peak sales",

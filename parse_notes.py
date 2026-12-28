@@ -1679,7 +1679,9 @@ NEGATIVE_RX = re.compile(
     r'covenant|minimum\s+cash|debt\s+(?:payment|load|maturit)|default(?:s|ing|ed)?\s+(?:on|under)\b|payment\s+default|chapter\s+11|reverse\s+(?:stock\s+)?split|liquidity\s+(?:crisis|crunch|concern)|'
     # --- adoption barriers (wholly-negative sentiment; 'limited uptake' is handled
     # as a clause-level red in the frontend so a mostly-positive launch stays green) ---
-    r'adoption\s+(?:barrier|gate|hurdle)s?'
+    r'adoption\s+(?:barrier|gate|hurdle)s?|'
+    # --- market-access / value verdicts (cost-effectiveness bodies, e.g. ICER) ---
+    r'not\s+cost-?effective|comparable\s+or\s+inferior\s+to'
     r')')
 # Litigation that is adverse to the subject (soft; a clear resolution/win vetoes it).
 _LITIGATION_RX = re.compile(r'(?i:\blawsuits?\b|declaratory-judgment|class action|patent infringement|reviving\s+(?:the\s+)?claims|\bsued\b|\bsues\b)')
