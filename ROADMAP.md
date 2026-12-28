@@ -70,11 +70,15 @@ Running notes on scaling, performance, and ideas. Update as things ship.
 - **Match the treatment setting before any cross-trial comparison** (the heuristic can't, so
   it's an override-judgment check). A later-line / post-failure monotherapy ORR is NOT
   comparable to a frontline or combination ORR, even for the same disease and number. Examples:
-  Solu's STX-0712 38% ORR is post-HMA-failure CMML monotherapy, which looks weak only if wrongly
-  benchmarked against frontline HMAs (~40%, and even that is ORR incl. HI, not CR; true response
-  in CMML is lower). Faron (bexmarilimab + aza) and Taran (lenzilumab + aza, RAS-mutant selected)
-  are frontline COMBINATION comparators — not same-setting. Always ask: same line, same
-  monotherapy-vs-combo status, same biomarker selection, same endpoint definition?
+  Solu's STX-0712 38% ORR is post-HMA CMML MONOTHERAPY, which looks weak only if wrongly
+  benchmarked against frontline HMAs (~40% ORR incl. HI; true CR in CMML is only ~16-21%).
+  Line alone is not the axis: Faron AND Taran both have post-HMA data too — Faron's 63-80%
+  post-HMA ORR is bexmarilimab + azacitidine COMBINATION and mostly MDS (not CMML); Taran's
+  headline PREACH-M is treatment-naive + aza + RAS/CBL-selected (its only post-HMA MONOtherapy
+  read is an older single-agent Ph1 with modest responses). So the apples-to-apples question —
+  post-HMA CMML monotherapy — has no clean competitor, and combos posting higher ORRs doesn't
+  make Solu worse. Always hold line, monotherapy-vs-combo, disease, biomarker selection, AND
+  endpoint (CR vs ORR-incl-HI) constant before comparing.
 - An **atypical safety signal for the modality** is a red flag worth weighting (e.g. CRS from a
   targeted cytotoxic like Solu's CCR2 depletor — CRS is expected from T-cell engagers, not ADCs/
   cytotoxics — so it signals an on-target cytokine liability that caps "compelling").

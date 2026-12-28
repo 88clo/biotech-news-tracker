@@ -43438,8 +43438,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "compelling",
-                        "vcWhy": "Positive data with a concrete efficacy readout",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Site-specific DAR 4 (uniform loading vs Padcev stochastic conjugation)",
@@ -48908,7 +48908,7 @@
                         "asset": true,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: ROR1 ADC, modern TOP1 payload (16% CRR caps the ceiling)",
+                        "vcWhy": "Novel: ROR1 ADC, cleaner TOP1 payload than loncastuximab's PBD (16% CRR caps it)",
                         "details": [
                           {
                             "html": "Market size: 28K US DLBCL/yr × 20% 3L+ × 30% treated × $200K net = $336M peak sales",
@@ -56322,7 +56322,7 @@
                         "asset": true,
                         "interesting": false,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: CyTac targeted cell depletion (CCR2); 38% CMML ORR promising, not definitive",
+                        "vcWhy": "Novel: CCR2 CyTac monocyte depletor; 38% ORR in post-HMA-failure CMML (hard setting), tempered by atypical CRS",
                         "details": [
                           {
                             "html": "CCR2 sits mostly inside cell membrane, leaving antibody little to grip &gt; small molecule fits pocket within it; linker snaps it onto antibody in IV bag within secs, adding long half-life and cell killing",

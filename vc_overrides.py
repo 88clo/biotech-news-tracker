@@ -38,7 +38,7 @@ VC_OVERRIDES = [
     # Reviewed data calls (Dec W3/W4):
     {"match": "IM-1021",     "type": "differentiated", "why": "Novel: ROR1 ADC, cleaner TOP1 payload than loncastuximab's PBD (16% CRR caps it)"},
     {"match": "TN-201",      "type": "differentiated", "why": "Novel: one-time AAV correction of MYBPC3 HCM \u2014 white space vs symptom drugs"},
-    {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CCR2 CyTac monocyte depletor; 38% ORR in post-HMA-failure CMML (hard setting), tempered by atypical CRS"},
+    {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CCR2 CyTac monocyte depletor; 38% monotherapy ORR in post-HMA CMML (aza-combos run higher, not same-regimen); atypical CRS a flag"},
 
     # --- Suppressions (reviewed, judged not a venture-lens highlight) ---
     # Orzeyful (oveporexton): Takeda, approved blockbuster; orexin agonism is validated
