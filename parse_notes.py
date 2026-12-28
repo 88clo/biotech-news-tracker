@@ -1356,6 +1356,14 @@ _NON_ASSET_HL_RX = re.compile(r'(?i:'
     r'Spherix|physician\s+preference|most-?requested\s+brand|market\s+research\b'
     r')')
 
+# A regulatory / commercial WIN: approval, label expansion, positive opinion. For a big-pharma
+# or large-cap incumbent (not a venture asset, not a setback) this is a competitor succeeding,
+# not a build-better opening -- so it earns no opportunity tag.
+_REG_WIN_RX = re.compile(r'(?i:'
+    r'FDA\s+approv|\bapprove[ds]\b|accelerated\s+approval|full\s+approval|grants?\s+approval|'
+    r'label\s+expansion|expand\w*\s+(?:its\s+)?label|CHMP\s+(?:positive|recommend)|positive\s+opinion'
+    r')')
+
 # Big pharma / large commercial players. Their assets aren't venture-stage opportunities,
 # so they can't be "compelling" or "differentiated" for a venture investor (they can still
 # be build-better *targets* -- the incumbent a new company would set out to beat).
@@ -1494,6 +1502,11 @@ def classify_vc(hl, blob, neg, mk, bar, lims, pos, is_drug, eff, company='', sta
     # build-better: (a) a blockbuster-sized market whose incumbent has a gap, or
     # (b) a pioneer that showed breakthrough efficacy but stumbled on a SOLVABLE flaw --
     # a setback is fine, that stumble IS the opening (e.g. a cleaner B7-H4 ADC).
+    # A big-pharma / large-cap routine regulatory or commercial WIN (approval, label expansion,
+    # positive opinion), with no setback, is a competitor succeeding -- not a venture build-better
+    # opening. A genuine setback/flaw (neg) on the same incumbent still qualifies below.
+    if big and (not neg) and _REG_WIN_RX.search(hl):
+        return None, ''
     # The news has to reveal the gap: a setback, or data that is present but not a clean win.
     # A routine strong approval of a blockbuster is a competitor, not a build-better opening.
     revealed_gap = neg or (bool(lims) and not strong_efficacy)
