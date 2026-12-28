@@ -67,6 +67,17 @@ Running notes on scaling, performance, and ideas. Update as things ship.
   curated endpoint (e.g. FSHD/DM1 siRNAs), tox/tolerability flaws stated only in prose, and
   "is the data good enough / is this company too big now" judgments. These go in the manual
   override list.
+- **Match the treatment setting before any cross-trial comparison** (the heuristic can't, so
+  it's an override-judgment check). A later-line / post-failure monotherapy ORR is NOT
+  comparable to a frontline or combination ORR, even for the same disease and number. Examples:
+  Solu's STX-0712 38% ORR is post-HMA-failure CMML monotherapy, which looks weak only if wrongly
+  benchmarked against frontline HMAs (~40%, and even that is ORR incl. HI, not CR; true response
+  in CMML is lower). Faron (bexmarilimab + aza) and Taran (lenzilumab + aza, RAS-mutant selected)
+  are frontline COMBINATION comparators — not same-setting. Always ask: same line, same
+  monotherapy-vs-combo status, same biomarker selection, same endpoint definition?
+- An **atypical safety signal for the modality** is a red flag worth weighting (e.g. CRS from a
+  targeted cytotoxic like Solu's CCR2 depletor — CRS is expected from T-cell engagers, not ADCs/
+  cytotoxics — so it signals an on-target cytokine liability that caps "compelling").
 - **Manual overrides** (`vc_overrides.py`): a list of `{match, type, why}` that pins a specific
   story's lens tag over the heuristic (type=None suppresses). Match on a unique drug/program
   name. Use it for the calls the heuristic can't make (high-valuation public cos, modest-but-

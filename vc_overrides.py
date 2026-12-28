@@ -36,9 +36,9 @@ VC_OVERRIDES = [
     {"match": "CovalentAI",  "type": "differentiated", "why": "Novel: covalent KRAS G12C (on + off state)"},
     {"match": "Puhe",        "type": "differentiated", "why": "Novel: pan-RAS(ON) molecular glue (+ STAT6 degrader)"},
     # Reviewed data calls (Dec W3/W4):
-    {"match": "IM-1021",     "type": "differentiated", "why": "Novel: ROR1 ADC, modern TOP1 payload (16% CRR caps the ceiling)"},
+    {"match": "IM-1021",     "type": "differentiated", "why": "Novel: ROR1 ADC, cleaner TOP1 payload than loncastuximab's PBD (16% CRR caps it)"},
     {"match": "TN-201",      "type": "differentiated", "why": "Novel: one-time AAV correction of MYBPC3 HCM \u2014 white space vs symptom drugs"},
-    {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CyTac targeted cell depletion (CCR2); 38% CMML ORR promising, not definitive"},
+    {"match": "STX-0712",    "type": "differentiated", "why": "Novel: CCR2 CyTac monocyte depletor; 38% ORR in post-HMA-failure CMML (hard setting), tempered by atypical CRS"},
 
     # --- Suppressions (reviewed, judged not a venture-lens highlight) ---
     # Orzeyful (oveporexton): Takeda, approved blockbuster; orexin agonism is validated
@@ -52,6 +52,10 @@ VC_OVERRIDES = [
     {"match": "risto-cel",   "type": None,             "why": ""},
     # remibrutinib (Rhapsido): Novartis, approved/late-stage big-pharma BTK -- not venture.
     {"match": "remibrutinib", "type": None,            "why": ""},
+    # bulumtatug fuvedotin (Mabwell 9MW2821): same-target/same-payload Nectin-4 MMAE me-too
+    # vs Padcev, never tested head-to-head, CP301 excludes prior Nectin-4/MMAE ADC -> no
+    # post-Padcev data. China-centric; not a US venture-lens highlight.
+    {"match": "bulumtatug",  "type": None,            "why": ""},
 ]
 
 

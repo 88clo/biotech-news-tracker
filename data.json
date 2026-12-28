@@ -54,7 +54,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 35K × 90% eligible × 70% treated × $150K = $3.3B",
@@ -269,7 +269,7 @@
                         "asset": false,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 68K × 85% metastatic at diagnosis or recurrence × 60% 2L × $180K = $4.4B",
@@ -542,8 +542,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 100K × 10% eligible (unresectable, progressed on PD-1 antibody) × 30% treated × $450K = $1.4B",
@@ -1502,8 +1502,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a safety gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 300K US transplant pts on maintenance immunosuppression × 70% eligible × 20% treated × $30K = $1.3B",
@@ -2325,8 +2325,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "differentiated",
-                        "vcWhy": "Novel: Oral GLP-1",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "SURMOUNT-5 showed 20% weight loss at W72 vs 14% Wegovy",
@@ -2989,7 +2989,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "opportunity",
-                    "vcWhy": "Blockbuster market with a tolerability gap — room to build better",
+                    "vcWhy": "Breakthrough efficacy with a fixable tolerability issue — room to build a cleaner drug",
                     "details": [
                       {
                         "html": "Market size: 80M US pts prescribed acute pain tx annually × 40% eligible × 20% treated × $190 = $1.2B",
@@ -4522,8 +4522,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 10.3M × 30% eligible (uncontrolled on 3+ agents) × 5% treated × $6K net = $1.0B peak sales",
@@ -6157,8 +6157,8 @@
                     },
                     "asset": true,
                     "interesting": false,
-                    "vcType": "opportunity",
-                    "vcWhy": "Breakthrough efficacy with a fixable safety issue — room to build a cleaner drug",
+                    "vcType": null,
+                    "vcWhy": "",
                     "details": [
                       {
                         "html": "Market size: 400 × 70% eligible × 60% treated × $600K net = $101M peak sales",
@@ -6286,8 +6286,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 48K × 70% eligible × 50% treated × $200K net = $3.4B peak sales",
@@ -6808,8 +6808,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 101K × 20% eligible (resected stage IIB-IV) × 50% treated × $150K net = $1.5B peak sales",
@@ -7673,8 +7673,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a tolerability gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 100M × 40% eligible × 5% treated (oral segment) × $8K net = $16.0B peak sales",
@@ -8718,8 +8718,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "compelling",
-                        "vcWhy": "Beat an active comparator",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 8K × 70% advanced/metastatic × 50% immunotherapy-eligible × $150K net = $400M peak sales",
@@ -8822,8 +8822,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 68K × 90% PDAC × 52% metastatic × 60% 2L-eligible × 70% treated × $247K annualized net = $3.3B peak sales",
@@ -8886,7 +8886,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 100K × 20% resected stage IIB-IV × 60% adjuvant IO-treated × $150K net = $1.8B peak sales",
@@ -10574,8 +10574,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a safety gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 38M US T2D adults × 40% high CV risk × 15% on tirzepatide × $7K net = $16B peak sales",
@@ -10656,8 +10656,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a manufacturing gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 3.8M eligible Part D beneficiaries × 16% enrolled × $245 net/mo × 18 mos = $2.7B program cost",
@@ -11477,8 +11477,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a manufacturing gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 1.7M kratom users × $1.2K net/yr = $2B TAM",
@@ -11882,7 +11882,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 112K × 35% resected stage IIB-IV × 50% adjuvant-treated × $175K net = $3.4B peak sales",
@@ -11929,8 +11929,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "opportunity",
-                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 10K × 80% eligible × 30% treated × $300K net = $720M peak sales",
@@ -12280,8 +12280,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "First new ET approval in 29 years",
@@ -12789,8 +12789,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a safety gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 500K × 60% eligible × 30% treated × $70K net = $6.3B peak sales",
@@ -13591,8 +13591,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "M4 PAM NS-136 for schizophrenia and Alzheimer&#x27;s psychosis/agitation",
@@ -14118,8 +14118,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 200K US NSCLC pts/yr × 40% advanced/metastatic × 30% treated w ivonescimab × $150K net = $3.6B peak sales",
@@ -14376,8 +14376,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "China Ph3 HARMONi-2 in 1L PD-L1+ NSCLC previously showed PFS 11.1 vs 5.8 mo pembrolizumab (HR 0.51)",
@@ -18565,8 +18565,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Positive data with a concrete efficacy readout",
+                        "vcType": "opportunity",
+                        "vcWhy": "Breakthrough efficacy with a fixable safety issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 8.5K US PROC treated/yr × 80% × $150K net = $1B peak sales",
@@ -18729,7 +18729,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 23K US new CLL/yr × 65% 1L-treated × 50% BTKi share × $180K net = $1.3B peak sales",
@@ -18835,8 +18835,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Previously received accelerated approval on MRD-negative CR",
@@ -20723,8 +20723,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 16M US adult atopic dermatitis × 20% mod/sev × 5% treated × $25K net/yr = $4B peak sales",
@@ -23254,8 +23254,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Statistically significant efficacy",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Nvidia-powered cloud software applies spatial AI modeling to tumor characteristics, surrounding tissue, and clinical factors, generating 0--100 score + low/intermediate/high-risk categories",
@@ -26697,8 +26697,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": "compelling",
-                    "vcWhy": "Positive data with a concrete efficacy readout",
+                    "vcType": null,
+                    "vcWhy": "",
                     "details": [
                       {
                         "html": "Market size: 100K US SCD × 15% severe-VOC eligible × 8% treated × $2.4M net = $2.9B peak sales",
@@ -27203,7 +27203,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 25K US resected stage IIB-IV melanoma pts/yr × 50% treated × $150K net = $1.9B peak sales",
@@ -28636,7 +28636,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a tolerability gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable tolerability issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 100M US adults with obesity/overweight × 40% eligible × 3% treated × $6K net = $7.2B peak sales",
@@ -29258,8 +29258,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 30K US ALS pts × 97% w TDP-43 pathology × 20% treated × $400K net = $2.3B peak sales",
@@ -29742,8 +29742,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 21M US MDD adults × 30% treatment-resistant × 10% treated × $8K net = $5B peak sales",
@@ -31083,8 +31083,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 30K US EGFR-mutated NSCLC pts × 60% post-TKI chemo-eligible × 50% treated × $150K net = $1.4B peak sales",
@@ -31134,8 +31134,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "opportunity",
-                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 230K US lung cancer diagnoses/yr × 85% NSCLC × 5% ALK+ × 50% advanced/pretreated eligible × 30% treated × $150K net = $220M peak sales",
@@ -31189,8 +31189,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 229K US lung cancer diagnoses/yr × 85% NSCLC × 15% EGFR-mutant × 60% reaching post-TKI treatment × 25% treated × $100K net/course = $438M peak sales",
@@ -31590,8 +31590,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 150K US ER+/HER2- advanced pts × 40% ESR1-mutated × 30% treated in this setting × $120K net = $2.2B peak sales",
@@ -35340,8 +35340,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Positive data with a concrete efficacy readout",
+                        "vcType": "opportunity",
+                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 40K US EGFRm NSCLC × 60% post-osimertinib × 30% treated × $200K net = $1.4B peak sales",
@@ -35477,8 +35477,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 300K US BC/yr × 70% ER+/HER2- × 40% intermediate/high risk × 50% treated × $120K net = $5.0B peak sales",
@@ -38131,8 +38131,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Beat an active comparator",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 230K US lung cancer/yr × 10% metastatic squamous NSCLC × 40% treated × $200K net = $1.8B peak sales",
@@ -38240,8 +38240,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Beat an active comparator",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 230K US lung cancer/yr × 10% 1L metastatic squamous × 80% treated × $150K net = $2.8B peak sales",
@@ -38854,8 +38854,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 1.9M US cancer dx/yr × 30% advanced w cachexia × 10% treated × $60K net = $3.4B peak sales",
@@ -42753,8 +42753,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Tecvayli links T cells to BCMA on myeloma cells; OS HR 0.60 (79% vs 69% at M18)",
@@ -42874,7 +42874,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable resistance issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 180K US MM × 30% relapsed × 8% treated × $400K net = $1.7B peak sales",
@@ -42925,8 +42925,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 180K US MM × 30% relapsed × 15% treated × $200K net = $1.6B peak sales",
@@ -46084,8 +46084,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": "opportunity",
-                    "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                    "vcType": null,
+                    "vcWhy": "",
                     "details": [
                       {
                         "html": "Icotyde (oral IL-23R peptide) for PsO: ≥$15B guidance",
@@ -48308,7 +48308,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 110K US melanoma/yr × 15% resected stage IIB-IV × 40% treated × $250K net = $1.7B peak sales",
@@ -48625,8 +48625,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a safety gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 36K US myeloma/yr × 30% 4L+ × 20% treated × $500K net = $1.1B peak sales; list price $618K",
@@ -48907,8 +48907,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "compelling",
-                        "vcWhy": "Positive data with a concrete efficacy readout",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: ROR1 ADC, modern TOP1 payload (16% CRR caps the ceiling)",
                         "details": [
                           {
                             "html": "Market size: 28K US DLBCL/yr × 20% 3L+ × 30% treated × $200K net = $336M peak sales",
@@ -49033,8 +49033,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "differentiated",
-                        "vcWhy": "Novel: in vivo CAR",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 70K US B-cell NHL/yr × 25% R/R × 15% treated × $350K net = $919M peak sales",
@@ -49946,7 +49946,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: protein degrader",
+                        "vcWhy": "Novel: covalent KRAS G12C (on + off state)",
                         "details": [
                           {
                             "html": "Puts small molecules into live cancer cells to see which proteins they bond to permanently, exposing binding sites on targets w/o usual drug pockets; ~1 terabyte data/wk feeds AI",
@@ -50055,8 +50055,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: one-time AAV correction of MYBPC3 HCM — white space vs symptom drugs",
                         "details": [
                           {
                             "html": "TN-201 for MYBPC3 HCM",
@@ -52681,8 +52681,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a resistance gap — room to build better",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 1.7M US CSU × 50% antihistamine-refractory × 10% treated × $40K net = $3.4B peak sales, all ages",
@@ -55660,8 +55660,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Beat an active comparator",
+                        "vcType": "opportunity",
+                        "vcWhy": "Validated PD-1×VEGF but Summit/Akeso past venture entry — build a better/next-gen one",
                         "details": [
                           {
                             "html": "Market size: 200K US NSCLC/yr × 50% 1L metastatic × 25% treated × $150K net = $3.8B peak sales",
@@ -55972,7 +55972,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Blockbuster market with a convenience gap — room to build better",
+                        "vcWhy": "Breakthrough efficacy with a fixable convenience issue — room to build a cleaner drug",
                         "details": [
                           {
                             "html": "Market size: 110K US invasive melanoma/yr × 15% resected IIB-IV × 40% treated × $200K net = $1.3B peak sales",
@@ -56256,7 +56256,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: PRMT5",
+                        "vcWhy": "Novel: pan-RAS(ON) molecular glue (+ STAT6 degrader)",
                         "details": [
                           {
                             "html": "PRMT5 inhibitor PH020 for MTAP-deleted tumors: Ph1, global rights held by Bayer",
@@ -56321,8 +56321,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": "compelling",
-                        "vcWhy": "Positive data with a concrete efficacy readout",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: CyTac targeted cell depletion (CCR2); 38% CMML ORR promising, not definitive",
                         "details": [
                           {
                             "html": "CCR2 sits mostly inside cell membrane, leaving antibody little to grip &gt; small molecule fits pocket within it; linker snaps it onto antibody in IV bag within secs, adding long half-life and cell killing",
@@ -57561,8 +57561,8 @@
                         },
                         "asset": false,
                         "interesting": false,
-                        "vcType": "differentiated",
-                        "vcWhy": "Novel: Oral GLP-1",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "PCPs rate familiarity 8.8 vs 7.7 of 10; Foundayo does better w metabolic specialists",
@@ -59627,8 +59627,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": "opportunity",
-                    "vcWhy": "Blockbuster market with a safety gap — room to build better",
+                    "vcType": null,
+                    "vcWhy": "",
                     "details": [
                       {
                         "html": "Market size: 70K US HHT × 30% mod/sev × 20% treated × $240K net = $1B peak sales",
