@@ -27,3 +27,22 @@ VC_OVERRIDES = [
     {"match": "SRP-1003",    "type": "opportunity",    "why": "Build-better: splicing repair lagged knockdown \u2014 room to improve"},
     {"match": "azetukalner", "type": "opportunity",    "why": "Build-better: efficacy shown but discontinuation/tolerability to improve"},
 ]
+
+
+# ---------------------------------------------------------------------------
+# Within-week duplicate merges.
+# The source digests occasionally list the same story twice with slightly
+# different wording. Each entry keeps the FIRST matching story within a given
+# week+view, rewrites its headline to the merged "best of both" text, and drops
+# the remaining copies. Match on a distinctive drug/program token.
+# ---------------------------------------------------------------------------
+DEDUP_MERGE = [
+    {"key": "ulefnersen",
+     "title": "Otsuka/Ionis intrathecal FUS-targeted ASO ulefnersen for FUS-ALS: "
+              "Ph3 FUSION showed HR 0.28 vs pbo on death, permanent ventilation, "
+              "rescue, or progression withdrawal through W72 (~M17)"},
+    {"key": "lanifibranor",
+     "title": "Inventiva oral pan-PPAR agonist lanifibranor for F2/F3 MASH: "
+              "Ph3 NATiV3 topline delayed past 4Q26 after liver biopsy reads "
+              "\u201ccannot be reliably interpreted\u201d; timing update expected 1Q27"},
+]

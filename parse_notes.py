@@ -2246,6 +2246,59 @@ def build(paths):
     validate(weeks)
     return {'weeks': weeks, 'generated': True}
 
+def merge_week_duplicates(data):
+    """Collapse same-story duplicates listed within one week (from the source
+    digest) into a single merged headline. Driven by DEDUP_MERGE in vc_overrides.
+    Keeps the first matching story per week+view, rewrites its headline, drops the
+    rest. No-op if the override file or list is absent."""
+    try:
+        from vc_overrides import DEDUP_MERGE
+    except Exception:
+        return
+    if not DEDUP_MERGE:
+        return
+    _tag = re.compile('<[^>]+>')
+    strip = lambda x: _tag.sub('', x or '')
+    n_dropped = 0
+
+    def walk(nodes, key, state):
+        nonlocal n_dropped
+        keep = []
+        for nd in nodes:
+            kids = nd.get('children')
+            if kids:
+                nd['children'] = walk(kids, key, state)
+                keep.append(nd)
+                continue
+            hay = (strip(nd.get('title')) + ' ' + strip(nd.get('label'))).lower()
+            if key in hay:
+                if state['first'] is None:
+                    state['first'] = nd
+                    keep.append(nd)
+                else:
+                    n_dropped += 1  # duplicate -> drop
+            else:
+                keep.append(nd)
+        return keep
+
+    for w in data.get('weeks', []):
+        cats = w.get('categories') or {}
+        for entry in DEDUP_MERGE:
+            key = entry['key'].lower()
+            for _view, areas in cats.items():
+                if not areas:
+                    continue
+                state = {'first': None}
+                for area in areas:
+                    if area.get('children'):
+                        area['children'] = walk(area['children'], key, state)
+                if state['first'] is not None and entry.get('title'):
+                    state['first']['title'] = entry['title']
+                    state['first']['label'] = strip(entry['title'])
+    if n_dropped:
+        print('merged %d duplicate stor%s' % (n_dropped, 'y' if n_dropped == 1 else 'ies'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
@@ -2278,6 +2331,7 @@ def main():
                  'in the notes folder and try again.')
 
     data = build(files)
+    merge_week_duplicates(data)
     # attach curated, analyst-authored indication insights (the hybrid tier); the
     # page falls back to the deterministic heuristic for any indication without one.
     try:
