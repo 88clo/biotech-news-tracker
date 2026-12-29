@@ -6385,8 +6385,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 29K EGFRm × 33% eligible (MET amp post-Tagrisso) × 60% treated × $250K net = $1.4B peak sales",
@@ -6701,8 +6701,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: standout 0.24 HR in PIK3CA-WT white space, but pan-PI3K/mTOR tox is the flaw -- a cleaner version wins",
                         "details": [
                           {
                             "html": "Market size: 170K × 70% HR+/HER2- 60% PIK3CA-WT × 40% eligible × 40% treated × $150K net = $1.7B peak sales",
@@ -6808,8 +6808,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: 0.51 RFS HR validates personalized neoantigen vaccine -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 101K × 20% eligible (resected stage IIB-IV) × 50% treated × $150K net = $1.5B peak sales",
@@ -7574,8 +7574,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a better-tolerated version — blockbuster market, incumbent’s tolerability gap",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel Lac-Phe/CNDP2 exercise-mimetic appetite pathway (distinct from GLP-1/amylin); HV Ph1 tolerability + leptin drop, no wt-loss data yet",
                         "details": [
                           {
                             "html": "Market size: 110M × 10% eligible (post-GLP-1 maintenance) × 10% treated × $5K net = $5.5B peak sales",
@@ -7621,8 +7621,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a better-tolerated version — blockbuster market, incumbent’s tolerability gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Ph2 previously showed 10-20% wt loss vs 0% pbo at W48",
@@ -18631,8 +18631,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: 0.51 RFS HR validates personalized neoantigen vaccine -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Intismeran can encode ≤34 neoantigens: tumor sequencing identifies patient-specific mutations &gt; mRNA encodes selected neoantigens",

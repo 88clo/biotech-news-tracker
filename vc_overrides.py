@@ -91,6 +91,14 @@ VC_OVERRIDES = [
     {"match": "ENV-308",     "type": "differentiated", "why": "Novel Lac-Phe/CNDP2 exercise-mimetic appetite pathway (distinct from GLP-1/amylin); HV Ph1 tolerability + leptin drop, no wt-loss data yet"},
     {"match": "Revtorpyk",   "type": "opportunity",    "why": "Build better: standout 0.24 HR in PIK3CA-WT white space, but pan-PI3K/mTOR tox is the flaw -- a cleaner version wins"},
     {"match": "V940",        "type": "opportunity",    "why": "Build better: 0.51 RFS HR validates personalized neoantigen vaccine -- off-the-shelf vs the per-patient manufacturing burden is the opening"},
+
+    # --- Per-week review: Aug 2026 W4 ---
+    {"match": "intismeran",  "type": "opportunity",    "why": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening"},
+    {"match": "CTX310",      "type": "opportunity",    "why": "Build better: one-time in-vivo ANGPTL3 edit (79% knockdown) vs chronic antibody -- in-vivo lipid editing is a live venture space"},
+    {"match": "GB-0895",     "type": "differentiated", "why": "Long-acting TSLP: Q6M dosing (98-day t1/2 vs Tezspire's ~21) is the leap; biomarker-only so far"},
+    {"match": "opakalim",    "type": None,             "why": ""},  # Biohaven large-cap; the cleaner Kv7 build-better is already built & licensed ($400M SK)
+    {"match": "AusperBio",   "type": "compelling",     "why": "30% functional cure at W72 as HBV monotherapy -- a standout in the field's holy-grail endpoint (China Ph2a, needs confirmation)"},
+    {"match": "OVX836",      "type": "differentiated", "why": "Novel conserved-NP/T-cell flu approach toward cross-strain protection (immunogenicity only so far)"},
 ]
 
 

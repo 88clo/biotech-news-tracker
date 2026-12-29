@@ -1384,7 +1384,7 @@ _PUBLIC_EVENT_RX = re.compile(r'(?i)reverse\s+merger|\bSPAC\b|went\s+public|\bIP
 # 'differentiated' bet. Kept separate from _BIG_PHARMA_RX only for clarity.
 _LARGE_CAP_RX = re.compile(r'(?i:'
     r'Genmab|\bSummit\b|\bAkeso\b|\bLegend\b|Insmed|Hansoh|Cytokinetics|Biohaven|Hengrui|'
-    r'Revolution\s+Med'
+    r'Revolution\s+Med|Hanmi'
     r')')
 
 try:
