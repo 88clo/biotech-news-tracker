@@ -9126,8 +9126,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: next-gen ADC payloads active in TOPO1-resistant tumors (the wave after DXd/Dato resistance)",
                         "details": [
                           {
                             "html": "DualityBio leads discovery and Ph1a; Genentech assumes development and commercialization after Ph1a",
@@ -9539,8 +9539,8 @@
                     },
                     "asset": false,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel platform: human skin kept alive ex vivo + AI to screen compounds -- a new path to dermatology actives",
                     "details": [
                       {
                         "html": "Keeps donated human skin tissue alive ex vivo for weeks to test compounds directly, training AI models to predict ingredient safety/efficacy ahead of human trials, bypassing animal testing",
@@ -9636,8 +9636,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: ocular-restricted TRPV1 blocker -- local delivery sidesteps the systemic hyperthermia that killed the class, for underserved ocular surface pain",
                     "details": [
                       {
                         "html": "Market size: 10M (post-surgical + chronic) × 25% eligible × 6% treated × $9.3K net = $1.4B peak sales",
@@ -11534,8 +11534,8 @@
                     },
                     "asset": false,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel initiative: expanded-proteome AI to find causal preeclampsia targets beyond sFlt-1 (delivery is the only cure today)",
                     "details": [
                       {
                         "html": "Discovers placenta/serum-expressed proteins from expanded proteome of preeclamptic/eclamptic women &gt; examines causal biology of emerging targets",
@@ -32065,8 +32065,8 @@
                     },
                     "asset": true,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: ocular-restricted TRPV1 blocker -- local delivery sidesteps the systemic hyperthermia that killed the class, for underserved ocular surface pain",
                     "details": [
                       {
                         "html": "Market size: 100K US PRK procedures/yr × 60% treated × $150 net = $9M peak sales",

@@ -104,6 +104,31 @@ VC_OVERRIDES = [
     {"match": "BL1332",       "type": "differentiated", "why": "Novel: ocular-restricted TRPV1 blocker -- local delivery sidesteps the systemic hyperthermia that killed the class, for underserved ocular surface pain"},
     {"match": "Outer platform","type": "differentiated","why": "Novel platform: human skin kept alive ex vivo + AI to screen compounds -- a new path to dermatology actives"},
     {"match": "ProFound",     "type": "differentiated", "why": "Novel initiative: expanded-proteome AI to find causal preeclampsia targets beyond sFlt-1 (delivery is the only cure today)"},
+
+    # --- Per-week review: Sep 2026 W1 ---
+    # cuts (big-pharma winning/failed, me-too)
+    {"match": "CERVINO",      "type": None,             "why": ""},  # AbbVie BCMA TCE: big-pharma, saturated MM-TCE class
+    {"match": "pelacarsen",   "type": None,             "why": ""},  # Novartis/Ionis: FAILED Lp(a)HORIZON primary
+    {"match": "AZD5462",      "type": None,             "why": ""},  # AZ relaxin: big-pharma positive Ph2, already oral
+    {"match": "Teva IL-15",   "type": None,             "why": ""},  # big-pharma, modest celiac data
+    {"match": "bofanglutide", "type": None,             "why": ""},  # me-too GLP-1 (China/Menarini), crowded
+    # autoimmune CAR-T safety setbacks -> build-better (safer off-the-shelf B-cell depletion, cf. Cullinan)
+    {"match": "rap-cel",      "type": "opportunity",    "why": "Build better: autoimmune CD19 CAR-T works (SRI-4 in all 18) but 3 deaths from IEC-HS is the safety wedge -> a safer off-the-shelf approach wins"},
+    {"match": "zola-cel",     "type": "opportunity",    "why": "Build better: autoimmune CD19 CAR-T efficacy is there but inflammatory/IEC-HS events are the wedge -> safer off-the-shelf B-cell depletion"},
+    {"match": "MER511",       "type": "differentiated", "why": "Novel: degrades the pathogenic TSHR autoantibodies driving Graves/TED (vs symptomatic care); Lilly acquired"},
+    # additions (user-flagged)
+    {"match": "HMPL-A830",    "type": "differentiated", "why": "Novel: EGFR ADC carrying a KRAS-inhibitor payload (targeted-therapy payload, not cytotoxic); no efficacy data yet"},
+    {"match": "Pluvicto",     "type": "opportunity",    "why": "Build better: RLT is dose-limited by off-target tox -- more tumor-specific delivery (better targeting/alpha-emitters) could dose higher"},
+    {"match": "SIM0660",      "type": "differentiated", "why": "Novel: dual-antigen CD79a x CD19 TCE (vs single-antigen CD20 TCEs) -- less antigen escape; B-NHL + autoimmune"},
+    {"match": "AGX101",       "type": "differentiated", "why": "Novel: TM4SF1 target + nuclear-delivered ADC payload (two novelties); venture-stage"},
+    {"match": "NeuShen",      "type": "differentiated", "why": "Novel: selective M4 PAM (non-D2 antipsychotic, post-Cobenfy wave) + non-hallucinogenic 5-HT2A; venture, pre-efficacy"},
+    {"match": "apazunersen",  "type": "opportunity",    "why": "Build better: UBE3A-ATS unsilencing is validated (Ionis 97% symptom improvement) but apazunersen missed the hard cognitive endpoint -- a better Angelman ASO (Oak Hill rugonersen) is the opening"},
+    {"match": "Superluminal", "type": "differentiated", "why": "Novel: oral biased MC4R agonist -- the CV-clean broad-obesity play vs Rhythm's injectable Imcivree; venture-stage"},
+    {"match": "EGEN-2784",    "type": "differentiated", "why": "Novel: 10-edit CRISPR pig-kidney xenotransplant for the organ shortage (3/5 MGH recipients); frontier platform"},
+    {"match": "ELA026",       "type": "differentiated", "why": "Novel: SIRPa antibody, first targeted therapy for secondary HLH -- a deadly hyperinflammatory white space"},
+    {"match": "FLUm3HA",      "type": "opportunity",    "why": "Build better: HA+NA dual-antigen broadens flu protection vs HA-only (Moderna paused its NA program) -- the next-gen flu lesson"},
+    {"match": "psilocybin for CIPN", "type": "differentiated", "why": "Novel: 5-HT2A agonism prevents CIPN by preserving axonal mitochondria (vs symptomatic duloxetine); striking preclinical durability, academic-stage"},
+    {"match": "Clozapine for pediatric", "type": "opportunity", "why": "Build better: clozapine's unmatched TRS efficacy is gated by agranulocytosis/metabolic tox + monitoring -- a 'clean clozapine' is a long-sought opening"},
 ]
 
 

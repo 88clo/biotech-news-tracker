@@ -1642,7 +1642,7 @@ NEGATIVE_RX = re.compile(
     r'lay(?:s|ing)?\s?off|laid off|layoffs?|cuts?\s+(?:~?[\d,.]+%?\s+(?:of\s+)?)?(?:staff|workforce|headcount|jobs?)|[\d,.]+[KM]?\s+job\s+cuts|job\s+cuts|'
     r'under\s+scrutiny|\bexodus\b|team\s+exits|talent\s+(?:exits|exodus|loss)|'
     r'winding down|wind down|shut(?:s|ting)?\s*down|\bshutdown\b|bankrupt|insolven|'
-    r'warning letter|boxed warning|black box|patient death|'
+    r'warning letter|\bOPDP\b|untitled letter|boxed warning|black box|patient death|'
     r'treatment-related death|tx-related death|voluntary recall|product recall|recall of|'
     r'\bsuspend(?:s|ed)?\b|\bpaus(?:e|ed|ing)\b|scrap(?:s|ped)?|abandon(?:s|ed)?|'
     r'disappoint|underperform|cut\s+(?:fy\d+\s+)?(?:revenue\s+)?guidance|'
