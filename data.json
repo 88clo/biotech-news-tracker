@@ -329,8 +329,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: RLT is dose-limited by off-target tox -- more tumor-specific delivery (better targeting/alpha-emitters) could dose higher",
                         "details": [
                           {
                             "html": "Market size: 40K mHSPC × 80% eligible × 40% treated × $200K = $2.6B",
@@ -11672,8 +11672,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: EGFR ADC carrying a KRAS-inhibitor payload (targeted-therapy payload, not cytotoxic); no efficacy data yet",
                         "details": [
                           {
                             "html": "Market size: 153K CRC × 40% KRASm × 50% metastatic × 15% treated × $150K net = $690M peak sales",
@@ -11773,8 +11773,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: RLT is dose-limited by off-target tox -- more tumor-specific delivery (better targeting/alpha-emitters) could dose higher",
                         "details": [
                           {
                             "html": "Market size: $2B Pluvicto sales in FY25",
@@ -12076,8 +12076,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: dual-antigen CD79a x CD19 TCE (vs single-antigen CD20 TCEs) -- less antigen escape; B-NHL + autoimmune",
                         "details": [
                           {
                             "html": "Market size: 10K 3L+ R/R DLBCL pts × 70% eligible × 40% treated × $150K net = $420M peak sales",
@@ -12126,8 +12126,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 150K × 15% triple-class exposed × 25% treated × $150K net = $844M peak sales",
@@ -12229,8 +12229,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: TM4SF1 target + nuclear-delivered ADC payload (two novelties); venture-stage",
                         "details": [
                           {
                             "html": "Market size: 229K lung cancer × 50% TM4SF1-high × 10% treated × $100K net = $1.1B peak sales",
@@ -12385,8 +12385,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a cleaner-safety version — blockbuster market, incumbent’s safety gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 63M US adults w Lp(a) ≥50 mg/dL × 20% established CVD × 10% treated × $5K net = $6.3B peak sales",
@@ -12571,8 +12571,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a less-frequent or oral version — blockbuster market, incumbent’s convenience gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 6.7M × 45% eligible × 30% treated × $5K net = $4.5B peak sales",
@@ -12635,7 +12635,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcWhy": "Build better: autoimmune CD19 CAR-T works (SRI-4 in all 18) but 3 deaths from IEC-HS is the safety wedge -> a safer off-the-shelf approach wins",
                         "details": [
                           {
                             "html": "Market size: 204K SLE × 30% mod/sev refractory × 5% CAR-T treated × $400K net = $1.2B peak sales",
@@ -12685,7 +12685,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: a cleaner-safety version — blockbuster market, incumbent’s safety gap",
+                        "vcWhy": "Build better: autoimmune CD19 CAR-T efficacy is there but inflammatory/IEC-HS events are the wedge -> safer off-the-shelf B-cell depletion",
                         "details": [
                           {
                             "html": "Market size: 204K SLE × 30% mod/sev refractory × 5% CAR-T treated × $400K net = $1.2B peak sales",
@@ -12848,8 +12848,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a cleaner-safety version — blockbuster market, incumbent’s safety gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 3.3M × 40% diagnosed × 10% treated × $15K net = $2B peak sales",
@@ -12896,8 +12896,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: SIRPa antibody, first targeted therapy for secondary HLH -- a deadly hyperinflammatory white space",
                         "details": [
                           {
                             "html": "Market size: 2K annual US adult sHLH cases",
@@ -12948,7 +12948,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: degrader",
+                        "vcWhy": "Novel: degrades the pathogenic TSHR autoantibodies driving Graves/TED (vs symptomatic care); Lilly acquired",
                         "details": [
                           {
                             "html": "Market size: 608K × 40% eligible × 15% treated × $150K net = $5.5B peak sales",
@@ -13108,8 +13108,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "opportunity",
+                    "vcWhy": "Build better: HA+NA dual-antigen broadens flu protection vs HA-only (Moderna paused its NA program) -- the next-gen flu lesson",
                     "details": [
                       {
                         "html": "Ph3 starts Sep 2026",
@@ -13206,8 +13206,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: 10-edit CRISPR pig-kidney xenotransplant for the organ shortage (3/5 MGH recipients); frontier platform",
                     "details": [
                       {
                         "html": "Market size: 810K ESRD × 12% waitlist eligible × 5% treated × $400K procedure = $1.9B peak sales",
@@ -13311,8 +13311,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: oral biased MC4R agonist -- the CV-clean broad-obesity play vs Rhythm's injectable Imcivree; venture-stage",
                         "details": [
                           {
                             "html": "Market size: 10K × 60% eligible × 30% treated × $250K net = $450M peak sales",
@@ -13353,8 +13353,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a less-frequent or oral version — blockbuster market, incumbent’s convenience gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 210M EU adults w obesity × 1% treated × $1.2K net = $2.5B peak sales",
@@ -13591,8 +13591,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: selective M4 PAM (non-D2 antipsychotic, post-Cobenfy wave) + non-hallucinogenic 5-HT2A; venture, pre-efficacy",
                         "details": [
                           {
                             "html": "M4 PAM NS-136 for schizophrenia and Alzheimer&#x27;s psychosis/agitation",
@@ -13739,8 +13739,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: UBE3A-ATS unsilencing is validated (Ionis 97% symptom improvement) but apazunersen missed the hard cognitive endpoint -- a better Angelman ASO (Oak Hill rugonersen) is the opening",
                         "details": [
                           {
                             "html": "Market size: 20K × 70% eligible × 30% treated × $400K net = $1.7B peak sales",
@@ -13905,8 +13905,8 @@
                     },
                     "asset": false,
                     "interesting": false,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: 5-HT2A agonism prevents CIPN by preserving axonal mitochondria (vs symptomatic duloxetine); striking preclinical durability, academic-stage",
                     "details": [
                       {
                         "html": "Protection durable for 8 mos w no impairment of antitumor efficacy or immune response",
@@ -13950,7 +13950,7 @@
                         "mkt": 1700.0,
                         "mktLabel": "$1.7B",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "Alar",
                         "modality": null,
@@ -14029,8 +14029,8 @@
                         },
                         "asset": false,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: clozapine's unmatched TRS efficacy is gated by agranulocytosis/metabolic tox + monitoring -- a 'clean clozapine' is a long-sought opening",
                         "details": [
                           {
                             "html": "Market size: 1.8M × 30% tx-resistant × 35% treated × $1.2K net = $230M TAM",
@@ -18352,8 +18352,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: RLT is dose-limited by off-target tox -- more tumor-specific delivery (better targeting/alpha-emitters) could dose higher",
                         "details": [
                           {
                             "html": "Market size: 3.7M US living w prostate cancer × 2.5% mCRPC × 80% PSMA+ × 60% post-ARPI eligible × 35% treated × $150K net/course = $2.3B peak sales",
@@ -31457,7 +31457,7 @@
                         "mkt": 1000.0,
                         "mktLabel": "$1B",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "J&J",
                         "modality": null,
@@ -31467,7 +31467,7 @@
                         "limitations": null,
                         "stage": "Platform/other",
                         "stageRank": 0,
-                        "newsKind": "update",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {

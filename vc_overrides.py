@@ -129,6 +129,16 @@ VC_OVERRIDES = [
     {"match": "FLUm3HA",      "type": "opportunity",    "why": "Build better: HA+NA dual-antigen broadens flu protection vs HA-only (Moderna paused its NA program) -- the next-gen flu lesson"},
     {"match": "psilocybin for CIPN", "type": "differentiated", "why": "Novel: 5-HT2A agonism prevents CIPN by preserving axonal mitochondria (vs symptomatic duloxetine); striking preclinical durability, academic-stage"},
     {"match": "Clozapine for pediatric", "type": "opportunity", "why": "Build better: clozapine's unmatched TRS efficacy is gated by agranulocytosis/metabolic tox + monitoring -- a 'clean clozapine' is a long-sought opening"},
+    {"match": "CD228V",      "type": "opportunity",    "why": "Build better: melanoma-selective CD228/melanotransferrin -- Pfizer's cytotoxic ADC failed, but an immune-payload (e.g. IL-12) ADC could turn the target into an immune-activating approach"},
+
+    # --- Per-week review: Sep 2026 W5 ---
+    {"match": "prula-cel",   "type": "differentiated", "why": "Novel: allogeneic off-the-shelf gamma-delta CD20 CAR-T -- single outpatient dose, no >Gr2 CRS, 50% complete renal response in LN (the safer autoimmune CAR-T the field needs)"},
+    {"match": "ai3Bio",      "type": "differentiated", "why": "Novel: selectively depletes pathogenic Th17 cells (CD161-targeted LNP -> cGAS-STING apoptosis)"},
+    {"match": "petrelintide","type": None,             "why": ""},  # Roche-partnered, crowded amylin class -- competitor, not venture
+    {"match": "AMT-130",     "type": "differentiated", "why": "Novel: AAV HTT-lowering gene therapy -- first-ever disease-modifying signal in Huntington's (44% cUHDRS slowing vs external control; small/non-randomized)"},
+    {"match": "SPR2015",     "type": "differentiated", "why": "Novel: oral molecular glue vs KRAS G12D(ON) (vs the covalent/IV crowd); Merck-licensed $2.1B"},
+    {"match": "brelovitug",  "type": "differentiated", "why": "Novel: HBsAg antibody for chronic HDV -- 56% virologic response in a near-empty white space (only bulevirtide in EU)"},
+    {"match": "ABO2203",     "type": "differentiated", "why": "Novel: LNP-delivered mRNA-encoded CD19xCD3 TCE for autoimmune -- in-vivo TCE twist on B-cell depletion (Novartis-partnered)"},
 ]
 
 
