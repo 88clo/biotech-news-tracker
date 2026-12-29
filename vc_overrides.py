@@ -99,6 +99,11 @@ VC_OVERRIDES = [
     {"match": "opakalim",    "type": None,             "why": ""},  # Biohaven large-cap; the cleaner Kv7 build-better is already built & licensed ($400M SK)
     {"match": "AusperBio",   "type": "compelling",     "why": "30% functional cure at W72 as HBV monotherapy -- a standout in the field's holy-grail endpoint (China Ph2a, needs confirmation)"},
     {"match": "OVX836",      "type": "differentiated", "why": "Novel conserved-NP/T-cell flu approach toward cross-strain protection (immunogenicity only so far)"},
+    # novel platforms / paths-to-new-drugs worth watching (user-flagged)
+    {"match": "DUPAC",        "type": "differentiated", "why": "Novel: next-gen ADC payloads active in TOPO1-resistant tumors (the wave after DXd/Dato resistance)"},
+    {"match": "BL1332",       "type": "differentiated", "why": "Novel: ocular-restricted TRPV1 blocker -- local delivery sidesteps the systemic hyperthermia that killed the class, for underserved ocular surface pain"},
+    {"match": "Outer platform","type": "differentiated","why": "Novel platform: human skin kept alive ex vivo + AI to screen compounds -- a new path to dermatology actives"},
+    {"match": "ProFound",     "type": "differentiated", "why": "Novel initiative: expanded-proteome AI to find causal preeclampsia targets beyond sFlt-1 (delivery is the only cure today)"},
 ]
 
 

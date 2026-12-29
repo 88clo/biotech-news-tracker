@@ -8886,7 +8886,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 100K × 20% resected stage IIB-IV × 60% adjuvant IO-treated × $150K net = $1.8B peak sales",
@@ -9856,8 +9856,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "compelling",
-                        "vcWhy": "Beat an active comparator",
+                        "vcType": "differentiated",
+                        "vcWhy": "Long-acting TSLP: Q6M dosing (98-day t1/2 vs Tezspire's ~21) is the leap; biomarker-only so far",
                         "details": [
                           {
                             "html": "20x higher TSLP affinity vs tezepelumab, YTE Fc modifications for Q6M dosing, and 98-day half-life (vs Tezspire ~21 days)",
@@ -10128,8 +10128,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "compelling",
+                        "vcWhy": "30% functional cure at W72 as HBV monotherapy -- a standout in the field's holy-grail endpoint (China Ph2a, needs confirmation)",
                         "details": [
                           {
                             "html": "Market size: 254M global chronic HBV × 5% major-market × 5% treated × $5K net = $3.2B peak sales",
@@ -10363,8 +10363,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel conserved-NP/T-cell flu approach toward cross-strain protection (immunogenicity only so far)",
                         "details": [
                           {
                             "html": "T-cell-mediated immunity via conserved NP epitopes",
@@ -10724,8 +10724,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "differentiated",
-                        "vcWhy": "Novel: UCN2",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 40M on GLP-1/obesity tx × 20% eligible × 10% treated × $6K net = $4.8B peak sales",
@@ -10822,7 +10822,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcWhy": "Build better: one-time in-vivo ANGPTL3 edit (79% knockdown) vs chronic antibody -- in-vivo lipid editing is a live venture space",
                         "details": [
                           {
                             "html": "Market size: 3M SHTG × 15% refractory × 10% treated × $250K one-time edit = $1.1B peak sales",
@@ -11201,8 +11201,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a next-gen version — blockbuster market, incumbent’s resistance gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 3M × 60% focal × 30% refractory × 20% market share × $12K net = $1.3B peak sales",
@@ -11882,7 +11882,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 112K × 35% resected stage IIB-IV × 50% adjuvant-treated × $175K net = $3.4B peak sales",
@@ -13271,8 +13271,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "differentiated",
-                        "vcWhy": "Novel: UCN2",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 100M × 20% eligible × 10% treated × $6K net = $1.2B peak sales",
@@ -26507,8 +26507,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel conserved-NP/T-cell flu approach toward cross-strain protection (immunogenicity only so far)",
                     "details": [
                       {
                         "html": "OligoDOM drives nucleoprotein self-assembly into nanoparticles &gt; induces T- and B-cell immunity against conserved internal influenza A antigen, complementing strain-specific antibody protection against variable surface hemagglutinin",
@@ -27203,7 +27203,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 25K US resected stage IIB-IV melanoma pts/yr × 50% treated × $150K net = $1.9B peak sales",
@@ -48169,8 +48169,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 84K US bladder cancer/yr × 25% muscle-invasive × 40% resected high-risk × 30% treated × $250K net = $630M peak sales",
@@ -48308,7 +48308,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 110K US melanoma/yr × 15% resected stage IIB-IV × 40% treated × $250K net = $1.7B peak sales",
@@ -55972,7 +55972,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "opportunity",
-                        "vcWhy": "Build better: efficacy is there — a less-frequent or oral version fixes the convenience",
+                        "vcWhy": "Build better: 0.51 RFS / 0.41 DMFS HR validates it -- off-the-shelf vs the per-patient manufacturing burden is the opening",
                         "details": [
                           {
                             "html": "Market size: 110K US invasive melanoma/yr × 15% resected IIB-IV × 40% treated × $200K net = $1.3B peak sales",
