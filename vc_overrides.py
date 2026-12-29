@@ -84,6 +84,13 @@ VC_OVERRIDES = [
     {"match": "SION-719",    "type": "opportunity",    "why": "Build better: NBD1 is the genetically-validated, highest-value CF target (~$5B); SION-719 too weak (1 vs 10mM) -- a more potent stabilizer is the prize"},
     {"match": "Hemab",       "type": "differentiated", "why": "First-ever SC prophylaxis for Glanzmann (sutacimig): >50% Ph2 bleed reduction, Ph3-bound -- white space"},
     {"match": "engasertib",  "type": "differentiated", "why": "First targeted therapy for HHT (only off-label Avastin today) -- normalizes AKT-driven vascular malformations"},
+
+    # --- Per-week review: Aug 2026 W3 ---
+    {"match": "Orpathys",    "type": None,             "why": ""},  # AZ/HUTCHMED big-pharma positive Ph3 in crowded MET-resistance -- competitor, not venture
+    {"match": "eloralintide","type": None,             "why": ""},  # Lilly big-pharma, amylin crowded -- competitor positive data, not venture
+    {"match": "ENV-308",     "type": "differentiated", "why": "Novel Lac-Phe/CNDP2 exercise-mimetic appetite pathway (distinct from GLP-1/amylin); HV Ph1 tolerability + leptin drop, no wt-loss data yet"},
+    {"match": "Revtorpyk",   "type": "opportunity",    "why": "Build better: standout 0.24 HR in PIK3CA-WT white space, but pan-PI3K/mTOR tox is the flaw -- a cleaner version wins"},
+    {"match": "V940",        "type": "opportunity",    "why": "Build better: 0.51 RFS HR validates personalized neoantigen vaccine -- off-the-shelf vs the per-patient manufacturing burden is the opening"},
 ]
 
 

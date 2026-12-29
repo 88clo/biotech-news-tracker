@@ -976,8 +976,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 3.4M HFpEF × 50% PH comorbid × 20% treated × $50K = $17B",
@@ -3205,8 +3205,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "First-ever SC prophylaxis for Glanzmann (sutacimig): >50% Ph2 bleed reduction, Ph3-bound -- white space",
                     "details": [
                       {
                         "html": "HMB-001 for vWD",
@@ -3261,7 +3261,7 @@
                     "asset": true,
                     "interesting": true,
                     "vcType": "differentiated",
-                    "vcWhy": "Novel: allosteric",
+                    "vcWhy": "First targeted therapy for HHT (only off-label Avastin today) -- normalizes AKT-driven vascular malformations",
                     "details": [
                       {
                         "html": "Market size: 70K × 50% eligible × 40% treated × $150K net = $2.1B peak sales",
@@ -3418,8 +3418,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Proximity/dual-antigen conditional bispecific ADC -- tumor-selectivity for a wider therapeutic index (pre-data)",
                         "details": [
                           {
                             "html": "Market size: 218K × 50% post-SoC × 15% ADC × $180K net = $2.9B",
@@ -3810,8 +3810,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "compelling",
+                        "vcWhy": "88% hematocrit-control response in phlebotomy-dependent PV (TMPRSS6->hepcidin iron restriction)",
                         "details": [
                           {
                             "html": "Market size: 100K × 60% eligible × 50% treated × $100K net = $3B peak sales",
@@ -4467,8 +4467,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "White space: no approved PH-HFpEF therapy; only positive pbo-controlled Ph2 (6MWD), Ph3 the catalyst",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Market size: 1.5M HFpEF × 20% PH × 50% treated × $30K net = $4.5B peak sales",
@@ -4500,7 +4500,7 @@
                         "mkt": 1000.0,
                         "mktLabel": "$1B",
                         "mstatus": "quant",
-                        "neg": false,
+                        "neg": true,
                         "pos": false,
                         "company": "AZ",
                         "modality": "Small molecule",
@@ -4512,7 +4512,7 @@
                         ],
                         "stage": "Phase 3",
                         "stageRank": 4,
-                        "newsKind": "in development",
+                        "newsKind": "setback",
                         "efficacy": null,
                         "bar": null,
                         "seg": {
@@ -5388,8 +5388,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: Vykat missed its DESTINY primary (weak controlled efficacy) + 7-death post-marketing signal -- a safer, truly-efficacious PWS drug wins",
                         "details": [
                           {
                             "html": "Market size: 9K × 70% hyperphagia × 65% treated × $250K net = $1B peak sales",
@@ -5870,8 +5870,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: NBD1 is the genetically-validated, highest-value CF target (~$5B); SION-719 too weak (1 vs 10mM) -- a more potent stabilizer is the prize",
                         "details": [
                           {
                             "html": "Market size: 40K × 70% F508del eligible × 75% treated × $250K net = $5.3B peak sales",
@@ -5928,8 +5928,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "compelling",
+                        "vcWhy": "6-pt pbo-adj HAM-A (43% vs 16% response) Ph3 GAD; novel single-session psychedelic",
                         "details": [
                           {
                             "html": "Market size: 6.8M × 30% eligible for single-dose psychedelic × 10% treated × $15K net (Spravato) = $3.1B peak sales",
@@ -6082,8 +6082,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "opportunity",
+                    "vcWhy": "Build better: antibody NK3R (monthly SC, no liver-tox signal) fixes fezolinetant's liver-tox warning + daily dosing",
                     "details": [
                       {
                         "html": "Market size: 10M × 50% eligible × 20% treated × $5K net = $5.0B peak sales",
@@ -26624,8 +26624,8 @@
                     },
                     "asset": false,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "opportunity",
+                    "vcWhy": "Build better: Vykat missed its DESTINY primary (weak controlled efficacy) + 7-death post-marketing signal -- a safer, truly-efficacious PWS drug wins",
                     "details": [
                       {
                         "html": "Market size: 50K US Prader-Willi syndrome × 20% eligible × 40% treated × $350K net = $1.4B peak sales",
