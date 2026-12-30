@@ -140,6 +140,19 @@ VC_OVERRIDES = [
     {"match": "brelovitug",  "type": "differentiated", "why": "Novel: HBsAg antibody for chronic HDV -- 56% virologic response in a near-empty white space (only bulevirtide in EU)"},
     {"match": "ABO2203",     "type": "differentiated", "why": "Novel: LNP-delivered mRNA-encoded CD19xCD3 TCE for autoimmune -- in-vivo TCE twist on B-cell depletion (Novartis-partnered)"},
     {"match": "elismetrep",  "type": "differentiated", "why": "Novel target: oral TRPM8 blocker, mechanistically distinct from CGRP/5-HT1F/triptans. Bet is a new shot for CGRP-refractory migraine, NOT efficacy -- Ph2b 18% 2h pain-free vs 9% pbo sits below gepants (~21% vs 11%); watch Ph3 for refractory benefit"},
+
+    # --- Per-week review: Oct 2026 W1 ---
+    {"match": "IAM1363",     "type": "differentiated", "why": "Brain-penetrant + HER2-selective TKI (spares EGFR -> avoids the diarrhea/rash that caps dual HER2/EGFR inhibitors), CNS-active where tucatinib is limited; efficacy readout pending (IPO-stage)"},
+    {"match": "Rina-S",      "type": "opportunity",    "why": "FRalpha topo1 ADC, 46% ORR / 9.5mo PFS in PROC -- topo1 payload sidesteps Elahere's ocular toxicity (the real axis); flags a hot FRalpha-ADC space, though Genmab/large-cap owns this asset"},
+    {"match": "Cylembio",    "type": "opportunity",    "why": "Off-the-shelf IDO/PD-L1 peptide vaccine added to Keytruda in 1L melanoma -- the opening vs personalized neoantigen vaccines (V940) is no per-patient manufacturing; needs the Ph3 OS to land"},
+    {"match": "cabotegravir + NNRTI", "type": None,    "why": ""},  # big-pharma LA-HIV (ViiV); no clean venture opening -- generic auto 'resistance gap' was filler
+    {"match": "ENV-105",     "type": "differentiated", "why": "Novel: CD105/endoglin antibody targets the AR-resistance pathway -- Ph2 interim 17.7 vs 2.0mo PFS added to apalutamide in mCRPC (striking, but interim and small)"},
+    {"match": "lixudebart",  "type": "differentiated", "why": "Novel: CLDN1 antibody binds the fibrosis-exposed epitope (shielded in healthy tight junctions) -> organ-agnostic antifibrotic; Ph2 eGFR/proteinuria gains, CSL $355M upfront"},
+    {"match": "taladegib",   "type": "differentiated", "why": "Hedgehog-pathway inhibitor showing ppFVC *improvement* (+207mL vs -56mL decline) in IPF where Ofev/Esbriet only slow decline -- the feature that matters if Ph3 confirms"},
+    {"match": "Mogenry",     "type": "differentiated", "why": "Mutation-agnostic optogenetic gene therapy for RP (opsin in surviving bipolar cells) -- 17-letter BCVA gain vs 3 sham, durable to 4yrs; works regardless of causative mutation"},
+    {"match": "sasineprocel","type": "differentiated", "why": "Autologous iPSC-derived dopaminergic neurons -- no immunosuppression (vs allogeneic grafts); Ph1/2a 15-pt MDS-UPDRS III gain + 2.3hr more ON time"},
+    {"match": "solengepras", "type": "differentiated", "why": "Novel non-dopaminergic target (GPR6 inverse agonist) for PD motor fluctuations -- Ph3 +1.6 vs 1.0hr ON time; brakes the indirect pathway without directly stimulating dopamine receptors"},
+    {"match": "BBT001",      "type": "differentiated", "why": "IL4Ra x IL31 bispecific -- adds itch control to the Dupixent axis + half-life extension for less-frequent dosing; Ph1 64% pbo-adj EASI-75 at W6 (IV, biologic-naive)"},
 ]
 
 

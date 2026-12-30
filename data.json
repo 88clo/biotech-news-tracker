@@ -16352,8 +16352,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel target: oral TRPM8 blocker, mechanistically distinct from CGRP/5-HT1F/triptans. Bet is a new shot for CGRP-refractory migraine, NOT efficacy -- Ph2b 18% 2h pain-free vs 9% pbo sits below gepants (~21% vs 11%); watch Ph3 for refractory benefit",
                         "details": [
                           {
                             "html": "Ph3 topline mid-2027",
