@@ -139,6 +139,7 @@ VC_OVERRIDES = [
     {"match": "SPR2015",     "type": "differentiated", "why": "Novel: oral molecular glue vs KRAS G12D(ON) (vs the covalent/IV crowd); Merck-licensed $2.1B"},
     {"match": "brelovitug",  "type": "differentiated", "why": "Novel: HBsAg antibody for chronic HDV -- 56% virologic response in a near-empty white space (only bulevirtide in EU)"},
     {"match": "ABO2203",     "type": "differentiated", "why": "Novel: LNP-delivered mRNA-encoded CD19xCD3 TCE for autoimmune -- in-vivo TCE twist on B-cell depletion (Novartis-partnered)"},
+    {"match": "elismetrep",  "type": "differentiated", "why": "Novel target: oral TRPM8 blocker, mechanistically distinct from CGRP/5-HT1F/triptans. Bet is a new shot for CGRP-refractory migraine, NOT efficacy -- Ph2b 18% 2h pain-free vs 9% pbo sits below gepants (~21% vs 11%); watch Ph3 for refractory benefit"},
 ]
 
 
