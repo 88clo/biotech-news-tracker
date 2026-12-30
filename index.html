@@ -1127,7 +1127,8 @@ function renderNodes(nodes,cat,wid,pathPrefix,areaName,curDisease){
       body.appendChild(t);
       appendVcWhy(body, node);
       head.appendChild(body);
-      head.addEventListener('click',()=>{ if(has)flipLevel('story',sk,s);
+      head.addEventListener('click',()=>{
+        if(has){ flipLevel('story',sk,s); return; }   // expandable card: just expand in place, no jump
         if(curDisease){ if(curDisease!=='Misc.') openPanel(areaName,curDisease); else setPin(areaName,curDisease); } });
       if(!has && !curDisease) head.style.cursor='default';
       s.appendChild(head);

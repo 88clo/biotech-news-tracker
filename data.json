@@ -11969,8 +11969,8 @@
                         },
                         "asset": true,
                         "interesting": false,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "opportunity",
+                        "vcWhy": "Build better: melanoma-selective CD228/melanotransferrin -- Pfizer's cytotoxic ADC failed, but an immune-payload (e.g. IL-12) ADC could turn the target into an immune-activating approach",
                         "details": [
                           {
                             "html": "Market size: 100K melanoma × 12% metastatic × 30% treated × $180K net = $648M peak sales",
@@ -14431,8 +14431,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: oral molecular glue vs KRAS G12D(ON) (vs the covalent/IV crowd); Merck-licensed $2.1B",
                         "details": [
                           {
                             "html": "Revolution pan-RAS(ON) molecular glue daraxonrasib approved for 2L PDAC on Ph3 RASolute 302 showing 13 mo OS vs 7 mos chemo; Revolution zoldonrasib (G12D inhibitor) in Ph3",
@@ -14748,8 +14748,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a cleaner-safety version — blockbuster market, incumbent’s safety gap",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: allogeneic off-the-shelf gamma-delta CD20 CAR-T -- single outpatient dose, no >Gr2 CRS, 50% complete renal response in LN (the safer autoimmune CAR-T the field needs)",
                         "details": [
                           {
                             "html": "Market size: 70K US SLE w organ/life-threatening disease (35K LN + 35K non-renal) × 30% refractory to ≥3 prior therapies × 30% treated × $400K net = $2.5B peak sales",
@@ -14797,8 +14797,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: LNP-delivered mRNA-encoded CD19xCD3 TCE for autoimmune -- in-vivo TCE twist on B-cell depletion (Novartis-partnered)",
                         "details": [
                           {
                             "html": "Market size: 300K US SLE pts × 30% refractory/eligible × 10% treated × $100K net = $900M peak sales",
@@ -14999,7 +14999,7 @@
                         "asset": true,
                         "interesting": true,
                         "vcType": "differentiated",
-                        "vcWhy": "Novel: cGAS",
+                        "vcWhy": "Novel: selectively depletes pathogenic Th17 cells (CD161-targeted LNP -> cGAS-STING apoptosis)",
                         "details": [
                           {
                             "html": "StarX: CD161-targeted LNP delivering mRNA &gt; activates cGAS-STING &gt; apoptosis of diseased Th17 cells",
@@ -15267,8 +15267,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: HBsAg antibody for chronic HDV -- 56% virologic response in a near-empty white space (only bulevirtide in EU)",
                     "details": [
                       {
                         "html": "Ph3 AZURE-4 topline 4Q26",
@@ -15644,8 +15644,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": "opportunity",
-                        "vcWhy": "Build better: a better-tolerated version — blockbuster market, incumbent’s tolerability gap",
+                        "vcType": null,
+                        "vcWhy": "",
                         "details": [
                           {
                             "html": "Pbo-like tolerability: zero vomiting, 4.8% AE discontinuation vs 4.9% pbo at top dose",
@@ -16102,8 +16102,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: AAV HTT-lowering gene therapy -- first-ever disease-modifying signal in Huntington's (44% cUHDRS slowing vs external control; small/non-randomized)",
                         "details": [
                           {
                             "html": "One-time bilateral intrastriatal neurosurgical infusion of AAV5 vector",
@@ -28241,8 +28241,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: HBsAg antibody for chronic HDV -- 56% virologic response in a near-empty white space (only bulevirtide in EU)",
                         "details": [
                           {
                             "html": "Market size: 60K US HDV × 30% diagnosed × 50% treated × $200K net = $1.8B peak sales",
@@ -37762,8 +37762,8 @@
                     },
                     "asset": true,
                     "interesting": true,
-                    "vcType": null,
-                    "vcWhy": "",
+                    "vcType": "differentiated",
+                    "vcWhy": "Novel: AAV HTT-lowering gene therapy -- first-ever disease-modifying signal in Huntington's (44% cUHDRS slowing vs external control; small/non-randomized)",
                     "details": [
                       {
                         "html": "FDA also added plausible-mechanism pathway and gene-editing umbrella trials",
@@ -48572,8 +48572,8 @@
                         },
                         "asset": true,
                         "interesting": true,
-                        "vcType": null,
-                        "vcWhy": "",
+                        "vcType": "differentiated",
+                        "vcWhy": "Novel: allogeneic off-the-shelf gamma-delta CD20 CAR-T -- single outpatient dose, no >Gr2 CRS, 50% complete renal response in LN (the safer autoimmune CAR-T the field needs)",
                         "details": [
                           {
                             "html": "Market size: 60K US R/R MM × 50% eligible × 10% treated × $300K net = $900M peak sales",
